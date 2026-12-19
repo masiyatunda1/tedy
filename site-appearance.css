@@ -1,0 +1,243 @@
+html[data-site-appearance="galaxy-3d-dynamic"] {
+  position: relative;
+  isolation: isolate;
+  color-scheme: dark;
+  --site-bg: #050713;
+  --site-surface: rgba(15, 23, 45, .88);
+  --site-surface-raised: rgba(24, 35, 63, .94);
+  --site-border: rgba(154, 177, 225, .3);
+  --site-text: #f5f7ff;
+  --site-muted: #c4cee2;
+  --site-accent: #ffd45e;
+  background: #050713 !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"]::before,
+html[data-site-appearance="galaxy-3d-dynamic"]::after {
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"]::before {
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(52, 71, 173, .32), transparent 34%),
+    radial-gradient(ellipse at 82% 18%, rgba(116, 49, 171, .26), transparent 31%),
+    radial-gradient(ellipse at 54% 76%, rgba(24, 99, 155, .25), transparent 40%),
+    linear-gradient(145deg, #090c23, #050713 62%, #10102b);
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"]::after {
+  opacity: .66;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 17% 72%, #d7e2ff 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 31% 39%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 44% 88%, #cbd9ff 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 58% 17%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 69% 63%, #d7e2ff 60%, transparent 100%),
+    radial-gradient(1px 1px at 83% 32%, #fff 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 94% 82%, #d7e2ff 60%, transparent 100%);
+  background-size: 360px 300px;
+  animation: site-galaxy-drift 85s linear infinite;
+}
+
+@keyframes site-galaxy-drift {
+  to { transform: translate3d(3%, -2%, 0); }
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] body {
+  color: var(--site-text);
+  color-scheme: dark;
+  background: transparent !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(header, .top, .nav, .primary-nav) {
+  background-color: rgba(7, 11, 30, .9) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(
+  .box, .card, .job, .info-box, .chat-box, .reg-form, .item,
+  .artist-card, .artist-public-card, .reg-card, .notify-panel,
+  .modal .box, main:not(.wrap), .detail, .quick-action
+) {
+  background-color: var(--site-surface) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .28);
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(
+  p, li, label, small, .muted, .reg-meta b, .quick-action span,
+  .activity-row, .notice, .intro, .detail span
+) {
+  color: var(--site-muted);
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(h1, h2, h3, h4, strong, legend) {
+  color: var(--site-text);
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(
+  .section-title small, .eyebrow, .stat strong, .card h3,
+  .artist-public-card h3, .reg-form legend
+) {
+  color: var(--site-accent) !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea, select
+) {
+  border-color: var(--site-border) !important;
+  background-color: rgba(8, 14, 33, .95) !important;
+  color: var(--site-text) !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] select option {
+  background: #10172c;
+  color: #f5f7ff;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(
+  button:not(.danger):not(.mwa-bad), .btn:not(.danger),
+  input[type="submit"], input[type="button"], .download
+) {
+  border-color: #ffe083 !important;
+  background: #ffd45e !important;
+  color: #15101f !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(.danger, .mwa-bad) {
+  background: #b42330 !important;
+  color: #fff !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(.status, .reg-status.ok, .ok, .verified-public) {
+  color: #6ee7a7 !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(.chat-msgs, .bubble.them) {
+  background-color: rgba(8, 14, 33, .95) !important;
+  color: var(--site-text) !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] .bubble.me {
+  background-color: #b7eeff !important;
+  color: #10243b !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] :is(
+  .reg-invalid input, .reg-invalid select, .reg-invalid textarea,
+  input.reg-invalid, select.reg-invalid, textarea.reg-invalid
+) {
+  border-color: #ff7b82 !important;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] a {
+  color: #a9d8ff;
+}
+
+html[data-site-appearance] .site-appearance-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-text);
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] .site-appearance-control select {
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+}
+
+html[data-site-appearance="light-glass"] {
+  color-scheme: light;
+  --site-bg: #eaf2ff;
+  --site-surface: rgba(255, 255, 255, .9);
+  --site-surface-raised: #fff;
+  --site-border: #b9c9df;
+  --site-text: #17263b;
+  --site-muted: #43566f;
+  --site-accent: #7a5700;
+  background: radial-gradient(ellipse at top, #fff, #eaf2ff 68%) fixed !important;
+}
+
+html[data-site-appearance="light-glass"] body {
+  color: var(--site-text);
+  color-scheme: light;
+  background: transparent !important;
+}
+
+html[data-site-appearance="light-glass"] :is(header, .top, .nav, .primary-nav) {
+  background-color: rgba(255, 255, 255, .86) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+html[data-site-appearance="light-glass"] :is(
+  .box, .card, .job, .info-box, .chat-box, .reg-form, .item,
+  .artist-card, .artist-public-card, .reg-card, .notify-panel,
+  .modal .box, main:not(.wrap), .detail, .quick-action
+) {
+  background-color: var(--site-surface) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+}
+
+html[data-site-appearance="light-glass"] :is(p, li, label, small, .muted, .intro, .detail span) {
+  color: var(--site-muted);
+}
+
+html[data-site-appearance="light-glass"] :is(h1, h2, h3, h4, strong, legend) {
+  color: var(--site-text);
+}
+
+html[data-site-appearance="light-glass"] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea, select
+) {
+  border-color: var(--site-border) !important;
+  background-color: rgba(255, 255, 255, .96) !important;
+  color: var(--site-text) !important;
+}
+
+html[data-site-appearance="light-glass"] select option {
+  background: #fff;
+  color: #17263b;
+}
+
+html[data-site-appearance="light-glass"] a {
+  color: #0756a5;
+}
+
+html[data-site-appearance="galaxy-3d-dynamic"] body.masiyatunda-main > main {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-site-appearance="light-glass"] body.masiyatunda-main > main {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-appearance="galaxy-3d-dynamic"]::after {
+    animation: none;
+  }
+}
