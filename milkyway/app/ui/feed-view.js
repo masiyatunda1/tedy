@@ -14,6 +14,7 @@ import { profiles } from '../data/profiles.js';
 import { VerticalPager } from './pager.js';
 import { playback } from './playback.js';
 import { h, icon, count, toast, paintAvatar, brandMark, avatar, mediaPlaceholder } from './dom.js';
+import { groupInviteCard, GroupJoinRequestSheet } from './group-recruitment.js';
 
 const DOUBLE_TAP_MS = 260;
 const downloadIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg>';
@@ -214,12 +215,13 @@ export class FeedView {
     });
     this.root.classList.toggle('is-muted', playback.muted);
     bus.on('follow', () => this.pager.mounted.forEach(slide => { this.#paintFollow(slide, slide._post); if (slide._post?.kind === 'suggest') this.#paintSuggest(slide); }));
-    this.promo = { ads: [], people: [] };
+    this.promo = { ads: [], people: [], groups: [] };
     this.promoStarted = false;
     this.promoGeneration = 0;
+    this.groupJoinRequestSheet = new GroupJoinRequestSheet();
     bus.on('auth', () => {
       this.promoGeneration++;
-      this.promo = { ads: [], people: [] };
+      this.promo = { ads: [], people: [], groups: [] };
       this.promoModule = null;
       this.promoStarted = false;
       if (hasFeedPosts(this.source?.source?.value)) this.#loadPromoted();
@@ -393,6 +395,7 @@ export class FeedView {
       };
       loadSection('ads', () => promo.loadAds());
       loadSection('people', () => promo.loadSuggestions());
+      loadSection('groups', () => promo.loadGroupInvites());
     }).catch(error => {
       if (generation === this.promoGeneration) this.promoStarted = false;
       console.warn('[feed] promoted content unavailable', error);
@@ -585,12 +588,13 @@ export class FeedView {
         h('button', { class: 'ad-hide', type: 'button', 'data-act': 'ad-hide', 'aria-label': 'Not interested' }, '✕')),
       h('button', { class: 'ad-cta', type: 'button', 'data-act': 'ad-cta' }, ''));
     const suggest = h('div', { class: 'suggest-card', hidden: true });
+    const groupInvite = h('div', { class: 'group-invite-overlay', hidden: true });
     const slide = h('section', { class: 'slide', 'aria-roledescription': 'slide' },
       media, brandMark(), h('div', { class: 'shade', 'aria-hidden': 'true' }),
       h('aside', { class: 'rail' }, h('div', { class: 'rail-author', 'data-act': 'profile' }, avatarNode, follow), like, comment, save, download, gift, share),
-      h('div', { class: 'meta' }, name, caption, adBar), suggest,
+      h('div', { class: 'meta' }, name, caption, adBar), suggest, groupInvite,
       videoControls);
-    slide._refs = { video, img, text, paused, missing, videoState, slideshowBadge, avatarNode, follow, like, comment, save, download, gift, share, name, caption, videoControls, mute, seek, currentTime, durationTime, adBar, suggest, updateSeek };
+    slide._refs = { video, img, text, paused, missing, videoState, slideshowBadge, avatarNode, follow, like, comment, save, download, gift, share, name, caption, videoControls, mute, seek, currentTime, durationTime, adBar, suggest, groupInvite, updateSeek };
     const imagePointers = new Map();
     let imagePinch = null, imageScale = 1, imageX = 0, imageY = 0, suppressImageClickUntil = 0;
     const paintImageZoom = () => {
@@ -731,12 +735,19 @@ export class FeedView {
     if (post.kind) slide.dataset.kind = post.kind; else delete slide.dataset.kind;
     r.adBar.hidden = post.kind !== 'ad';
     r.suggest.hidden = post.kind !== 'suggest';
+    r.groupInvite.hidden = post.kind !== 'group-invite';
     for (const action of [r.like, r.comment, r.save, r.gift, r.share, r.follow]) action.hidden = Boolean(post.public_post);
     r.download.hidden = Boolean(post.kind) || type === 'text';
     this.paintDownload(slide, post);
     r.video.hidden = type !== 'video';
     r.img.hidden = type !== 'image';
     r.text.hidden = type !== 'text';
+    if (post.kind === 'group-invite') {
+      r.video.hidden = true;
+      r.img.hidden = true;
+      r.text.hidden = true;
+      r.groupInvite.replaceChildren(groupInviteCard(post.group));
+    }
     r.paused.hidden = true;
     r.videoControls.hidden = type !== 'video';
     slide.classList.remove('controls-visible', 'controls-seeking');
@@ -886,6 +897,11 @@ export class FeedView {
         return;
       }
       if (post.kind) {
+        if (post.kind === 'group-invite' && act === 'group-request') {
+          event.stopPropagation();
+          if (this.hooks.requireLogin()) void this.groupJoinRequestSheet.open(post.group);
+          return;
+        }
         if (act === 'ad-cta' || (act === 'media' && post.kind === 'ad' && mediaKind(post) !== 'video' && post.ad.destination)) {
           event.stopPropagation();
           this.promoModule?.adClick(post.ad);

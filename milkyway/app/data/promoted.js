@@ -7,6 +7,7 @@ import { config } from '../config.js';
 import { api, auth, supabase } from '../core/net.js';
 import { lang } from '../core/i18n.js';
 import { profiles } from './profiles.js';
+import { loadGroupRecruitmentPosts } from './groups.js';
 
 const ACCOUNT = `${config.api.base}/milkyway-account`;
 export const AD_EVERY = 6;          // one sponsored slide after every 6 posts
@@ -16,6 +17,7 @@ const DISMISSED_KEY = 'mw_ads_dismissed';
 
 let adsPromise = null, adsAt = 0;
 let suggestPromise = null, suggestAt = 0, suggestFor = null;
+let groupInvitePromise = null, groupInviteAt = 0, groupInviteFor = null;
 const seen = new Set();
 
 const dismissed = () => { try { return new Map(Object.entries(JSON.parse(localStorage.getItem(DISMISSED_KEY) || '{}'))); } catch { return new Map(); } };
@@ -92,14 +94,33 @@ export function loadSuggestions() {
   return suggestPromise;
 }
 
+/** Active public/approval-required group invites (cached five minutes). */
+export function loadGroupInvites() {
+  const me = auth.userId || 'guest';
+  if (groupInvitePromise && groupInviteFor === me && Date.now() - groupInviteAt < 5 * 60_000) return groupInvitePromise;
+  groupInviteFor = me;
+  groupInviteAt = Date.now();
+  const request = loadGroupRecruitmentPosts(12).then(posts =>
+    (auth.userId || 'guest') === me ? posts : loadGroupInvites());
+  groupInvitePromise = request;
+  void request.catch(() => {
+    if (groupInvitePromise === request) groupInvitePromise = null;
+  });
+  return groupInvitePromise;
+}
+
 /** Inserts ad and suggestion slots between posts. Keys depend only on post positions, so they stay stable. */
-export function weave(posts, { ads = [], people = [] } = {}) {
+export function weave(posts, { ads = [], people = [], groups = [] } = {}) {
   const out = [];
   let adTurn = 0;
+  let groupTurn = 0;
   posts.forEach((post, index) => {
     out.push(post);
     const n = index + 1;
-    if (people.length && (n === SUGGEST_FIRST || (n > SUGGEST_FIRST && (n - SUGGEST_FIRST) % SUGGEST_EVERY === 0))) out.push(suggestItem(n));
+    if (groups.length && (n === 6 || (n > 6 && (n - 6) % 20 === 0))) {
+      const group = groups[groupTurn++ % groups.length];
+      out.push({ id: `group-invite:${group.id}:${n}`, kind: 'group-invite', group });
+    } else if (people.length && (n === SUGGEST_FIRST || (n > SUGGEST_FIRST && (n - SUGGEST_FIRST) % SUGGEST_EVERY === 0))) out.push(suggestItem(n));
     else if (ads.length && n % AD_EVERY === 0) out.push(adItem(ads[adTurn++ % ads.length], n));
   });
   return out;

@@ -4,7 +4,8 @@ import { profiles } from '../data/profiles.js';
 import { searchPeople } from '../data/messages.js';
 import {
   addGroupMembers, clearGroupMessages, createGroup, decideGroupRequest, deleteGroup, deleteGroupMessage,
-  isActiveGroupMember, joinGroup, leaveGroup, loadGroup, loadGroupMessages, onGroupMessage, removeGroupMember,
+  decideGroupJoinRequest, isActiveGroupMember, joinGroup, leaveGroup, loadGroup, loadGroupJoinRequests,
+  loadGroupRecruitmentPost, loadGroupMessages, onGroupMessage, publishGroupRecruitmentPost, removeGroupMember,
   validateGroupAvatarFile,
   sendGroupMedia, sendGroupMessage, sendGroupOneViewText, setGroupRole, updateGroup,
 } from '../data/groups.js';
@@ -398,14 +399,28 @@ class GroupManager {
       const data = await loadGroup(group.id);
       if (this.group?.id !== group.id) return;
       this.group = { ...group, ...data.group };
-      const profilesById = await profiles.many((data.members || []).map(member => member.user_id));
-      this.#render(data, profilesById);
+      const elevated = ['admin', 'co_admin', 'owner'].includes(this.group.role);
+      const supportsRecruitment = elevated && this.group.source !== 'public.groups';
+      const [joinRequests, recruitmentPost] = supportsRecruitment
+        ? await Promise.all([
+          loadGroupJoinRequests(group.id),
+          loadGroupRecruitmentPost(group.id),
+        ])
+        : [[], null];
+      if (this.group?.id !== group.id) return;
+      const profileIds = [
+        ...(data.members || []).map(member => member.user_id),
+        ...joinRequests.map(request => request.applicant_id),
+      ];
+      const profilesById = await profiles.many([...new Set(profileIds)]);
+      this.#render(data, profilesById, joinRequests, recruitmentPost);
     } catch (error) {
+      console.error('[groups] Group management data could not be loaded.', error);
       this.content.replaceChildren(h('p', { class: 'muted center' }, error?.message || t('retry')));
     }
   }
 
-  #render(data, profileMap) {
+  #render(data, profileMap, joinRequests = [], recruitmentPost = null) {
     const group = this.group;
     const elevated = ['admin', 'co_admin', 'owner'].includes(group.role);
     const creator = group.created_by === auth.userId;
@@ -444,20 +459,86 @@ class GroupManager {
         button(t('approve'), () => this.#decide(member.user_id, true), 'pill-btn hot'),
         button(t('reject'), () => this.#decide(member.user_id, false))));
     }
+    const recruitmentQueue = h('div', { class: 'group-member-list group-recruitment-queue' });
+    for (const request of joinRequests) {
+      const person = profileMap.get(request.applicant_id) || { name: 'MilkyWay' };
+      recruitmentQueue.append(h('article', { class: 'group-recruitment-request' },
+        h('div', { class: 'group-recruitment-request-person' },
+          avatar(person, 34),
+          h('div', {},
+            h('b', {}, person.name || 'MilkyWay'),
+            person.username ? h('small', { class: 'muted' }, `@${person.username}`) : null)),
+        h('p', { class: 'group-recruitment-request-message' }, request.message || 'No note provided.'),
+        h('div', { class: 'group-recruitment-request-actions' },
+          button('Approve', () => this.#reviewJoinRequest(request.id, true), 'pill-btn hot'),
+          button('Decline', () => this.#reviewJoinRequest(request.id, false), 'pill-btn'))));
+    }
 
     this.content.replaceChildren(...[
       h('p', { class: 'group-meta' }, `${active.length} ${t('groupMembers').toLowerCase()} · ${t(`joinModeLabel_${group.join_mode}`)}`),
       elevated ? this.#settingsForm(group) : null,
+      elevated && group.source !== 'public.groups' ? this.#recruitmentForm(group, recruitmentPost) : null,
       (elevated || group.members_can_invite) ? this.#inviteForm() : null,
       sectionTitle(t('groupMembers')), members,
       elevated ? sectionTitle(`${t('joinRequests')} (${pending.length})`) : null,
       elevated ? (pending.length ? pendingList : h('p', { class: 'muted' }, t('noJoinRequests'))) : null,
+      elevated && group.source !== 'public.groups' ? sectionTitle(`Orbit join requests (${joinRequests.length})`) : null,
+      elevated && group.source !== 'public.groups'
+        ? (joinRequests.length ? recruitmentQueue : h('p', { class: 'muted' }, 'No pending Orbit requests.')) : null,
       elevated && group.source !== 'public.groups' ? h('section', { class: 'group-message-management' },
         sectionTitle(t('messageManagement')),
         button(t('clearGroupMessages'), () => this.#clearMessages(), 'pill-btn danger')) : null,
       canDelete ? button(t('deleteGroup'), () => this.#delete(), 'pill-btn danger') : null,
       button(t('leaveGroup'), () => this.#leave(), 'pill-btn'),
     ].filter(child => child != null && child !== false));
+  }
+
+  #recruitmentForm(group, recruitmentPost) {
+    const category = h('input', {
+      class: 'field', maxlength: '60', value: recruitmentPost?.category || '',
+      placeholder: 'Category', 'aria-label': 'Group category',
+    });
+    const description = h('textarea', {
+      class: 'field', maxlength: '700', placeholder: 'What should new members know?',
+      'aria-label': 'Group invite description',
+    });
+    description.value = recruitmentPost?.description || '';
+    const tags = h('input', {
+      class: 'field', maxlength: '300', value: recruitmentPost?.tags?.join(', ') || '',
+      placeholder: 'Tags, separated by commas', 'aria-label': 'Group invite tags',
+    });
+    const save = button(recruitmentPost ? 'Update Orbit invite' : 'Publish on Orbit', async () => {
+      const text = description.value.trim();
+      if (!text) { description.focus(); return; }
+      save.disabled = true;
+      try {
+        await publishGroupRecruitmentPost({
+          groupId: group.id,
+          category: category.value.trim(),
+          description: text,
+          tags: tags.value.split(',').map(tag => tag.trim()).filter(Boolean).slice(0, 8),
+        });
+        toast(recruitmentPost ? 'Orbit invite updated.' : 'Group invite published on Orbit.');
+        this.onChanged?.();
+        await this.open(this.group);
+      } catch (error) {
+        console.error('[groups] Orbit invite could not be published.', error);
+        toast(error?.message || t('groupActionFailed'));
+      } finally {
+        save.disabled = false;
+      }
+    }, 'pill-btn hot');
+    const unavailable = group.join_mode === 'invite_only';
+    save.disabled = unavailable;
+    return h('section', { class: 'group-settings group-recruitment-editor' },
+      sectionTitle('Recruit members on Orbit'),
+      h('p', { class: 'muted' }, unavailable
+        ? 'Set this group to Public or Approval Required to publish an invite.'
+        : 'Your invite appears in the Orbit feed.'),
+      h('label', { class: 'group-field' }, h('span', {}, 'Category'), category),
+      h('label', { class: 'group-field' }, h('span', {}, 'Description'), description),
+      h('label', { class: 'group-field' }, h('span', {}, 'Tags'), tags),
+      save);
   }
 
   #settingsForm(group) {
@@ -608,6 +689,18 @@ class GroupManager {
       await decideGroupRequest(this.group.id, userId, approve);
       this.onChanged?.(); await this.open(this.group);
     } catch (error) { toast(error?.message || t('groupActionFailed')); }
+  }
+
+  async #reviewJoinRequest(requestId, approve) {
+    try {
+      await decideGroupJoinRequest(requestId, approve);
+      toast(approve ? 'Join request approved.' : 'Join request declined.');
+      this.onChanged?.();
+      await this.open(this.group);
+    } catch (error) {
+      console.error('[groups] Orbit join request could not be reviewed.', error);
+      toast(error?.message || t('groupActionFailed'));
+    }
   }
 
   async #leave() {

@@ -8,10 +8,29 @@ import { loadSuggestions } from '../data/promoted.js';
 import { actions } from '../data/feed.js';
 import { isLiveSession, withLiveStatusFallback } from '../data/live.js';
 import { safePublicText } from '../data/usernames.js';
+import { mediaKind, poster } from '../core/media.js';
 import { Sheet } from './sheet.js';
 import { avatar, h, icon, toast } from './dom.js';
 
 const displayText = safePublicText;
+const suggestionPreview = post => {
+  const mediaUrl = typeof post?.media_url === 'string' ? post.media_url.trim() : '';
+  const type = typeof post?.media_type === 'string' ? post.media_type.toLowerCase() : '';
+  const video = mediaKind(post) === 'video';
+  if (!mediaUrl || type.startsWith('audio')) return null;
+  const source = video ? poster(mediaUrl) : mediaUrl;
+  const fallback = video ? { poster_url: '', video: true } : { thumbnail_url: '', video: false };
+  if (!source || mediaKind({ media_url: source }) === 'video') return fallback;
+  try {
+    const url = new URL(source);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return fallback;
+    return video
+      ? { poster_url: url.href, video: true }
+      : { thumbnail_url: url.href, video: false };
+  } catch {
+    return fallback;
+  }
+};
 const personIsOnline = id => Boolean(
   id && typeof presence?.isOnline === 'function' && presence.isOnline(String(id)) === true,
 );
@@ -541,8 +560,9 @@ export class FollowersView {
         for (const post of data || []) {
           const id = String(post.author_id || '');
           const list = this.suggestionPreviews.get(id) || [];
-          if (list.length < 3 && typeof post.media_url === 'string' && post.media_url) {
-            list.push({ url: post.media_url, video: post.media_type === 'video' });
+          const preview = suggestionPreview(post);
+          if (list.length < 3 && preview) {
+            list.push(preview);
             this.suggestionPreviews.set(id, list);
           }
         }
@@ -745,11 +765,34 @@ export class FollowersView {
     const previews = this.suggestionPreviews?.get(safe.id) || [];
     if (previews.length) {
       const strip = h('div', { class: 'connection-previews', 'aria-label': t('recentPosts'), 'data-no-swipe': true });
-      for (const post of previews) strip.append(
-        h('button', { type: 'button', 'aria-label': t('viewPost'), onclick: () => this.openProfile?.(safe) },
-          h('img', { src: post.url, alt: '', loading: 'lazy', decoding: 'async' }),
-          post.video ? h('span', { class: 'connection-preview-play', 'aria-hidden': 'true', html: icon.play }) : null),
-      );
+      for (const post of previews) {
+        const button = h('button', {
+          type: 'button', 'aria-label': t('viewPost'), onclick: () => this.openProfile?.(safe),
+        });
+        const fallback = () => {
+          button.classList.add('connection-preview-failed');
+          if (!button.querySelector('.connection-preview-fallback')) {
+            button.append(h('span', {
+              class: 'connection-preview-fallback', 'aria-hidden': 'true', html: icon.play,
+            }));
+          }
+        };
+        const source = post.poster_url || post.thumbnail_url;
+        if (source) {
+          const image = h('img', { src: source, alt: '', loading: 'lazy', decoding: 'async' });
+          image.addEventListener('error', () => {
+            image.remove();
+            fallback();
+          }, { once: true });
+          button.append(image);
+        } else {
+          fallback();
+        }
+        if (post.video) button.append(h('span', {
+          class: 'connection-preview-play', 'aria-hidden': 'true', html: icon.play,
+        }));
+        strip.append(button);
+      }
       row.append(strip);
     }
     const dismiss = h('button', {

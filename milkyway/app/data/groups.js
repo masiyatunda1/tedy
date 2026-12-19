@@ -104,6 +104,93 @@ export async function discoverGroups(query = '') {
   return data?.groups || [];
 }
 
+export async function loadGroupRecruitmentPosts(limit = 12) {
+  const client = await supabase();
+  const { data, error } = await client.rpc('mw_group_recruitment_feed', {
+    p_limit: Math.max(1, Math.min(30, Number(limit) || 12)),
+  });
+  if (error) throw error;
+  if (!Array.isArray(data)) throw new Error('Supabase returned an invalid group recruitment feed.');
+  return data.map(post => ({
+    id: String(post.post_id),
+    group_id: String(post.group_id),
+    name: String(post.group_name || ''),
+    category: String(post.category || ''),
+    description: String(post.description || ''),
+    tags: Array.isArray(post.tags) ? post.tags.filter(tag => typeof tag === 'string').slice(0, 8) : [],
+    avatar_url: String(post.avatar_url || ''),
+    join_mode: String(post.join_mode || ''),
+    member_count: Math.max(0, Number(post.member_count) || 0),
+    request_status: ['pending', 'approved', 'rejected'].includes(post.request_status) ? post.request_status : '',
+  }));
+}
+
+export async function loadGroupRecruitmentPost(groupId) {
+  const client = await supabase();
+  const { data, error } = await client.rpc('mw_group_recruitment_post_for_admin', { p_group: groupId });
+  if (error) throw error;
+  return Array.isArray(data) ? data[0] || null : null;
+}
+
+export async function publishGroupRecruitmentPost({ groupId, category, description, tags }) {
+  const client = await supabase();
+  const { data, error } = await client.rpc('mw_group_recruitment_post_upsert', {
+    p_group: groupId,
+    p_category: category,
+    p_description: description,
+    p_tags: tags,
+  });
+  if (error) throw error;
+  if (typeof data !== 'string' || !UUID.test(data)) throw new Error('Supabase returned an invalid group invite id.');
+  return data;
+}
+
+export async function loadOwnGroupJoinRequest(postId) {
+  if (!auth.userId) throw new Error('Sign in before checking a group request.');
+  const client = await supabase();
+  const { data, error } = await client.from('group_join_requests')
+    .select('id,status,message,created_at')
+    .eq('post_id', postId)
+    .eq('applicant_id', auth.userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data || null;
+}
+
+export async function submitGroupJoinRequest(postId, message) {
+  const client = await supabase();
+  const { data, error } = await client.rpc('mw_group_join_request_submit', {
+    p_post: postId,
+    p_message: message,
+  });
+  if (error) throw error;
+  if (!data || !['pending', 'approved', 'rejected'].includes(data.status)) {
+    throw new Error('Supabase returned an invalid group request status.');
+  }
+  return data;
+}
+
+export async function loadGroupJoinRequests(groupId) {
+  const client = await supabase();
+  const { data, error } = await client.rpc('mw_group_join_requests_for_group', { p_group: groupId });
+  if (error) throw error;
+  if (!Array.isArray(data)) throw new Error('Supabase returned an invalid group request queue.');
+  return data;
+}
+
+export async function decideGroupJoinRequest(requestId, approve) {
+  const client = await supabase();
+  const { data, error } = await client.rpc('mw_group_join_request_decide', {
+    p_request: requestId,
+    p_approve: approve === true,
+  });
+  if (error) throw error;
+  if (!data || !['approved', 'rejected'].includes(data.status)) {
+    throw new Error('Supabase returned an invalid reviewed group request.');
+  }
+  return data;
+}
+
 export async function loadGroup(id) {
   return request('group', { timeout: 12000 }, `&id=${encodeURIComponent(id)}`);
 }
