@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.masiyatunda.milkyway",
+      "sha256_cert_fingerprints": [
+        "48:E3:F7:B6:A2:63:72:E0:E4:E4:63:49:DF:03:F2:CD:61:B1:76:F7:A8:19:67:72:54:2F:85:05:A9:ED:8F:A7"
+      ]
+    }
+  }
+]
