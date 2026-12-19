@@ -121,6 +121,103 @@ html[data-view="walkie"] .topbar { display: none; }
   .topbar-walkie { gap: 3px; padding-inline: 5px; font-size: 10px; }
   .profile-search { width: 34px; height: 34px; }
 }
+.install-app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 31px;
+  padding: 4px 8px;
+  border: 1px solid rgba(190,174,255,.25);
+  border-radius: 7px;
+  background: rgba(25,24,61,.64);
+  color: #e7e0ff;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.install-app-button[hidden] { display: none !important; }
+.install-app-button svg { width: 15px; height: 15px; }
+@media (max-width: 380px) {
+  .install-app-button { width: 31px; min-width: 31px; justify-content: center; padding-inline: 0; }
+  .install-app-label { display: none; }
+}
+.install-guide {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  align-items: end;
+}
+.install-guide-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(1,2,12,.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.install-guide-sheet {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  max-height: min(72dvh, 500px);
+  overflow: auto;
+  justify-self: center;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  border: 1px solid rgba(190,174,255,.24);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(155deg, rgba(28,27,73,.98), rgba(7,10,34,.99));
+  color: var(--fg);
+  box-shadow: 0 -12px 40px rgba(0,0,0,.4);
+}
+.install-guide-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.install-guide-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(190,174,255,.3);
+  border-radius: 50%;
+  color: var(--starlight);
+  font-size: 10px;
+  font-weight: 850;
+}
+.install-guide-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(190,174,255,.24);
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+  color: var(--fg);
+  font-size: 22px;
+}
+.install-guide-sheet h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; }
+.install-guide-path {
+  margin: 0 0 10px;
+  color: var(--starlight);
+  font-size: 14px;
+  font-weight: 800;
+}
+.install-guide-copy { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
+.install-guide-done {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(190,174,255,.3);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(122,76,197,.8), rgba(47,105,182,.75));
+  color: #fff;
+  font-weight: 800;
+}
+@media (min-width: 640px) {
+  .install-guide { align-items: center; padding: 20px; }
+  .install-guide-sheet { border-bottom: 1px solid rgba(190,174,255,.24); border-radius: 22px; }
+}
 /* ---- Milky Way atmosphere & watermark ------------------------------------------------------------------------ */
 .cosmos-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:

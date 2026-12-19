@@ -4,6 +4,9 @@ import { extraLocales } from './locales.js';
 const strings = {
   en: {
     feedLabel: 'Feed', mainNavigation: 'Main navigation', splashLabel: 'MilkyWay — Freedom. Truth. Light.',
+    installApp: 'Install', installGuideTitle: 'Add MilkyWay to your Home Screen', installGuidePath: 'Share > Add to Home Screen',
+    installGuideInstructions: 'In Safari, tap Share, choose Add to Home Screen, then tap Add.',
+    installGuideDone: 'Done / Already installed', installGuideClose: 'Close installation guide',
     requestTimeout: 'The connection is slow. Check your network and try again.', callServiceError: 'Could not connect to the call service. Check your connection or try again.', callServiceLimited: 'The call service has reached a usage limit. Please try again later.', savedPosts: 'Saved posts', likedPosts: 'Liked posts', privatePosts: 'Private posts', noPrivatePosts: 'No private posts yet', postVisibilityUpdated: 'Post visibility updated', makePrivate: 'Make private', makePublic: 'Make public', profileContent: 'Profile content', privateActivity: 'Only you can view this section', viewCount: 'views', noSaved: 'No saved posts yet', unsave: 'Remove',
     forYou: 'For You', friends: 'Friends', friendsFeedOptions: 'Friends and Community feeds', following: 'Following', community: 'Community', live: 'LIVE', home: 'Orbit', create: 'Create', inbox: 'Messages', me: 'Nova', explore: 'Explore',
     desktopRailTitle: 'Your space, at a glance', desktopRailCopy: 'Keep your feed centered while your community tools stay close.',
@@ -420,6 +423,9 @@ const strings = {
   },
   sw: {
     feedLabel: 'Mtiririko', mainNavigation: 'Urambazaji mkuu', splashLabel: 'MilkyWay — Uhuru. Ukweli. Mwanga.',
+    installApp: 'Sakinisha', installGuideTitle: 'Ongeza MilkyWay kwenye Skrini ya Mwanzo', installGuidePath: 'Shiriki > Ongeza kwenye Skrini ya Mwanzo',
+    installGuideInstructions: 'Kwenye Safari, gusa Shiriki, chagua Ongeza kwenye Skrini ya Mwanzo, kisha gusa Ongeza.',
+    installGuideDone: 'Tayari / Nimeshasakinisha', installGuideClose: 'Funga mwongozo wa usakinishaji',
     requestTimeout: 'Mtandao uko polepole. Angalia muunganisho wako na ujaribu tena.', callServiceError: 'Imeshindikana kuunganisha huduma ya simu. Angalia mtandao au ujaribu tena.', callServiceLimited: 'Huduma ya simu imefikia kikomo cha matumizi. Tafadhali jaribu tena baadaye.', savedPosts: 'Post zilizohifadhiwa', likedPosts: 'Post ulizopenda', privatePosts: 'Post binafsi', noPrivatePosts: 'Bado hakuna post binafsi', postVisibilityUpdated: 'Mwonekano wa post umesasishwa', makePrivate: 'Fanya iwe binafsi', makePublic: 'Fanya iwe ya umma', profileContent: 'Maudhui ya wasifu', privateActivity: 'Ni wewe pekee unayeweza kuona sehemu hii', viewCount: 'mionekano', noSaved: 'Bado hujahifadhi post yoyote', unsave: 'Ondoa',
     forYou: 'Kwa Ajili Yako', friends: 'Marafiki', friendsFeedOptions: 'Mipasho ya Marafiki na Jumuiya', following: 'Unaowafuata', community: 'Jumuiya', live: 'LIVE', home: 'Orbit', create: 'Tengeneza', inbox: 'Ujumbe', me: 'Nova', explore: 'Gundua',
     desktopRailTitle: 'Nafasi yako kwa muhtasari', desktopRailCopy: 'Tazama mtiririko wako katikati huku zana za jumuiya zikiwa karibu.',

@@ -14,7 +14,7 @@
 <!-- Connections are opened early; nothing here blocks rendering. -->
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="splash.css?v=2"><link rel="preload" as="image" href="brand/milkyway-splash.webp" fetchpriority="high">
-<link rel="stylesheet" href="app/app.css?v=44">
+<link rel="stylesheet" href="app/app.css?v=45">
 <link rel="modulepreload" href="app/main.js">
 <link rel="modulepreload" href="app/config.js">
 <link rel="modulepreload" href="app/core/store.js">
@@ -27,6 +27,7 @@
 <link rel="modulepreload" href="app/ui/feed-view.js">
 <link rel="modulepreload" href="app/ui/pager.js">
 <link rel="modulepreload" href="app/ui/playback.js">
+<script src="install-prompt.js" defer></script>
 </head>
 <body>
 <div id="mwSplash" class="mw-splash" role="img" aria-label="MilkyWay — Freedom. Truth. Light." data-i18n-aria-label="splashLabel"><img class="mw-splash-art" src="brand/milkyway-splash.webp" alt="" decoding="sync" fetchpriority="high"></div><script type="module" src="splash.js?v=2"></script>
@@ -40,6 +41,10 @@
     <button class="topbar-walkie" type="button" data-nav="walkie" data-i18n-aria-label="walkieTalkie" aria-label="Walkie-Talkie">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7a6 6 0 0 0 0 10m8-10a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16m14-16a10 10 0 0 1 0 16"/></svg>
       <span data-i18n="walkieNav">Walkie</span>
+    </button>
+    <button id="installAppButton" class="install-app-button" type="button" hidden aria-controls="installGuide" aria-expanded="false" aria-label="Install app" data-i18n-aria-label="installApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      <span class="install-app-label" data-i18n="installApp">Install</span>
     </button>
   </div>
   <div id="liveAmbientControls" class="live-ambient-controls" hidden>
@@ -105,6 +110,20 @@
   <button class="nav-btn" type="button" data-nav="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z"/></svg><span data-i18n="inbox">Messages</span></button>
   <button class="nav-btn" type="button" data-nav="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.5-8 5.5V22h16v-2.5c0-3-3.6-5.5-8-5.5z"/><path d="M19.5 1.5l.75 2.25L22.5 4.5l-2.25.75L19.5 7.5l-.75-2.25L16.5 4.5l2.25-.75z"/></svg><span data-i18n="me">Nova</span></button>
 </nav>
+
+<section id="installGuide" class="install-guide" hidden>
+  <button class="install-guide-backdrop" type="button" data-install-guide-dismiss tabindex="-1" aria-label="Close installation guide" data-i18n-aria-label="installGuideClose"></button>
+  <div class="install-guide-sheet" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle" tabindex="-1">
+    <div class="install-guide-heading">
+      <span class="install-guide-mark" aria-hidden="true">MW</span>
+      <button class="install-guide-close" type="button" data-install-guide-dismiss aria-label="Close installation guide" data-i18n-aria-label="installGuideClose">×</button>
+    </div>
+    <h2 id="installGuideTitle" data-i18n="installGuideTitle">Add MilkyWay to your Home Screen</h2>
+    <p class="install-guide-path" data-i18n="installGuidePath">Share &gt; Add to Home Screen</p>
+    <p class="install-guide-copy" data-i18n="installGuideInstructions">In Safari, tap Share, choose Add to Home Screen, then tap Add.</p>
+    <button class="install-guide-done" type="button" data-install-guide-done data-i18n="installGuideDone">Done / Already installed</button>
+  </div>
+</section>
 
 <noscript><p class="noscript">MilkyWay needs JavaScript to run.</p></noscript>
 <!-- Optional provider overrides (LiveKit URL, Cloudinary, …) go in window.MW_CONFIG before this line; see app/config.js. -->
