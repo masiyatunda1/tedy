@@ -42,20 +42,22 @@ if (!issues.some(x => x.includes('Potential sensitive'))) console.log('PASS: no 
 
 const cap = JSON.parse(read('capacitor.config.json'));
 if (cap.server?.url) warnings.push(`Capacitor uses remote server.url (${cap.server.url}); bundled Android app depends on network for its web UI and cannot be assumed to boot offline from local assets.`);
-const splash = path.join(root, 'android/capacitor/app/src/main/res/drawable/splash.png');
+const splash = path.join(root, 'android/native-src/res/drawable/qunda_splash.webp');
 if (!fs.existsSync(splash)) issues.push('Android splash image is missing.');
 else {
   const bytes = fs.readFileSync(splash);
-  const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-  if (bytes.length < 24 || !bytes.subarray(0, 8).equals(pngSignature)) issues.push('Android splash image is not a valid PNG.');
-  else console.log(`PASS: Android splash image is a recognizable PNG (${bytes.length} bytes)`);
+  const isWebp = bytes.length >= 16
+    && bytes.subarray(0, 4).toString('ascii') === 'RIFF'
+    && bytes.subarray(8, 12).toString('ascii') === 'WEBP';
+  if (!isWebp) issues.push('QUNDA Android splash image is not a valid WebP asset.');
+  else console.log(`PASS: QUNDA Android splash image is a recognizable WebP (${bytes.length} bytes)`);
 }
 
-const apk = path.join(root, 'milkyway/download/MilkyWay.apk');
-if (!fs.existsSync(apk)) issues.push('Downloadable Android APK is missing.');
+const apk = path.join(root, 'milkyway/download/QUNDA.apk');
+if (!fs.existsSync(apk)) issues.push('Downloadable QUNDA Android APK is missing.');
 else {
   const bytes = fs.readFileSync(apk);
-  if (bytes.length < 1024 * 1024 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) issues.push('Downloadable Android APK is missing, truncated, or not a ZIP-based APK.');
+  if (bytes.length < 1024 * 1024 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) issues.push('Downloadable QUNDA APK is missing, truncated, or not a ZIP-based APK.');
   else console.log(`PASS: downloadable Android APK exists (${bytes.length} bytes)`);
 }
 

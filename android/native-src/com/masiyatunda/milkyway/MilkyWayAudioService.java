@@ -71,8 +71,8 @@ public final class MilkyWayAudioService extends Service {
         NotificationManager manager = getSystemService(NotificationManager.class);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager != null) {
             NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, "MilkyWay background audio", NotificationManager.IMPORTANCE_LOW);
-            channel.setDescription("Shows when MilkyWay audio or a call is active in the background.");
+                CHANNEL_ID, "QUNDA background audio", NotificationManager.IMPORTANCE_LOW);
+            channel.setDescription("Shows when QUNDA audio or a call is active in the background.");
             manager.createNotificationChannel(channel);
         }
 
@@ -86,7 +86,7 @@ public final class MilkyWayAudioService extends Service {
             ? new Notification.Builder(this, CHANNEL_ID)
             : new Notification.Builder(this).setPriority(Notification.PRIORITY_LOW);
         builder
-            .setContentTitle("MilkyWay audio active")
+            .setContentTitle("QUNDA audio active")
             .setContentText(microphoneActive ? "Your audio call is continuing." : "Audio playback is continuing.")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setCategory(microphoneActive ? Notification.CATEGORY_CALL : Notification.CATEGORY_TRANSPORT)

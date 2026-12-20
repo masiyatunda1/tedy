@@ -1,4 +1,8 @@
 (() => {
+  const nativeApp = typeof globalThis.Capacitor?.isNativePlatform === 'function'
+    && globalThis.Capacitor.isNativePlatform();
+  if (!nativeApp && !location.pathname.startsWith('/milkyway/')) return;
+
   const replaceBrandText = (value) => String(value)
     .replace(/Milky\s*Way|MilkyWay|M1Q/gi, 'QUNDA')
     .replace(/MilkyWay — (?:Freedom\. Truth\. Light\.|Uhuru\. Ukweli\. Nuru\.|Liberté\. Vérité\. Lumière\.|Libertad\. Verdad\. Luz\.|Liberdade\. Verdade\. Luz\.|Freiheit\. Wahrheit\. Licht\.|Свобода\. Истина\. Свет\.|自由、真理与光明。|自由。真実。光。)/gi, 'QUNDA — FREEDOM. TRUTH. ONE VOICE.')

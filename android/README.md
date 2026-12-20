@@ -1,8 +1,10 @@
-# MilkyWay Android release
+# QUNDA Android release
 
-The Android project is generated from `@capacitor/android` into `android/capacitor` by the release workflow. Native overrides live in `android/native-src` and are copied into that generated project before each build.
+The Android source of truth is `capacitor.config.json`, the QUNDA app shell under `milkyway/`, and the native overrides under `android/native-src/`. `npm.cmd run android:sync` stages the web shell into the generated `android/capacitor-web/` directory (excluding APK downloads), runs Capacitor sync into `android/capacitor/`, then applies the native overrides. Do not edit the generated staging directory or generated Capacitor project as a source.
 
-The app starts at `https://www.masiyatunda.com/milkyway/`, the canonical app URL that returns without a redirect. The native plugin provides the in-app Back/Exit action, Google sign-in in an AndroidX Custom Tab, app version information, Firebase client initialization, and persistent media downloads through Android's DownloadManager.
+The app's native display name and application ID are intentionally distinct: the displayed name is `QUNDA`, while `applicationId` stays `com.masiyatunda.milkyway` to preserve in-place updates, Play Billing identity, OAuth callbacks, and existing installations. Do not change the application ID for a rebrand; a different ID is a separate Android app and cannot update installed copies. The app continues to load `https://www.masiyatunda.com/milkyway/` so its WebView origin and existing user storage remain unchanged.
+
+The root website has its own `manifest.webmanifest` and MASIYATUNDA icons. The app's `milkyway/manifest.json`, QUNDA native icons, and QUNDA splash are separate. The WebView keeps a branded retry screen visible until the app shell initializes; the service worker cache identifier is explicitly versioned as `milkyway-v273-qunda-brand`.
 
 ## Background playback and calls
 
@@ -16,6 +18,90 @@ npm.cmd run android:sync
 ```
 
 The APK is written to `android\capacitor\app\build\outputs\apk\debug\app-debug.apk`. A compatible JDK and Android SDK must be installed and configured to build it.
+
+## Production release build
+
+Use the existing production keystore. Keep its file and passwords outside source control. The release version code must be greater than the currently published version (`34` in this checkout). The following example uses version `35`; change it if a higher code has already been published.
+
+```powershell
+$env:ANDROID_RELEASE_VERSION_CODE = '35'
+$env:ANDROID_RELEASE_VERSION_NAME = '35.0.0'
+$env:ANDROID_RELEASE_KEYSTORE_PATH = 'C:\secure\android-release.jks'
+$env:ANDROID_RELEASE_KEY_ALIAS = Read-Host 'Release key alias'
+$storePassword = Read-Host 'Keystore password' -AsSecureString
+$keyPassword = Read-Host 'Key password' -AsSecureString
+$env:ANDROID_RELEASE_STORE_PASSWORD = [System.Net.NetworkCredential]::new('', $storePassword).Password
+$env:ANDROID_RELEASE_KEY_PASSWORD = [System.Net.NetworkCredential]::new('', $keyPassword).Password
+
+npm.cmd ci
+npm.cmd run android:sync
+.\android\capacitor\gradlew.bat -p .\android\capacitor clean assembleRelease
+
+$releaseApk = Resolve-Path '.\android\capacitor\app\build\outputs\apk\release\app-release.apk'
+$androidSdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+if (-not $androidSdk) { throw 'Set ANDROID_SDK_ROOT or ANDROID_HOME to the Android SDK directory.' }
+$buildTools = Get-ChildItem (Join-Path $androidSdk 'build-tools') -Directory |
+  Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+$aapt = Join-Path $buildTools.FullName 'aapt.exe'
+$apksigner = Join-Path $buildTools.FullName 'apksigner.bat'
+
+& $apksigner verify --verbose $releaseApk
+if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
+$badging = & $aapt dump badging $releaseApk
+$badging | Select-String 'package:|application-label:|application-icon'
+if (($badging -join "`n") -notmatch "application-label:'QUNDA'") { throw 'APK label is not QUNDA.' }
+if (($badging -join "`n") -notmatch "application-icon-\d+:'res/mipmap-[^']*ic_launcher") { throw 'APK launcher icon is missing.' }
+
+$entries = & jar tf $releaseApk
+$entries | Select-String 'assets/public/(index.html|manifest.json|app/main.js)|res/mipmap-.*/ic_launcher|res/drawable/qunda_(icon|splash)'
+if (($entries -join "`n") -notmatch 'res/mipmap-[^/]+/ic_launcher\.webp') { throw 'QUNDA launcher mipmap is missing.' }
+if (($entries -join "`n") -notmatch 'res/drawable[^/]*/qunda_splash\.webp') { throw 'QUNDA splash asset is missing.' }
+foreach ($required in @('assets/public/index.html', 'assets/public/manifest.json', 'assets/public/app/main.js')) {
+  if ($entries -notcontains $required) { throw "APK is missing $required." }
+}
+
+npm.cmd run android:package
+npm.cmd run release:check
+npm.cmd run build:cloudflare
+
+Remove-Item Env:ANDROID_RELEASE_STORE_PASSWORD, Env:ANDROID_RELEASE_KEY_PASSWORD -ErrorAction SilentlyContinue
+```
+
+`MilkyWay.apk` is only retained as a legacy URL/file alias; publishing now requires `milkyway\download\QUNDA.apk` and copies that exact QUNDA-signed APK to compatibility URLs. It is never used as a fallback input.
+
+To purge the cached website identity and APK after deployment, set `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_API_TOKEN` in the current PowerShell session, then run:
+
+```powershell
+$zoneId = $env:CLOUDFLARE_ZONE_ID
+$urls = @(
+  'https://masiyatunda.com/',
+  'https://www.masiyatunda.com/',
+  'https://masiyatunda.com/manifest.webmanifest',
+  'https://www.masiyatunda.com/manifest.webmanifest',
+  'https://masiyatunda.com/img/masiyatunda-logo-192.webp',
+  'https://www.masiyatunda.com/img/masiyatunda-logo-192.webp',
+  'https://masiyatunda.com/milkyway-apk.html',
+  'https://www.masiyatunda.com/milkyway-apk.html',
+  'https://masiyatunda.com/milkyway/download/QUNDA.apk',
+  'https://www.masiyatunda.com/milkyway/download/QUNDA.apk',
+  'https://masiyatunda.com/milkyway/download/MilkyWay.apk',
+  'https://www.masiyatunda.com/milkyway/download/MilkyWay.apk',
+  'https://masiyatunda.com/MilkyWay.apk',
+  'https://www.masiyatunda.com/MilkyWay.apk',
+  "https://masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
+  "https://www.masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
+  'https://masiyatunda.com/QUNDA.apk',
+  'https://www.masiyatunda.com/QUNDA.apk',
+  'https://masiyatunda.com/download/QUNDA.apk',
+  'https://www.masiyatunda.com/download/QUNDA.apk'
+)
+$body = @{ files = $urls } | ConvertTo-Json -Depth 3
+Invoke-RestMethod -Method Post `
+  -Uri "https://api.cloudflare.com/client/v4/zones/$zoneId/purge_cache" `
+  -Headers @{ Authorization = "Bearer $env:CLOUDFLARE_API_TOKEN" } `
+  -ContentType 'application/json' `
+  -Body $body
+```
 
 Password-reset links use Android verified HTTPS App Links. The host serves `/.well-known/assetlinks.json`; its fingerprint must include the release signing certificate used by Google Play (and any locally installed debug certificate used for testing). The checked-in association currently includes the debug APK fingerprint only, so add the Play App Signing SHA-256 fingerprint before publishing a release that should open directly in the app.
 
@@ -51,16 +137,7 @@ select vault.create_secret('<same-random-value-as-FCM_WEBHOOK_SECRET>', 'FCM_WEB
 
 The migration relays published-post and incoming-call events through `pg_net`. Delivery is best-effort: if provider credentials or a user's push permission/device token are missing, the database write and call setup still succeed. Browsers must allow notifications; iOS web push requires an installed home-screen web app on supported iOS versions. Incoming call push alerts open the authorized call screen; native/OS background policies may require the user to tap the alert before microphone or camera access can start.
 
-The workflow builds a signed release APK. Before running `.github/workflows/android-apk.yml`, add these repository Actions secrets using the existing Android release keystore:
-
-- `ANDROID_RELEASE_KEYSTORE_BASE64`
-- `ANDROID_RELEASE_STORE_PASSWORD`
-- `ANDROID_RELEASE_KEY_ALIAS`
-- `ANDROID_RELEASE_KEY_PASSWORD`
-
-Never commit the keystore or its passwords. The workflow decodes the base64 keystore into the runner's temporary directory and passes signing credentials to Gradle through environment variables; credentials are not written into the generated project. On a successful build, Actions commits the generated Android project and signed `milkyway/download/MilkyWay.apk` to the branch that triggered the build.
-
-The Cloudflare build publishes the APK at a versioned URL and rewrites homepage download links to that immutable file. Byte-range requests are enabled so interrupted downloads can resume; `/MilkyWay.apk` remains a compatibility link.
+The Cloudflare build publishes the APK at a versioned QUNDA URL. Byte-range requests remain enabled for interrupted downloads, and legacy APK paths are aliases of the current QUNDA release.
 
 ## Google Play coin purchases
 

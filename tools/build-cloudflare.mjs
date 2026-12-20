@@ -48,9 +48,9 @@ const appVersion = { buildId, updatedAt: new Date().toISOString() };
 writeFileSync(join(out, 'milkyway', 'app', 'app-version.json'), `${JSON.stringify(appVersion, null, 2)}\n`);
 const workerPath = join(out, 'milkyway', 'sw.js');
 const workerSource = readFileSync(workerPath, 'utf8');
-const versionedWorker = workerSource.replace(/const CACHE='[^']+';/, `const CACHE='milkyway-${buildId}';`);
-if (versionedWorker === workerSource) throw new Error('Could not set the deployment version in the MilkyWay service worker.');
-writeFileSync(workerPath, versionedWorker);
+if (!workerSource.includes("const CACHE='milkyway-v273-qunda-brand';")) {
+  throw new Error('The QUNDA service worker cache version must be explicitly updated when the app shell changes.');
+}
 
 {
   const appIndex = join(out, 'milkyway', 'index.html');
@@ -71,19 +71,34 @@ writeFileSync(workerPath, versionedWorker);
 
 // The APK is published under a name that carries its version. Download managers resume interrupted
 // downloads with byte ranges; a versioned file never changes underneath it, so a resumed download can't
-// mix two builds. The compatibility /MilkyWay.apk route remains for existing links.
+// mix two builds. Legacy download URLs remain aliases, but never serve a legacy source artifact.
 const downloads = join(out, 'milkyway', 'download');
 const release = JSON.parse(readFileSync(join(downloads, 'version.json'), 'utf8'));
 const qundaApkPath = join(downloads, 'QUNDA.apk');
-const compatibilityApkPath = join(downloads, 'MilkyWay.apk');
-const apkPath = existsSync(qundaApkPath) ? qundaApkPath : compatibilityApkPath;
-if (!Number.isInteger(release.versionCode) || !existsSync(apkPath)) throw new Error('milkyway/download needs QUNDA.apk or MilkyWay.apk compatibility APK and a valid version.json.');
+const apkPath = qundaApkPath;
+if (!Number.isInteger(release.versionCode)
+  || typeof release.versionName !== 'string'
+  || !/^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/.test(release.versionName)
+  || !existsSync(apkPath)) {
+  throw new Error('milkyway/download/QUNDA.apk and valid version.json metadata are required for publishing.');
+}
 const apkHeader = readFileSync(apkPath).subarray(0, 2);
 if (statSync(apkPath).size < 1024 * 1024 || apkHeader[0] !== 0x50 || apkHeader[1] !== 0x4b) {
-  throw new Error('milkyway/download/MilkyWay.apk is missing, truncated, or not a ZIP-based APK.');
+  throw new Error('milkyway/download/QUNDA.apk is missing, truncated, or not a ZIP-based APK.');
 }
+const apkPage = join(out, 'milkyway-apk.html');
+const apkPageSource = readFileSync(apkPage, 'utf8');
+if (!/"softwareVersion":\s*"[^"]*"/.test(apkPageSource)
+  || !/<strong>Latest version<\/strong><span>[^<]*/.test(apkPageSource)) {
+  throw new Error('The QUNDA APK download page is missing version metadata fields.');
+}
+const apkPageHtml = apkPageSource
+  .replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":${JSON.stringify(release.versionName)}`)
+  .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, `$1${release.versionName} (version code ${release.versionCode})`);
+writeFileSync(apkPage, apkPageHtml);
 const publicDownloads = join(out, 'download');
 mkdirSync(publicDownloads, { recursive: true });
+copyFileSync(apkPath, join(downloads, 'MilkyWay.apk'));
 copyFileSync(apkPath, join(publicDownloads, 'QUNDA.apk'));
 copyFileSync(apkPath, join(publicDownloads, 'MilkyWay.apk'));
 copyFileSync(apkPath, join(out, 'MilkyWay.apk'));

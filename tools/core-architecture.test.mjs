@@ -22,6 +22,42 @@ const A = '11111111-1111-4111-8111-111111111111'; // public author
 const B = '22222222-2222-4222-8222-222222222222'; // private author
 const P = n => `aaaaaaaa-aaaa-4aaa-8aaa-${String(n).padStart(12, '0')}`;
 
+test('website identity stays Masiyatunda while the Android shell and APK are QUNDA', () => {
+  const site = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const websiteManifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+  const appManifest = JSON.parse(readFileSync(new URL('../milkyway/manifest.json', import.meta.url), 'utf8'));
+  const appHtml = readFileSync(new URL('../milkyway/index.html', import.meta.url), 'utf8');
+  const apkPage = readFileSync(new URL('../milkyway-apk.html', import.meta.url), 'utf8');
+  const capacitor = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
+  const buildWeb = readFileSync(new URL('../tools/build-android-web.mjs', import.meta.url), 'utf8');
+  const buildCloudflare = readFileSync(new URL('../tools/build-cloudflare.mjs', import.meta.url), 'utf8');
+  const rebrand = readFileSync(new URL('../milkyway/brand-rebrand.js', import.meta.url), 'utf8');
+  const nativeIcons = readFileSync(new URL('../android/native-src/res/mipmap-anydpi-v26/ic_launcher.xml', import.meta.url), 'utf8');
+  const releasePublisher = readFileSync(new URL('../tools/publish-android-version.mjs', import.meta.url), 'utf8');
+  const siteHead = site.slice(0, site.indexOf('</head>'));
+
+  assert.match(siteHead, /<title>MASIYATUNDA/);
+  assert.match(siteHead, /og:site_name" content="MASIYATUNDA"/);
+  assert.match(siteHead, /twitter:title" content="MASIYATUNDA/);
+  assert.match(siteHead, /\/img\/masiyatunda-logo-192\.webp/);
+  assert.doesNotMatch(siteHead, /QUNDA|qunda/i);
+  assert.equal(websiteManifest.name, 'Masiyatunda Co. Ltd');
+  assert.match(websiteManifest.icons[0].src, /masiyatunda-logo/);
+  assert.equal(appManifest.name, 'QUNDA');
+  assert.match(appHtml, /QUNDA — FREEDOM\. TRUTH\. ONE VOICE\./);
+  assert.match(apkPage, /href="\/milkyway\/download\/QUNDA\.apk"/);
+  assert.equal(capacitor.appName, 'QUNDA');
+  assert.equal(capacitor.appId, 'com.masiyatunda.milkyway');
+  assert.match(buildWeb, /split\(path\.sep\)\[0\] !== 'download'/);
+  assert.match(buildCloudflare, /const apkPath = qundaApkPath/);
+  assert.doesNotMatch(buildCloudflare, /compatibilityApkPath/);
+  assert.match(buildCloudflare, /softwareVersion/);
+  assert.match(buildCloudflare, /Latest version/);
+  assert.match(releasePublisher, /copyFileSync\(releaseApk, 'milkyway\/download\/QUNDA\.apk'\)/);
+  assert.match(rebrand, /location\.pathname\.startsWith\('\/milkyway\/'\)/);
+  assert.match(nativeIcons, /@drawable\/qunda_icon/);
+});
+
 test('complete supplemental locale catalogs contain every English translation key', () => {
   const source = readFileSync(new URL('../milkyway/app/core/i18n.js', import.meta.url), 'utf8');
   const start = source.search(/^  en: \{$/m);
@@ -161,7 +197,7 @@ test('sign-in keeps stored sessions, bypasses cached Supabase responses, and dis
   assert.match(cache, /request\.headers\.has\('apikey'\)/);
   assert.match(cache, /const supabaseServiceRequest = address\.hostname\.endsWith\('\.supabase\.co'\)/);
   assert.match(cache, /SUPABASE_SDK\.test\(address\.pathname\)\) event\.respondWith\(freshAsset\(event, cdn\)\)/);
-  assert.match(worker, /milkyway-v269-persistent-image-cache/);
+  assert.match(worker, /milkyway-v273-qunda-brand/);
   assert.match(cache, /async function page\(event\)/);
   assert.match(cache, /Serve the saved shell without waiting for the network/);
 });
@@ -193,8 +229,8 @@ test('device tiers and responsive shells cover phone, tablet, and desktop layout
   assert.match(styles, /html\[data-device="desktop"\] \.bottombar/);
   assert.match(styles, /html\[data-device="desktop"\] \.call-local/);
   assert.match(styles, /-webkit-text-size-adjust:\s*100%;\s*text-size-adjust:\s*100%/);
-  assert.match(worker, /milkyway-v269-persistent-image-cache/);
-  assert.match(worker, /app\/app\.css\?v=43/);
+  assert.match(worker, /milkyway-v273-qunda-brand/);
+  assert.match(worker, /app\/app\.css\?v=45/);
 });
 
 test('Orbit video sound defaults to on and the processing logo stays in normal layout flow', () => {

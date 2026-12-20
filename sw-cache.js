@@ -66,7 +66,7 @@
       } catch {
         keep(event, network.catch(() => {}));
         // Never an error screen: any saved copy of the app shell boots instead and loads its saved data.
-        return (await shell(cache)) || new Response(STARTING_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+        return (await shell(cache)) || new Response(options.startingHtml || STARTING_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
       }
     }
 
@@ -285,9 +285,9 @@
 
   // Last resort when nothing was ever saved on this device: a calm start page (no error message) that opens
   // the real page by itself as soon as the connection works.
-  const STARTING_HTML = '<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MilkyWay</title>'
+  const STARTING_HTML = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MASIYATUNDA</title>'
     + '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#030A20;color:#eef4ff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px">'
-    + '<div><h1 style="color:#d4af37;font-size:1.5rem;margin:0">Masiyatunda</h1></div>'
+    + '<main><h1 style="color:#d4af37;font-size:1.5rem;margin:0">MASIYATUNDA</h1><p>We are reconnecting. Please keep this page open.</p></main>'
     + '<script>(()=>{let d=2000;const go=()=>fetch(location.href,{cache:"no-store"}).then(()=>location.reload(),()=>{setTimeout(go,d);d=Math.min(d*2,30000)});'
     + 'addEventListener("online",()=>{d=2000;go()});setTimeout(go,d)})()</script></body></html>';
 

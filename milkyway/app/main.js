@@ -851,6 +851,7 @@ document.addEventListener('mw:languagechange', () => {
 });
 setScope(scope);
 route();
+window.dispatchEvent(new Event('mw-app-ready'));
 const sharedPostId = new URLSearchParams(location.search).get('post');
 if (sharedPostId) fetchSharedPost(sharedPostId).then(openPost).catch(error => toast(error?.message || t('imageUnavailable')));
 

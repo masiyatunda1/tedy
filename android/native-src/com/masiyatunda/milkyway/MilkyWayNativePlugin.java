@@ -125,7 +125,7 @@ public class MilkyWayNativePlugin extends Plugin {
             }
             DownloadManager.Request request = new DownloadManager.Request(uri);
             request.setTitle(filename);
-            request.setDescription("MilkyWay media");
+            request.setDescription("QUNDA media");
             request.setMimeType(mimeType);
             request.setAllowedOverMetered(true);
             request.setAllowedOverRoaming(true);

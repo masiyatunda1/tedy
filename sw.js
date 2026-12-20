@@ -2,8 +2,8 @@
 importScripts('/sw-cache.js');
 self.MWCache.install({
   prefix: 'masiyatunda-',
-  version: 'v16',
-  precache: ['/', '/manifest.webmanifest', '/placeholder.svg', '/img/masiyatunda-logo-96.webp', '/img/masiyatunda-logo-192.webp', '/img/hero-placeholder.webp', '/slides/33886-720.webp', '/site-appearance.js', '/site-appearance.css', '/milkyway/media-images.js', '/milkyway/theme.css', '/milkyway/release.css', '/milkyway/themes.css?v=2', '/milkyway/mw-dialog.css', '/milkyway/live-themes.css?v=2', '/milkyway/mw-dialog.js', '/milkyway/icon-192.png'],
+  version: 'v17',
+  precache: ['/', '/manifest.webmanifest', '/placeholder.svg', '/img/masiyatunda-logo-96.webp', '/img/masiyatunda-logo-192.webp', '/img/hero-placeholder.webp', '/slides/33886-720.webp', '/site-appearance.js', '/site-appearance.css', '/milkyway/media-images.js', '/milkyway/theme.css', '/milkyway/release.css', '/milkyway/themes.css?v=2', '/milkyway/mw-dialog.css', '/milkyway/live-themes.css?v=2', '/milkyway/mw-dialog.js'],
   // MilkyWay pages are left to the MilkyWay worker; the old site cache name is cleared.
   inScope: (address, request) => request.mode === 'navigate' ? !address.pathname.startsWith('/milkyway/') : !new URL(request.referrer || self.location.href).pathname.startsWith('/milkyway/'),
   legacy: [key => key === 'milkyway-v28-5-e2e-key-publish-retry'],

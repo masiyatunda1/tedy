@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="brand/qunda-icon.webp" sizes="180x180">
 <!-- Connections are opened early; nothing here blocks rendering. -->
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="splash.css?v=3"><link rel="preload" as="image" href="brand/qunda-lockup.webp" fetchpriority="high">
+<link rel="stylesheet" href="splash.css?v=4"><link rel="preload" as="image" href="brand/qunda-lockup.webp" fetchpriority="high">
 <link rel="stylesheet" href="app/app.css?v=45">
 <link rel="modulepreload" href="app/main.js">
 <link rel="modulepreload" href="app/config.js">
@@ -40,7 +40,14 @@
 <script src="install-prompt.js" defer></script>
 </head>
 <body>
-<div id="mwSplash" class="mw-splash" role="img" aria-label="QUNDA — FREEDOM. TRUTH. ONE VOICE." data-i18n-aria-label="splashLabel"><img class="mw-splash-art" src="brand/qunda-lockup.webp" alt="QUNDA — FREEDOM. TRUTH. ONE VOICE." decoding="sync" fetchpriority="high"></div><script type="module" src="splash.js?v=3"></script>
+<div id="mwSplash" class="mw-splash" role="img" aria-label="QUNDA — FREEDOM. TRUTH. ONE VOICE." data-i18n-aria-label="splashLabel"><img class="mw-splash-art" src="brand/qunda-lockup.webp" alt="QUNDA — FREEDOM. TRUTH. ONE VOICE." decoding="sync" fetchpriority="high"></div>
+<section id="mwStartupFallback" class="mw-startup-fallback" role="alert" hidden>
+  <img src="brand/qunda-icon.webp" width="72" height="72" alt="">
+  <h1>QUNDA</h1>
+  <p>The app could not finish starting. Check your connection and try again.</p>
+  <button id="mwStartupRetry" type="button">Retry</button>
+</section>
+<script type="module" src="splash.js?v=4"></script>
 
 <div class="cosmos-bg" aria-hidden="true"></div>
 <header class="topbar">

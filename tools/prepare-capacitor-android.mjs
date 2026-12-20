@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const androidRoot = path.resolve('android/capacitor');
@@ -7,8 +7,9 @@ const javaRoot = path.join(appRoot, 'src/main/java/com/masiyatunda/milkyway');
 const buildFile = path.join(appRoot, 'build.gradle');
 const config = JSON.parse(readFileSync('capacitor.config.json', 'utf8'));
 const version = JSON.parse(readFileSync('milkyway/download/version.json', 'utf8'));
-const buildVersionCode = Number(process.env.ANDROID_RELEASE_VERSION_CODE);
-const buildVersionName = process.env.ANDROID_RELEASE_VERSION_NAME;
+const configuredVersionCode = process.env.ANDROID_RELEASE_VERSION_CODE;
+const buildVersionCode = configuredVersionCode ? Number(configuredVersionCode) : version.versionCode;
+const buildVersionName = process.env.ANDROID_RELEASE_VERSION_NAME || version.versionName;
 const signingEnvironment = [
   'ANDROID_RELEASE_KEYSTORE_PATH',
   'ANDROID_RELEASE_STORE_PASSWORD',
@@ -17,10 +18,18 @@ const signingEnvironment = [
 ];
 const signingConfigured = signingEnvironment.some(name => process.env[name]);
 
-if (config.android?.path !== 'android/capacitor') {
-  throw new Error('Capacitor Android path must be android/capacitor.');
+if (config.android?.path !== 'android/capacitor'
+  || config.webDir !== 'android/capacitor-web'
+  || config.appName !== 'QUNDA'
+  || config.appId !== 'com.masiyatunda.milkyway') {
+  throw new Error('Capacitor paths, app name, or update-compatible app ID are misconfigured.');
 }
-if (!Number.isInteger(buildVersionCode) || buildVersionCode <= version.versionCode || !buildVersionName) {
+if (!Number.isInteger(buildVersionCode) || buildVersionCode <= 0
+  || typeof buildVersionName !== 'string'
+  || !/^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/.test(buildVersionName)) {
+  throw new Error('Android app version must be a positive version code and a non-empty version name.');
+}
+if (configuredVersionCode && buildVersionCode <= version.versionCode) {
   throw new Error('Android release version must be newer than the currently published APK.');
 }
 if (signingConfigured && signingEnvironment.some(name => !process.env[name])) {
@@ -88,6 +97,8 @@ for (const file of ['MainActivity.java', 'MilkyWayNativePlugin.java', 'MilkyWayA
 
 // MilkyWay launcher icons replace the default Capacitor ones.
 cpSync('android/native-src/res', path.join(appRoot, 'src/main/res'), { recursive: true, force: true });
+const legacyForegroundIcon = path.join(appRoot, 'src/main/res/drawable-v24/ic_launcher_foreground.xml');
+if (existsSync(legacyForegroundIcon)) rmSync(legacyForegroundIcon);
 
 const manifestPath = path.join(appRoot, 'src/main/AndroidManifest.xml');
 let manifest = readFileSync(manifestPath, 'utf8');

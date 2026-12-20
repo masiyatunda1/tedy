@@ -36,7 +36,7 @@ async function registerNative() {
   if (!await configureFirebase()) throw new Error('Firebase could not be initialized.');
   await push.createChannel?.({
     id: 'milkyway_default',
-    name: 'MilkyWay',
+    name: 'QUNDA',
     description: 'Ujumbe, machapisho mapya na simu zinazoingia',
     importance: 5,
     sound: 'default',
@@ -118,7 +118,7 @@ async function offer() {
   prompting = true;
   try {
     localStorage.setItem(OFFERED, String(Date.now()));
-    const yes = window.confirm('Turn on notifications for new posts and incoming calls, even when MilkyWay is closed?');
+    const yes = window.confirm('Turn on notifications for new posts and incoming calls, even when QUNDA is closed?');
     if (!yes) {
       localStorage.setItem(DECLINED, String(declines + 1));
       return;

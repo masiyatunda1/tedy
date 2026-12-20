@@ -11,7 +11,9 @@
     "build:cloudflare": "node tools/build-cloudflare.mjs",
     "test": "node --test tools/core-architecture.test.mjs",
     "check:syntax": "node tools/check-syntax.mjs",
-    "android:sync": "cap sync android",
+    "android:web": "node tools/build-android-web.mjs",
+    "android:sync": "node tools/build-android-web.mjs && cap sync android && node tools/prepare-capacitor-android.mjs",
+    "android:package": "node tools/publish-android-version.mjs",
     "android:open": "cap open android",
     "release:check": "node tools/release-readiness.mjs"
   },
