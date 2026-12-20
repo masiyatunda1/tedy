@@ -11,4 +11,6 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide, { once: true });
   else requestAnimationFrame(hide);
+  window.addEventListener('load', hide, { once: true });
+  window.setTimeout(hide, 4000);
 })();

@@ -1,6 +1,6 @@
 {
 	"appId": "com.masiyatunda.milkyway",
-	"appName": "MilkyWay",
+	"appName": "QUNDA",
 	"webDir": "android/capacitor-web",
 	"server": {
 		"url": "https://www.masiyatunda.com/milkyway/",
