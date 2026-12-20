@@ -1,4 +1,4 @@
-package com.masiyatunda.milkyway;
+package com.masiyatunda.qunda;
 
 import android.content.ActivityNotFoundException;
 import android.Manifest;

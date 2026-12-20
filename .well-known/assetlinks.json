@@ -5,9 +5,9 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.masiyatunda.milkyway",
+      "package_name": "com.masiyatunda.qunda",
       "sha256_cert_fingerprints": [
-        "48:E3:F7:B6:A2:63:72:E0:E4:E4:63:49:DF:03:F2:CD:61:B1:76:F7:A8:19:67:72:54:2F:85:05:A9:ED:8F:A7"
+        "99:3D:74:85:27:47:A3:7A:18:7D:B9:70:68:CD:85:8E:78:AA:BC:54:61:30:CC:4F:99:10:5B:7B:F5:BF:99:1B"
       ]
     }
   }

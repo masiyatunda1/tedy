@@ -3,7 +3,8 @@ import path from 'node:path';
 
 const androidRoot = path.resolve('android/capacitor');
 const appRoot = path.join(androidRoot, 'app');
-const javaRoot = path.join(appRoot, 'src/main/java/com/masiyatunda/milkyway');
+const javaRoot = path.join(appRoot, 'src/main/java/com/masiyatunda/qunda');
+const legacyJavaRoot = path.join(appRoot, 'src/main/java/com/masiyatunda/milkyway');
 const buildFile = path.join(appRoot, 'build.gradle');
 const config = JSON.parse(readFileSync('capacitor.config.json', 'utf8'));
 const version = JSON.parse(readFileSync('milkyway/download/version.json', 'utf8'));
@@ -21,8 +22,8 @@ const signingConfigured = signingEnvironment.some(name => process.env[name]);
 if (config.android?.path !== 'android/capacitor'
   || config.webDir !== 'android/capacitor-web'
   || config.appName !== 'QUNDA'
-  || config.appId !== 'com.masiyatunda.milkyway') {
-  throw new Error('Capacitor paths, app name, or update-compatible app ID are misconfigured.');
+  || config.appId !== 'com.masiyatunda.qunda') {
+  throw new Error('Capacitor paths, app name, or QUNDA application ID are misconfigured.');
 }
 if (!Number.isInteger(buildVersionCode) || buildVersionCode <= 0
   || typeof buildVersionName !== 'string'
@@ -90,10 +91,11 @@ writeFileSync(buildFile, updatedGradle);
 
 for (const file of ['MainActivity.java', 'MilkyWayNativePlugin.java', 'MilkyWayAudioService.java']) {
   copyFileSync(
-    path.join('android/native-src/com/masiyatunda/milkyway', file),
+    path.join('android/native-src/com/masiyatunda/qunda', file),
     path.join(javaRoot, file),
   );
 }
+if (existsSync(legacyJavaRoot)) rmSync(legacyJavaRoot, { recursive: true, force: true });
 
 // MilkyWay launcher icons replace the default Capacitor ones.
 cpSync('android/native-src/res', path.join(appRoot, 'src/main/res'), { recursive: true, force: true });
@@ -137,6 +139,25 @@ if (!manifest.includes('android:autoVerify="true"')
     throw new Error('Generated Android manifest has no activity closing tag.');
   }
   manifest = manifest.replace('        </activity>', `${appLinkFilter}        </activity>`);
+  writeFileSync(manifestPath, manifest);
+}
+const legacyOAuthScheme = 'com.masiyatunda.milkyway';
+if (!manifest.includes(`android:scheme="${legacyOAuthScheme}"`)) {
+  const legacyOAuthFilter = `            <intent-filter android:label="QUNDA OAuth callback">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="${legacyOAuthScheme}"
+                    android:host="auth"
+                    android:path="/callback" />
+            </intent-filter>
+
+`;
+  if (!manifest.includes('        </activity>')) {
+    throw new Error('Generated Android manifest has no activity closing tag.');
+  }
+  manifest = manifest.replace('        </activity>', `${legacyOAuthFilter}        </activity>`);
   writeFileSync(manifestPath, manifest);
 }
 if (/android:usesCleartextTraffic\s*=\s*"true"/.test(manifest)) {

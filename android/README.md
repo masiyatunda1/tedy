@@ -2,7 +2,7 @@
 
 The Android source of truth is `capacitor.config.json`, the QUNDA app shell under `milkyway/`, and the native overrides under `android/native-src/`. `npm.cmd run android:sync` stages the web shell into the generated `android/capacitor-web/` directory (excluding APK downloads), runs Capacitor sync into `android/capacitor/`, then applies the native overrides. Do not edit the generated staging directory or generated Capacitor project as a source.
 
-The app's native display name and application ID are intentionally distinct: the displayed name is `QUNDA`, while `applicationId` stays `com.masiyatunda.milkyway` to preserve in-place updates, Play Billing identity, OAuth callbacks, and existing installations. Do not change the application ID for a rebrand; a different ID is a separate Android app and cannot update installed copies. The app continues to load `https://www.masiyatunda.com/milkyway/` so its WebView origin and existing user storage remain unchanged.
+The app's native display name and application ID are `QUNDA` and `com.masiyatunda.qunda`. This is a separate Android app: it cannot update or replace installations using `com.masiyatunda.milkyway`. The app continues to load `https://www.masiyatunda.com/milkyway/` so its WebView origin and existing user storage remain unchanged. The existing Supabase OAuth callback scheme remains `com.masiyatunda.milkyway://auth/callback`; changing it requires updating the protected Supabase Auth allow-list. The protected Google Play verifier also still targets the legacy package, so Play purchases require a separate backend configuration change before they can work in this new package.
 
 The root website has its own `manifest.webmanifest` and MASIYATUNDA icons. The app's `milkyway/manifest.json`, QUNDA native icons, and QUNDA splash are separate. The WebView keeps a branded retry screen visible until the app shell initializes; the service worker cache identifier is explicitly versioned as `milkyway-v273-qunda-brand`.
 
@@ -21,17 +21,16 @@ The APK is written to `android\capacitor\app\build\outputs\apk\debug\app-debug.a
 
 ## Production release build
 
-Use the existing production keystore. Keep its file and passwords outside source control. The release version code must be greater than the currently published version (`34` in this checkout). The following example uses version `35`; change it if a higher code has already been published.
+Use the QUNDA release keystore at `%USERPROFILE%\.android\qunda-release.jks`. Keep the keystore and its user-scoped `ANDROID_RELEASE_*` environment variables outside source control and back up the keystore securely. Losing this key prevents updates to the QUNDA package. The release version code must be greater than the currently published version (`34` in this checkout). This build uses version `35`.
 
 ```powershell
 $env:ANDROID_RELEASE_VERSION_CODE = '35'
 $env:ANDROID_RELEASE_VERSION_NAME = '35.0.0'
-$env:ANDROID_RELEASE_KEYSTORE_PATH = 'C:\secure\android-release.jks'
-$env:ANDROID_RELEASE_KEY_ALIAS = Read-Host 'Release key alias'
-$storePassword = Read-Host 'Keystore password' -AsSecureString
-$keyPassword = Read-Host 'Key password' -AsSecureString
-$env:ANDROID_RELEASE_STORE_PASSWORD = [System.Net.NetworkCredential]::new('', $storePassword).Password
-$env:ANDROID_RELEASE_KEY_PASSWORD = [System.Net.NetworkCredential]::new('', $keyPassword).Password
+$env:ANDROID_RELEASE_KEYSTORE_PATH = Join-Path $env:USERPROFILE '.android\qunda-release.jks'
+$env:ANDROID_RELEASE_KEY_ALIAS = 'qunda-release'
+# Load the passwords from the current user's secure environment; never put them in source control.
+$env:ANDROID_RELEASE_STORE_PASSWORD = [Environment]::GetEnvironmentVariable('ANDROID_RELEASE_STORE_PASSWORD', 'User')
+$env:ANDROID_RELEASE_KEY_PASSWORD = [Environment]::GetEnvironmentVariable('ANDROID_RELEASE_KEY_PASSWORD', 'User')
 
 npm.cmd ci
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
@@ -54,8 +53,8 @@ $apksigner = Join-Path $buildTools.FullName 'apksigner.bat'
 if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
 $badging = & $aapt dump badging $releaseApk
 $badging | Select-String 'package:|application-label:|application-icon'
-if (($badging -join "`n") -notmatch "package: name='com\.masiyatunda\.milkyway' versionCode='$env:ANDROID_RELEASE_VERSION_CODE'") {
-  throw 'APK package ID or version code does not match the compatible release identity.'
+if (($badging -join "`n") -notmatch "package: name='com\.masiyatunda\.qunda' versionCode='$env:ANDROID_RELEASE_VERSION_CODE'") {
+  throw 'APK package ID or version code does not match the QUNDA release identity.'
 }
 if (($badging -join "`n") -notmatch "application-label:'QUNDA'") { throw 'APK label is not QUNDA.' }
 if (($badging -join "`n") -notmatch "application-icon-\d+:'res/mipmap-[^']*ic_launcher") { throw 'APK launcher icon is missing.' }
@@ -83,7 +82,7 @@ if ($pagesHash -ne $releaseHash) { throw 'Cloudflare output APK differs from the
 Remove-Item Env:ANDROID_RELEASE_STORE_PASSWORD, Env:ANDROID_RELEASE_KEY_PASSWORD -ErrorAction SilentlyContinue
 ```
 
-The canonical downloadable artifact is `milkyway\download\QUNDA.apk`; the Cloudflare Pages build output is `dist\milkyway\download\QUNDA.apk`. The build refuses to clear or generate `dist` unless the signed QUNDA source APK and release metadata are present, excludes other APK inputs from the copied app tree, and verifies the output SHA-256 against the source. It also emits the versioned download at `dist\milkyway\download\QUNDA-<versionCode>.apk`. The compatible Android application ID remains `com.masiyatunda.milkyway` so existing installations can update in place.
+The canonical downloadable artifact is `milkyway\download\QUNDA.apk`; the Cloudflare Pages build output is `dist\milkyway\download\QUNDA.apk`. The build refuses to clear or generate `dist` unless the signed QUNDA source APK and release metadata are present, excludes other APK inputs from the copied app tree, and verifies the output SHA-256 against the source. It also emits the versioned download at `dist\milkyway\download\QUNDA-<versionCode>.apk`. The Android application ID is `com.masiyatunda.qunda`; it is intentionally distinct from the existing MilkyWay installation identity.
 
 To purge the cached website identity and APK after deployment, set `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_API_TOKEN` in the current PowerShell session, then run:
 
@@ -98,6 +97,8 @@ $urls = @(
   'https://www.masiyatunda.com/img/masiyatunda-logo-192.webp',
   'https://masiyatunda.com/milkyway-apk.html',
   'https://www.masiyatunda.com/milkyway-apk.html',
+  'https://masiyatunda.com/.well-known/assetlinks.json',
+  'https://www.masiyatunda.com/.well-known/assetlinks.json',
   'https://masiyatunda.com/milkyway/download/QUNDA.apk',
   'https://www.masiyatunda.com/milkyway/download/QUNDA.apk',
   "https://masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
@@ -115,7 +116,7 @@ Password-reset links use Android verified HTTPS App Links. The host serves `/.we
 
 ## Google sign-in
 
-The APK opens the Supabase Google authorization URL in a browser-provided Custom Tab over the app. It does not send the URL to a generic external-browser `ACTION_VIEW` intent. The `com.masiyatunda.milkyway://auth/callback` deep link returns the authorization response to `MainActivity`, which passes it into the existing WebView session exchange and storage flow. A Custom Tabs-capable browser is required; if none is available, sign-in reports an in-app error instead of falling back to an external browser.
+The APK opens the Supabase Google authorization URL in a browser-provided Custom Tab over the app. It does not send the URL to a generic external-browser `ACTION_VIEW` intent. The legacy `com.masiyatunda.milkyway://auth/callback` deep link returns the authorization response to `MainActivity`, which passes it into the existing WebView session exchange and storage flow. It remains unchanged because Supabase configuration is protected. A Custom Tabs-capable browser is required; if none is available, sign-in reports an in-app error instead of falling back to an external browser.
 
 Keep the existing Google provider configuration in Supabase. The Google OAuth client's authorized redirect URI is `https://vdyjrnkhdegvcgjzvvdk.supabase.co/auth/v1/callback`; add `com.masiyatunda.milkyway://auth/callback` to Supabase Auth's allowed redirect URLs. No Android-specific Google ID client or Credential Manager setup is needed for this Custom Tab approach. `tools/prepare-capacitor-android.mjs` preserves the AndroidX Browser dependency and Custom Tabs package-visibility query when regenerating the native project.
 
@@ -159,7 +160,7 @@ The Android app uses `@capgo/native-purchases` with Google Play Billing. Create 
 | `mw_coins_500` | 500 |
 | `mw_coins_1000` | 1,000 |
 
-These are consumable products. Upload an internal-testing build, add license testers, and ensure the Google Play Developer API is enabled and its service account can view and manage orders for this app. The Android package name is `com.masiyatunda.milkyway`.
+These are consumable products. Upload an internal-testing build, add license testers, and ensure the Google Play Developer API is enabled and its service account can view and manage orders for this app. The Android package name is now `com.masiyatunda.qunda`; the protected verifier configuration still names the former package, so purchases remain unavailable until that backend is updated.
 
 Apply `supabase/migrations/20261121_milkyway_google_play_billing.sql` after the wallet schema migration, deploy `google-play-verify` with `supabase functions deploy google-play-verify`, and configure the private `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` secret with the service-account JSON key contents. Supabase supplies `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions.
 

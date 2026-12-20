@@ -47,7 +47,7 @@ test('website identity stays Masiyatunda while the Android shell and APK are QUN
   assert.match(appHtml, /QUNDA — FREEDOM\. TRUTH\. ONE VOICE\./);
   assert.match(apkPage, /href="\/milkyway\/download\/QUNDA\.apk"/);
   assert.equal(capacitor.appName, 'QUNDA');
-  assert.equal(capacitor.appId, 'com.masiyatunda.milkyway');
+  assert.equal(capacitor.appId, 'com.masiyatunda.qunda');
   assert.match(buildWeb, /split\(path\.sep\)\[0\] !== 'download'/);
   assert.match(buildCloudflare, /const sourceApkPath = join\(sourceDownloads, 'QUNDA\.apk'\)/);
   assert.match(buildCloudflare, /outputApkSha256 !== sourceApkSha256/);
@@ -253,10 +253,10 @@ test('Orbit video sound defaults to on and the processing logo stays in normal l
 
 test('Android Google OAuth uses an in-app Custom Tab and returns through the deep link', () => {
   const manifest = readFileSync(new URL('../android/capacitor/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8');
-  const plugin = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/milkyway/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
-  const activity = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/milkyway/MainActivity.java', import.meta.url), 'utf8');
-  const nativePlugin = readFileSync(new URL('../android/native-src/com/masiyatunda/milkyway/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
-  const nativeActivity = readFileSync(new URL('../android/native-src/com/masiyatunda/milkyway/MainActivity.java', import.meta.url), 'utf8');
+  const plugin = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/qunda/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
+  const activity = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/qunda/MainActivity.java', import.meta.url), 'utf8');
+  const nativePlugin = readFileSync(new URL('../android/native-src/com/masiyatunda/qunda/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
+  const nativeActivity = readFileSync(new URL('../android/native-src/com/masiyatunda/qunda/MainActivity.java', import.meta.url), 'utf8');
   const net = readFileSync(new URL('../milkyway/app/core/net.js', import.meta.url), 'utf8');
   const authSheet = readFileSync(new URL('../milkyway/app/ui/auth-sheet.js', import.meta.url), 'utf8');
   const gradle = readFileSync(new URL('../android/capacitor/app/build.gradle', import.meta.url), 'utf8');
@@ -323,16 +323,16 @@ test('Android password reset uses verified HTTPS App Links and opens the recover
   assert.match(build, /cpSync\(join\(root, '\.well-known'\), join\(out, '\.well-known'\)/);
   assert.deepEqual(assetLinks[0].target, {
     namespace: 'android_app',
-    package_name: 'com.masiyatunda.milkyway',
-    sha256_cert_fingerprints: ['48:E3:F7:B6:A2:63:72:E0:E4:E4:63:49:DF:03:F2:CD:61:B1:76:F7:A8:19:67:72:54:2F:85:05:A9:ED:8F:A7'],
+    package_name: 'com.masiyatunda.qunda',
+    sha256_cert_fingerprints: ['99:3D:74:85:27:47:A3:7A:18:7D:B9:70:68:CD:85:8E:78:AA:BC:54:61:30:CC:4F:99:10:5B:7B:F5:BF:99:1B'],
   });
 });
 
 test('Android media downloads save to public Downloads and expose completion progress', () => {
   const manifest = readFileSync(new URL('../android/capacitor/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8');
-  const plugin = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/milkyway/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
-  const nativePlugin = readFileSync(new URL('../android/native-src/com/masiyatunda/milkyway/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
-  const activity = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/milkyway/MainActivity.java', import.meta.url), 'utf8');
+  const plugin = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/qunda/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
+  const nativePlugin = readFileSync(new URL('../android/native-src/com/masiyatunda/qunda/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
+  const activity = readFileSync(new URL('../android/capacitor/app/src/main/java/com/masiyatunda/qunda/MainActivity.java', import.meta.url), 'utf8');
   const prepare = readFileSync(new URL('../tools/prepare-capacitor-android.mjs', import.meta.url), 'utf8');
   assert.match(plugin, /enqueueMediaDownload/);
   assert.match(plugin, /DownloadManager\.Request\.VISIBILITY_VISIBLE_NOTIFY_COMPLETED/);
@@ -2480,8 +2480,8 @@ test('background media and LiveKit rooms synchronize with an Android foreground 
   const appShell = readFileSync(new URL('../milkyway/app/main.js', import.meta.url), 'utf8');
   const callView = readFileSync(new URL('../milkyway/app/ui/call-view.js', import.meta.url), 'utf8');
   const liveSession = readFileSync(new URL('../milkyway/app/ui/live-session.js', import.meta.url), 'utf8');
-  const plugin = readFileSync(new URL('../android/native-src/com/masiyatunda/milkyway/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
-  const service = readFileSync(new URL('../android/native-src/com/masiyatunda/milkyway/MilkyWayAudioService.java', import.meta.url), 'utf8');
+  const plugin = readFileSync(new URL('../android/native-src/com/masiyatunda/qunda/MilkyWayNativePlugin.java', import.meta.url), 'utf8');
+  const service = readFileSync(new URL('../android/native-src/com/masiyatunda/qunda/MilkyWayAudioService.java', import.meta.url), 'utf8');
   const manifest = readFileSync(new URL('../android/capacitor/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8');
   const prepareAndroid = readFileSync(new URL('./prepare-capacitor-android.mjs', import.meta.url), 'utf8');
   assert.match(backgroundAudio, /if \(!appInactive \|\| event\.target\.ended\) mediaElements\.delete/);
@@ -2811,7 +2811,9 @@ test('homepage toolbar downloads the canonical QUNDA APK directly', () => {
   assert.match(headers, /\/milkyway\/download\/QUNDA-\$\{release\.versionCode\}\.apk\r?\n  Content-Type: application\/vnd\.android\.package-archive\r?\n  Content-Disposition: attachment; filename="QUNDA-\$\{release\.versionCode\}\.apk"/);
   assert.doesNotMatch(headers, /MilkyWay/);
   const server = readFileSync(new URL('../server.js', import.meta.url), 'utf8');
-  assert.match(server, /app\.get\('\/MilkyWay\.apk'.*sendFile/);
+  assert.match(server, /app\.get\('\/milkyway\/download\/QUNDA\.apk'.*sendFile/);
+  assert.match(server, /attachment; filename="QUNDA\.apk"/);
+  assert.doesNotMatch(server, /MilkyWay\.apk/);
   assert.match(server, /'Content-Type': 'application\/vnd\.android\.package-archive'/);
 });
 

@@ -1,4 +1,4 @@
-package com.masiyatunda.milkyway;
+package com.masiyatunda.qunda;
 
 import android.Manifest;
 import android.app.Notification;
@@ -15,7 +15,7 @@ import android.os.PowerManager;
 import android.util.Log;
 
 public final class MilkyWayAudioService extends Service {
-    static final String ACTION_SYNC = "com.masiyatunda.milkyway.action.SYNC_BACKGROUND_AUDIO";
+    static final String ACTION_SYNC = "com.masiyatunda.qunda.action.SYNC_BACKGROUND_AUDIO";
     static final String EXTRA_MEDIA_ACTIVE = "media_active";
     static final String EXTRA_MICROPHONE_ACTIVE = "microphone_active";
 
