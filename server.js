@@ -60,11 +60,11 @@ app.use((request, response, next) => blocked.test(request.path) ? response.sendS
 const noCache = (response, path) => { if (/(^|[\\/])sw(-cache)?\.js$|\.webmanifest$|\.html$/.test(path)) response.setHeader('Cache-Control', 'no-cache'); };
 const options = { index: false, dotfiles: 'ignore', setHeaders: noCache, maxAge: '1h' };
 const apkHeaders = { 'Content-Type': 'application/vnd.android.package-archive', 'Content-Disposition': 'attachment; filename="QUNDA.apk"', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache, no-transform' };
-for (const file of ['sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'milkyway-apk.html']) {
+for (const file of ['sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html']) {
   app.get(`/${file}`, (_request, response) => response.sendFile(join(root, file), { headers: /\.(js|webmanifest|html)$/.test(file) ? { 'Cache-Control': 'no-cache' } : {} }));
 }
 for (const folder of ['img', 'slides']) app.use(`/${folder}`, express.static(join(root, folder), options));
-app.get('/milkyway/download/QUNDA.apk', (_request, response) => response.sendFile(join(root, 'milkyway', 'download', 'QUNDA.apk'), { headers: apkHeaders }));
+app.get('/qunda/download/QUNDA.apk', (_request, response) => response.sendFile(join(root, 'qunda', 'download', 'QUNDA.apk'), { headers: apkHeaders }));
 app.get('/share/:postId', async (request, response) => {
   try {
     const url = `${request.protocol}://${request.get('host')}${request.originalUrl}`;
@@ -82,12 +82,14 @@ app.get('/masiyatunda-modern.css', (_request, response) => {
   response.setHeader('Cache-Control', 'no-cache');
   response.sendFile(join(root, 'masiyatunda-modern.css'));
 });
-app.use('/download', express.static(join(root, 'milkyway', 'download'), { ...options, setHeaders(response, path) {
+app.use('/download', express.static(join(root, 'qunda', 'download'), { ...options, setHeaders(response, path) {
   noCache(response, path);
   if (/\.apk$/i.test(path)) for (const [name, value] of Object.entries(apkHeaders)) response.setHeader(name, value);
 } }));
-app.use('/milkyway', express.static(join(root, 'milkyway'), { ...options, index: 'index.html' }));
-app.get('/', (_request, response) => response.sendFile(join(root, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
+app.use('/qunda', express.static(join(root, 'qunda'), { ...options, index: 'index.html' }));
+app.get('/milkyway', (_request, response) => response.redirect(301, '/'));
+app.get('/milkyway/*', (_request, response) => response.redirect(301, '/'));
+app.get('/', (_request, response) => response.sendFile(join(root, 'qunda', 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
 
 app.use((_request, response) => response.status(404).type('text/plain').send('Not found'));
 
@@ -98,4 +100,4 @@ const startupUrl = configured('SUPABASE_URL', 'VITE_SUPABASE_URL', 'NEXT_PUBLIC_
 if (startupUrl && !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(startupUrl)) console.warn('SUPABASE_URL is not a valid https://<project>.supabase.co address.');
 if (!configured('SUPABASE_ANON_KEY', 'SUPABASE_PUBLISHABLE_KEY', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY')) console.warn('SUPABASE_ANON_KEY is not set; server API routes rely on the key sent by the browser.');
 if (/^sb_secret_/.test(configured('SUPABASE_ANON_KEY')) || /service_role/i.test(configured('SUPABASE_ANON_KEY'))) console.warn('SUPABASE_ANON_KEY looks like a secret key. Use the publishable key only.');
-app.listen(port, '0.0.0.0', () => console.log(`MilkyWay is listening on port ${port}`));
+app.listen(port, '0.0.0.0', () => console.log(`QUNDA is listening on port ${port}`));

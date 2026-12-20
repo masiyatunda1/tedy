@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/qunda_background</item>
+        <item name="colorPrimary">@color/qunda_gold</item>
+        <item name="colorAccent">@color/qunda_gold</item>
+    </style>
+</resources>

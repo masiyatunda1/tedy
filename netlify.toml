@@ -4,12 +4,12 @@
   publish = "dist/"
   functions = "netlify/functions"
 
-# Feed pictures and video posters are resized + converted by Netlify Image CDN (see milkyway/app/core/media.js).
+# QUNDA images and video posters are resized and converted by Netlify Image CDN.
 [images]
   remote_images = ["https://vdyjrnkhdegvcgjzvvdk\\.supabase\\.co/storage/v1/.*"]
 
 # The app shell modules are revalidated on each visit (the service worker serves them instantly meanwhile).
 [[headers]]
-  for = "/milkyway/app/*"
+  for = "/qunda/app/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"

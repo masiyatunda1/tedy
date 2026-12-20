@@ -1,6 +1,6 @@
 // Builds the static site for Cloudflare Pages into dist/. Mirrors what server.js exposes: only public web assets,
 // never SQL, notes, sources or tooling. The /api routes are served by functions/api/_middleware.js.
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ const blocked = /\.(sql|bak|md|txt|map|gradle|java|ts)$/i;
 const maxBytes = 25 * 1024 * 1024; // Cloudflare Pages per-file limit
 const configuredSupabaseUrl = process.env.VITE_SUPABASE_URL?.trim() || process.env.SUPABASE_URL?.trim() || '';
 const configuredSupabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY?.trim() || '';
+const configuredQundaReleaseBaseUrl = process.env.QUNDA_RELEASE_BASE_URL?.trim() || '';
 let buildSupabaseUrl = '';
 const buildId = String(process.env.CF_PAGES_COMMIT_SHA || process.env.BUILD_VERSION || Date.now().toString(36))
   .trim().replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 80);
@@ -27,24 +28,47 @@ if (configuredSupabaseUrl) {
   buildSupabaseUrl = address.origin;
 }
 
-const sourceDownloads = join(root, 'milkyway', 'download');
+const sourceDownloads = join(root, 'qunda', 'download');
 const sourceVersionPath = join(sourceDownloads, 'version.json');
 const sourceApkPath = join(sourceDownloads, 'QUNDA.apk');
-if (!existsSync(sourceVersionPath) || !existsSync(sourceApkPath)) {
-  throw new Error('A signed QUNDA APK and version.json are required before building Cloudflare Pages.');
+let release = null;
+let sourceApkBytes = null;
+
+function validateRelease(metadata, apkBytes) {
+  if (!Number.isInteger(metadata?.versionCode) || metadata.versionCode <= 0
+    || typeof metadata.versionName !== 'string'
+    || !/^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/.test(metadata.versionName)) {
+    throw new Error('The QUNDA APK release metadata is invalid.');
+  }
+  if (apkBytes.length < 1024 * 1024 || apkBytes[0] !== 0x50 || apkBytes[1] !== 0x4b) {
+    throw new Error('QUNDA APK is missing, truncated, or not a ZIP-based APK.');
+  }
+  if (apkBytes.length > maxBytes) throw new Error('QUNDA APK exceeds the Cloudflare Pages per-file limit.');
 }
-const release = JSON.parse(readFileSync(sourceVersionPath, 'utf8'));
-if (!Number.isInteger(release.versionCode)
-  || typeof release.versionName !== 'string'
-  || !/^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/.test(release.versionName)) {
-  throw new Error('The QUNDA APK release metadata is invalid.');
+
+if (configuredQundaReleaseBaseUrl) {
+  let releaseBase;
+  try { releaseBase = new URL(configuredQundaReleaseBaseUrl); }
+  catch { throw new Error('QUNDA_RELEASE_BASE_URL must be a valid HTTPS URL.'); }
+  if (releaseBase.protocol !== 'https:' || !releaseBase.hostname || releaseBase.username || releaseBase.password || releaseBase.search || releaseBase.hash) {
+    throw new Error('QUNDA_RELEASE_BASE_URL must be an HTTPS URL without credentials, query, or fragment.');
+  }
+  if (!releaseBase.pathname.endsWith('/')) releaseBase.pathname += '/';
+
+  const metadataResponse = await fetch(new URL('version.json', releaseBase), { signal: AbortSignal.timeout(30_000) });
+  if (!metadataResponse.ok) throw new Error(`Could not download QUNDA release metadata (${metadataResponse.status}).`);
+  release = await metadataResponse.json();
+  const apkResponse = await fetch(new URL('QUNDA.apk', releaseBase), { signal: AbortSignal.timeout(30_000) });
+  if (!apkResponse.ok) throw new Error(`Could not download the QUNDA APK (${apkResponse.status}).`);
+  sourceApkBytes = Buffer.from(await apkResponse.arrayBuffer());
+  validateRelease(release, sourceApkBytes);
+} else if (existsSync(sourceVersionPath) && existsSync(sourceApkPath)) {
+  release = JSON.parse(readFileSync(sourceVersionPath, 'utf8'));
+  sourceApkBytes = readFileSync(sourceApkPath);
+  validateRelease(release, sourceApkBytes);
 }
-const sourceApkBytes = readFileSync(sourceApkPath);
-if (sourceApkBytes.length < 1024 * 1024 || sourceApkBytes[0] !== 0x50 || sourceApkBytes[1] !== 0x4b) {
-  throw new Error('milkyway/download/QUNDA.apk is missing, truncated, or not a ZIP-based APK.');
-}
-if (sourceApkBytes.length > maxBytes) throw new Error('QUNDA APK exceeds the Cloudflare Pages per-file limit.');
-const sourceApkSha256 = createHash('sha256').update(sourceApkBytes).digest('hex');
+
+const sourceApkSha256 = sourceApkBytes && createHash('sha256').update(sourceApkBytes).digest('hex');
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -52,30 +76,32 @@ mkdirSync(out, { recursive: true });
 const filter = source => {
   if (blocked.test(source)) return false;
   const downloadsPath = `${sourceDownloads}${sep}`;
-  if (source.toLowerCase().startsWith(downloadsPath.toLowerCase()) && source.toLowerCase().endsWith('.apk')) return false;
+  const lowerSource = source.toLowerCase();
+  if (lowerSource.startsWith(downloadsPath.toLowerCase())
+    && (lowerSource.endsWith('.apk') || lowerSource.endsWith(`${sep}version.json`))) return false;
   const info = statSync(source);
   if (info.isFile() && info.size > maxBytes) { console.warn(`Skipped ${source} (over 25 MB).`); return false; }
   return true;
 };
 
-for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'milkyway-apk.html', 'robots.txt', 'sitemap.xml']) {
+for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
   if (existsSync(join(root, file))) cpSync(join(root, file), join(out, file));
 }
 if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), join(out, '.well-known'), { recursive: true });
-for (const folder of ['img', 'slides', 'milkyway']) {
+for (const folder of ['img', 'slides', 'qunda']) {
   if (existsSync(join(root, folder))) cpSync(join(root, folder), join(out, folder), { recursive: true, filter });
 }
 
 const appVersion = { buildId, updatedAt: new Date().toISOString() };
-writeFileSync(join(out, 'milkyway', 'app', 'app-version.json'), `${JSON.stringify(appVersion, null, 2)}\n`);
-const workerPath = join(out, 'milkyway', 'sw.js');
+writeFileSync(join(out, 'qunda', 'app', 'app-version.json'), `${JSON.stringify(appVersion, null, 2)}\n`);
+const workerPath = join(out, 'qunda', 'sw.js');
 const workerSource = readFileSync(workerPath, 'utf8');
-if (!workerSource.includes("const CACHE='milkyway-v273-qunda-brand';")) {
+if (!workerSource.includes("const CACHE='qunda-v273-brand';")) {
   throw new Error('The QUNDA service worker cache version must be explicitly updated when the app shell changes.');
 }
 
 {
-  const appIndex = join(out, 'milkyway', 'index.html');
+  const appIndex = join(out, 'qunda', 'index.html');
   const html = readFileSync(appIndex, 'utf8');
   const config = JSON.stringify(buildSupabaseUrl).replace(/</g, '\\u003c');
   const anonKey = JSON.stringify(configuredSupabaseAnonKey).replace(/</g, '\\u003c');
@@ -91,37 +117,51 @@ if (!workerSource.includes("const CACHE='milkyway-v273-qunda-brand';")) {
   writeFileSync(appIndex, html.replace('<!-- Optional provider overrides', `${injection}<!-- Optional provider overrides`));
 }
 
-// Publish one stable QUNDA URL and one immutable versioned URL for resumable downloads.
-const downloads = join(out, 'milkyway', 'download');
-const apkPath = sourceApkPath;
-copyFileSync(apkPath, join(downloads, 'QUNDA.apk'));
-const outputApkSha256 = createHash('sha256').update(readFileSync(join(downloads, 'QUNDA.apk'))).digest('hex');
-if (outputApkSha256 !== sourceApkSha256) {
-  throw new Error('Cloudflare output QUNDA APK does not match the signed release APK.');
-}
-const apkPage = join(out, 'milkyway-apk.html');
+const apkPage = join(out, 'qunda-apk.html');
 const apkPageSource = readFileSync(apkPage, 'utf8');
 if (!/"softwareVersion":\s*"[^"]*"/.test(apkPageSource)
   || !/<strong>Latest version<\/strong><span>[^<]*/.test(apkPageSource)) {
   throw new Error('The QUNDA APK download page is missing version metadata fields.');
 }
-const apkPageHtml = apkPageSource
-  .replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":${JSON.stringify(release.versionName)}`)
-  .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, `$1${release.versionName} (version code ${release.versionCode})`);
-writeFileSync(apkPage, apkPageHtml);
-const versionedApk = `QUNDA-${release.versionCode}.apk`;
-copyFileSync(apkPath, join(downloads, versionedApk));
-const versionedApkUrl = `/milkyway/download/${versionedApk}`;
-writeFileSync(join(downloads, 'version.json'), `${JSON.stringify({ ...release, url: versionedApkUrl, apk: versionedApkUrl }, null, 2)}\n`);
+if (release) {
+  // Publish one stable QUNDA URL and one immutable versioned URL for resumable downloads.
+  const downloads = join(out, 'qunda', 'download');
+  writeFileSync(join(downloads, 'QUNDA.apk'), sourceApkBytes);
+  const outputApkSha256 = createHash('sha256').update(readFileSync(join(downloads, 'QUNDA.apk'))).digest('hex');
+  if (outputApkSha256 !== sourceApkSha256) {
+    throw new Error('Cloudflare output QUNDA APK does not match the release APK.');
+  }
+  const apkPageHtml = apkPageSource
+    .replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":${JSON.stringify(release.versionName)}`)
+    .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, `$1${release.versionName} (version code ${release.versionCode})`);
+  writeFileSync(apkPage, apkPageHtml);
+  const versionedApk = `QUNDA-${release.versionCode}.apk`;
+  writeFileSync(join(downloads, versionedApk), sourceApkBytes);
+  const versionedApkUrl = `/qunda/download/${versionedApk}`;
+  writeFileSync(join(downloads, 'version.json'), `${JSON.stringify({ ...release, url: versionedApkUrl, apk: versionedApkUrl }, null, 2)}\n`);
+} else {
+  const apkPageHtml = apkPageSource
+    .replace(/"softwareVersion":\s*"[^"]*"/, '"softwareVersion":"Not published"')
+    .replace(/<a class="download"[^>]*>[\s\S]*?<\/a>/, '<p class="notice">The signed QUNDA APK has not been published yet.</p>')
+    .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, '$1Not published');
+  writeFileSync(apkPage, apkPageHtml);
+  const homePage = join(out, 'index.html');
+  writeFileSync(homePage, readFileSync(homePage, 'utf8').replace(
+    'href="/qunda/download/QUNDA.apk"',
+    'href="/qunda-apk.html"',
+  ));
+  console.log('No QUNDA release configured; building the web site without APK files.');
+}
 
 // Pages from the old MilkyWay app were removed. Saved links, bookmarks and old notifications that still
 // point at them open the new app instead of an error page.
 writeFileSync(join(out, '_redirects'), [
-  '/milkyway/classic.html /milkyway/ 301',
-  '/milkyway/classic /milkyway/ 301',
-  '/milkyway/classic/* /milkyway/ 301',
-  '/account.html /milkyway/ 301',
-  '/account /milkyway/ 301',
+  '/ /qunda/ 302',
+  '/milkyway/* /qunda/:splat 301',
+  '/milkyway/ /qunda/ 301',
+  '/milkyway-apk.html /qunda-apk.html 301',
+  '/account.html /qunda/ 301',
+  '/account /qunda/ 301',
   '/portal.html / 301',
   '/portal / 301',
   '',
@@ -140,21 +180,21 @@ writeFileSync(join(out, '_headers'), `/*
   Cache-Control: no-cache
 /*.webmanifest
   Cache-Control: no-cache
-/milkyway/app/*
+/qunda/app/*
   Cache-Control: public, max-age=0, must-revalidate
-/milkyway/download/version.json
+/qunda/download/version.json
   Cache-Control: no-cache
-/milkyway/app/app-version.json
+/qunda/app/app-version.json
   Cache-Control: no-store
-/milkyway/download/QUNDA.apk
+${release ? `/qunda/download/QUNDA.apk
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment; filename="QUNDA.apk"
   Accept-Ranges: bytes
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/milkyway/download/QUNDA-${release.versionCode}.apk
+/qunda/download/QUNDA-${release.versionCode}.apk
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment; filename="QUNDA-${release.versionCode}.apk"
   Accept-Ranges: bytes
-  Cache-Control: public, max-age=31536000, immutable, no-transform
+  Cache-Control: public, max-age=31536000, immutable, no-transform` : ''}
 `);
 console.log(`${process.env.NETLIFY === 'true' ? 'Netlify' : 'Cloudflare Pages'} build written to dist/.`);

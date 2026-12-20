@@ -1,4 +1,6 @@
-# QUNDA Android release
+# QUNDA native Android app
+
+The Android app in this repository is a native application. It does not use a WebView, Capacitor, or Cordova. The native UI is defined in `app/src/main/res/layout/activity_main.xml`, and `app/src/main/java/com/masiyatunda/qunda/MainActivity.java` handles the launcher activity.
 
 The Android source of truth is `capacitor.config.json`, the QUNDA app shell under `milkyway/`, and the native overrides under `android/native-src/`. `npm.cmd run android:sync` stages the web shell into the generated `android/capacitor-web/` directory (excluding APK downloads), runs Capacitor sync into `android/capacitor/`, then applies the native overrides. Do not edit the generated staging directory or generated Capacitor project as a source.
 
@@ -146,7 +148,18 @@ select vault.create_secret('<same-random-value-as-FCM_WEBHOOK_SECRET>', 'FCM_WEB
 
 The migration relays published-post and incoming-call events through `pg_net`. Delivery is best-effort: if provider credentials or a user's push permission/device token are missing, the database write and call setup still succeed. Browsers must allow notifications; iOS web push requires an installed home-screen web app on supported iOS versions. Incoming call push alerts open the authorized call screen; native/OS background policies may require the user to tap the alert before microphone or camera access can start.
 
-The Cloudflare build publishes the APK at a versioned QUNDA URL. Byte-range requests remain enabled for interrupted downloads, and legacy APK paths are aliases of the current QUNDA release.
+The Cloudflare Pages build does not require an APK. Without release artifacts or `QUNDA_RELEASE_BASE_URL`, it builds the web site and omits the APK files; the download page reports that no release is published. To include a release, set the Pages build environment variable `QUNDA_RELEASE_BASE_URL` to a public directory containing `QUNDA.apk` and `version.json`. For example, after publishing with the workflow below, use `https://github.com/masiyatunda1/tedy/releases/latest/download`. The build downloads and validates both files before clearing `dist`, then publishes the stable APK URL and the immutable versioned URL. Byte-range requests remain enabled for interrupted downloads, and legacy APK paths are aliases of the current QUNDA release.
+
+## GitHub Actions release workflow
+
+The Android source and Gradle wrapper are checked in, but the release keystore is not. Configure these GitHub Actions repository secrets before running **Build and publish QUNDA APK** from the Actions tab:
+
+- `ANDROID_RELEASE_KEYSTORE_BASE64`: base64-encoded QUNDA release `.jks` keystore.
+- `ANDROID_RELEASE_STORE_PASSWORD`
+- `ANDROID_RELEASE_KEY_ALIAS`
+- `ANDROID_RELEASE_KEY_PASSWORD`
+
+Provide a version code greater than the latest published value and a matching version name in the workflow inputs. The workflow synchronizes the Android project, builds and verifies a signed APK with application ID `com.masiyatunda.qunda`, then publishes `QUNDA.apk` and `version.json` as assets on a versioned GitHub Release. Never commit the keystore or signing passwords.
 
 ## Google Play coin purchases
 

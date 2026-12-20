@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: milkyway
+    name: qunda
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev --no-audit --no-fund

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-site-appearance="galaxy-3d-dynamic">
 <head>
+<meta http-equiv="refresh" content="0; url=/qunda/">
+<script>window.location.replace('/qunda/');</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#051329">
 <meta charset="UTF-8">
@@ -37,7 +39,7 @@
 }</script>
 
 <!-- Supabase JS Library -->
-<link rel="preconnect" href="https://vdyjrnkhdegvcgjzvvdk.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preload" as="image" href="/slides/33886.webp" imagesrcset="/slides/33886-720.webp 720w, /slides/33886.webp 1280w" imagesizes="100vw" fetchpriority="high"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/milkyway/media-images.js"></script>
+<link rel="preconnect" href="https://vdyjrnkhdegvcgjzvvdk.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preload" as="image" href="/slides/33886.webp" imagesrcset="/slides/33886-720.webp 720w, /slides/33886.webp 1280w" imagesizes="100vw" fetchpriority="high"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/qunda/media-images.js"></script>
 
 <style>
 :root {
@@ -336,7 +338,7 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 14px; 
 #threadSheet .echo-form{position:sticky!important;bottom:0!important;background:var(--panel)!important;padding:8px 0 calc(8px + var(--safe,0px))!important}
 @media(min-width:700px){#msgSheet.sheet-bg,#threadSheet.sheet-bg{align-items:center!important;justify-content:center!important;padding:20px!important;background:rgba(0,0,0,.72)!important}#msgSheet .sheet,#threadSheet .sheet{width:min(760px,100%)!important;height:min(92vh,900px)!important;min-height:0!important;max-height:92vh!important;border-radius:20px!important;border:1px solid var(--line)!important}#threadSheet #threadList{height:calc(92vh - 210px)!important}}
 </style>
-<link rel="stylesheet" href="/milkyway/theme.css?v=rewrite2"><link rel="stylesheet" href="/milkyway/release.css?v=rewrite2"><link rel="stylesheet" href="/milkyway/themes.css?v=rewrite2"><link rel="stylesheet" href="/milkyway/mw-dialog.css?v=rewrite2"><link rel="stylesheet" href="/milkyway/live-themes.css?v=rewrite2"><script src="/milkyway/mw-dialog.js?v=rewrite2"></script><link rel="stylesheet" href="/milkyway/app-theme-system.css?v=rewrite2">
+<link rel="stylesheet" href="/qunda/theme.css?v=qunda1"><link rel="stylesheet" href="/qunda/release.css?v=qunda1"><link rel="stylesheet" href="/qunda/themes.css?v=qunda1"><link rel="stylesheet" href="/qunda/mw-dialog.css?v=qunda1"><link rel="stylesheet" href="/qunda/live-themes.css?v=qunda1"><script src="/qunda/mw-dialog.js?v=qunda1"></script><link rel="stylesheet" href="/qunda/app-theme-system.css?v=qunda1">
 <link rel="stylesheet" href="/masiyatunda-modern.css?v=rewrite1-final4">
 <link rel="stylesheet" href="/site-appearance.css">
 </head>
@@ -353,8 +355,8 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 14px; 
       <span class="menu-label" data-i18n="navMenu">Menu</span>
     </button>
     <div class="tools">
-      <a class="app-btn" id="appOpen" href="/milkyway/" aria-label="Open Masiyatunda Web App" title="Open Masiyatunda Web App"><img src="/img/masiyatunda-logo-96.webp" alt=""><span class="app-label" data-i18n="navWebApp">Web App</span></a>
-      <a class="app-dl" id="appDownload" href="/milkyway/download/QUNDA.apk" download="QUNDA.apk" type="application/vnd.android.package-archive" aria-label="Download QUNDA for Android" title="Download QUNDA for Android"><span aria-hidden="true">↓</span><span data-i18n="appDownload">Download QUNDA APK</span></a>
+      <a class="app-btn" id="appOpen" href="/qunda/" aria-label="Open QUNDA" title="Open QUNDA"><img src="/img/qunda-icon.webp" alt="QUNDA"><span class="app-label">QUNDA</span></a>
+      <a class="app-dl" id="appDownload" href="/qunda-apk.html" aria-label="Download QUNDA APK" title="Download QUNDA APK"><img src="/img/qunda-icon.webp" alt="" width="28" height="28"><span aria-hidden="true">↓</span><span>QUNDA APK</span></a>
       <button class="admin-btn" id="adminOpen" type="button" aria-label="Open Masiyatunda Admin" data-i18n="adminBtn">Admin</button>
     </div>
     <ul class="links" id="navLinks" aria-label="More navigation">
@@ -630,7 +632,7 @@ function mediaNode(value, isVideo, className, width = 800) {
     node.decoding = 'async';
     node.alt = '';
     const source = safeMediaUrl(value) || new URL('placeholder.svg', location.origin).href;
-    node.src = safeMediaUrl(window.MilkyWayMedia.image(source, width)) || source;
+    node.src = safeMediaUrl((window.QundaMedia || window.MilkyWayMedia).image(source, width)) || source;
   }
   return node;
 }

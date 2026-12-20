@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def envOrProperty = { String name ->
+    def value = System.getenv(name)
+    if (value != null && !value.trim().isEmpty()) return value.trim()
+    def propertyValue = keystoreProperties[name]
+    return propertyValue != null ? propertyValue.toString().trim() : null
+}
+
+android {
+    namespace "com.masiyatunda.qunda"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.masiyatunda.qunda"
+        minSdk 24
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv("QUNDA_VERSION_CODE") ?: "1")
+        versionName System.getenv("QUNDA_VERSION_NAME") ?: "1.0.0"
+    }
+
+    def releaseStoreFile = envOrProperty("KEYSTORE_FILE")
+    def releaseStorePassword = envOrProperty("STORE_PASSWORD")
+    def releaseKeyAlias = envOrProperty("KEY_ALIAS")
+    def releaseKeyPassword = envOrProperty("KEY_PASSWORD")
+
+    signingConfigs {
+        release {
+            if (releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
+                storeFile rootProject.file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.7.1"
+}
