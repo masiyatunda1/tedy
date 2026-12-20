@@ -2790,9 +2790,12 @@ test('bottom navigation opens Explore discovery and keeps LIVE reachable outside
   assert.match(serviceWorker, /app\/ui\/discovery-view\.js/);
 });
 
-test('homepage APK download opens the QUNDA download page', () => {
+test('homepage toolbar downloads the canonical QUNDA APK directly', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /id="appDownload" href="\/milkyway-apk\.html"/);
+  assert.equal((html.match(/id="appDownload"/g) || []).length, 1);
+  assert.match(html, /id="appDownload" href="\/milkyway\/download\/QUNDA\.apk" download="QUNDA\.apk"/);
+  assert.match(html, /data-i18n="appDownload">Download QUNDA APK/);
+  assert.doesNotMatch(html, /MilkyWay\.apk/i);
   assert.doesNotMatch(html, /apk-link\.js/);
   const build = readFileSync(new URL('./build-cloudflare.mjs', import.meta.url), 'utf8');
   assert.match(build, /const sourceApkPath = join\(sourceDownloads, 'QUNDA\.apk'\)/);
@@ -2823,7 +2826,8 @@ test('homepage navigation contains site links, language selection, and app downl
   }
   assert.match(menu, /id="languageSelect"/);
   assert.match(menu, /id="appOpen" href="\/milkyway\/"/);
-  assert.match(menu, /id="appDownload" href="\/milkyway-apk\.html"/);
+  assert.match(homepage, /id="appDownload" href="\/milkyway\/download\/QUNDA\.apk"/);
+  assert.match(homepage, /appDownload:'Download QUNDA APK'/);
   assert.doesNotMatch(homepage, /mobile-apk-download/);
   assert.match(homepage, /\.links \{ max-height: calc\(100vh - 100px\); overflow-y: auto/);
   assert.match(serviceWorker, /version: 'v14'/);
@@ -4064,8 +4068,9 @@ test('Orbit, Nova and Connections horizontal shortcuts use axis-locked captured 
   const pager = readFileSync(new URL('../milkyway/app/ui/pager.js', import.meta.url), 'utf8');
 
   assert.match(feed, /onHorizontalSwipe: \(direction, post\)/);
-  assert.match(feed, /direction === 'left'\) this\.hooks\.openProfile/);
-  assert.match(feed, /else this\.hooks\.openFollowers\?\./);
+  assert.match(feed, /if \(direction === 'left'\) \{\s*Promise\.resolve\(\)\.then\(\(\) => this\.hooks\.openProfile\?\.\(post\.author, \{ fullscreen: true \}\)\)/);
+  assert.match(feed, /else \{\s*Promise\.resolve\(\)\.then\(\(\) => this\.hooks\.openFollowers\?\.\(post\.author\)\)/);
+  assert.match(feed, /const side = direction === 'left' \? 'profile' : 'connections'/);
   assert.match(pager, /#bindGestures\(\)/);
   assert.match(pager, /root\.addEventListener\('pointerdown'/);
   assert.match(pager, /Math\.abs\(dy\) > Math\.abs\(dx\) \? 'y' : 'x'/);

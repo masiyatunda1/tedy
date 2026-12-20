@@ -171,11 +171,14 @@ export function feed(scope = 'foryou') {
     more() {
       const current = source.value;
       if (loadingMore || !current?.next) return loadingMore || Promise.resolve(false);
-      loadingMore = fetchPage(scope, current.next).then(page => {
-        const seen = new Set(current.posts.map(post => post.id));
-        const posts = [...current.posts, ...page.posts.filter(post => !seen.has(post.id))];
-        source.mutate({ posts, next: page.next });
-        return page.posts.length > 0;
+      const requestedCursor = current.next;
+      loadingMore = fetchPage(scope, requestedCursor).then(page => {
+        const latest = source.value;
+        if (!latest || latest.next !== requestedCursor) return false;
+        const seen = new Set(latest.posts.map(post => post.id));
+        const additional = page.posts.filter(post => !seen.has(post.id));
+        source.mutate({ ...latest, posts: [...latest.posts, ...additional], next: page.next });
+        return additional.length > 0;
       }).finally(() => { loadingMore = null; });
       return loadingMore;
     },
