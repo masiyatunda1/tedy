@@ -2801,7 +2801,12 @@ test('homepage APK download opens the QUNDA download page', () => {
   assert.doesNotMatch(build, /copyFileSync\(apkPath, join\([^,]+, 'MilkyWay\.apk'\)\)/);
   assert.match(build, /url: versionedApkUrl, apk: versionedApkUrl/);
   assert.match(build, /Accept-Ranges: bytes/);
-  assert.match(build, /\/MilkyWay\.apk\n  Content-Type: application\/vnd\.android\.package-archive\n  Content-Disposition: attachment; filename="MilkyWay\.apk"\n  Accept-Ranges: bytes\n  Cache-Control: no-cache, no-transform/);
+  const headersStart = build.indexOf("writeFileSync(join(out, '_headers')");
+  const headersEnd = build.indexOf('console.log', headersStart);
+  const headers = build.slice(headersStart, headersEnd);
+  assert.match(headers, /\/milkyway\/download\/QUNDA\.apk\r?\n  Content-Type: application\/vnd\.android\.package-archive\r?\n  Content-Disposition: attachment; filename="QUNDA\.apk"/);
+  assert.match(headers, /\/milkyway\/download\/QUNDA-\$\{release\.versionCode\}\.apk\r?\n  Content-Type: application\/vnd\.android\.package-archive\r?\n  Content-Disposition: attachment; filename="QUNDA-\$\{release\.versionCode\}\.apk"/);
+  assert.doesNotMatch(headers, /MilkyWay/);
   const server = readFileSync(new URL('../server.js', import.meta.url), 'utf8');
   assert.match(server, /app\.get\('\/MilkyWay\.apk'.*sendFile/);
   assert.match(server, /'Content-Type': 'application\/vnd\.android\.package-archive'/);

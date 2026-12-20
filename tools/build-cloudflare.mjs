@@ -146,19 +146,14 @@ writeFileSync(join(out, '_headers'), `/*
   Cache-Control: no-cache
 /milkyway/app/app-version.json
   Cache-Control: no-store
-/MilkyWay.apk
+/milkyway/download/QUNDA.apk
   Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="MilkyWay.apk"
-  Accept-Ranges: bytes
-  Cache-Control: no-cache, no-transform
-/milkyway/download/MilkyWay.apk
-  Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="MilkyWay.apk"
+  Content-Disposition: attachment; filename="QUNDA.apk"
   Accept-Ranges: bytes
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/milkyway/download/MilkyWay-*.apk
+/milkyway/download/QUNDA-${release.versionCode}.apk
   Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="MilkyWay.apk"
+  Content-Disposition: attachment; filename="QUNDA-${release.versionCode}.apk"
   Accept-Ranges: bytes
   Cache-Control: public, max-age=31536000, immutable, no-transform
 `);
