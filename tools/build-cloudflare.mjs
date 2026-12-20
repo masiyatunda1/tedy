@@ -1,7 +1,8 @@
 // Builds the static site for Cloudflare Pages into dist/. Mirrors what server.js exposes: only public web assets,
 // never SQL, notes, sources or tooling. The /api routes are served by functions/api/_middleware.js.
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,11 +27,32 @@ if (configuredSupabaseUrl) {
   buildSupabaseUrl = address.origin;
 }
 
+const sourceDownloads = join(root, 'milkyway', 'download');
+const sourceVersionPath = join(sourceDownloads, 'version.json');
+const sourceApkPath = join(sourceDownloads, 'QUNDA.apk');
+if (!existsSync(sourceVersionPath) || !existsSync(sourceApkPath)) {
+  throw new Error('A signed QUNDA APK and version.json are required before building Cloudflare Pages.');
+}
+const release = JSON.parse(readFileSync(sourceVersionPath, 'utf8'));
+if (!Number.isInteger(release.versionCode)
+  || typeof release.versionName !== 'string'
+  || !/^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/.test(release.versionName)) {
+  throw new Error('The QUNDA APK release metadata is invalid.');
+}
+const sourceApkBytes = readFileSync(sourceApkPath);
+if (sourceApkBytes.length < 1024 * 1024 || sourceApkBytes[0] !== 0x50 || sourceApkBytes[1] !== 0x4b) {
+  throw new Error('milkyway/download/QUNDA.apk is missing, truncated, or not a ZIP-based APK.');
+}
+if (sourceApkBytes.length > maxBytes) throw new Error('QUNDA APK exceeds the Cloudflare Pages per-file limit.');
+const sourceApkSha256 = createHash('sha256').update(sourceApkBytes).digest('hex');
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const filter = source => {
   if (blocked.test(source)) return false;
+  const downloadsPath = `${sourceDownloads}${sep}`;
+  if (source.toLowerCase().startsWith(downloadsPath.toLowerCase()) && source.toLowerCase().endsWith('.apk')) return false;
   const info = statSync(source);
   if (info.isFile() && info.size > maxBytes) { console.warn(`Skipped ${source} (over 25 MB).`); return false; }
   return true;
@@ -69,22 +91,13 @@ if (!workerSource.includes("const CACHE='milkyway-v273-qunda-brand';")) {
   writeFileSync(appIndex, html.replace('<!-- Optional provider overrides', `${injection}<!-- Optional provider overrides`));
 }
 
-// The APK is published under a name that carries its version. Download managers resume interrupted
-// downloads with byte ranges; a versioned file never changes underneath it, so a resumed download can't
-// mix two builds. Legacy download URLs remain aliases, but never serve a legacy source artifact.
+// Publish one stable QUNDA URL and one immutable versioned URL for resumable downloads.
 const downloads = join(out, 'milkyway', 'download');
-const release = JSON.parse(readFileSync(join(downloads, 'version.json'), 'utf8'));
-const qundaApkPath = join(downloads, 'QUNDA.apk');
-const apkPath = qundaApkPath;
-if (!Number.isInteger(release.versionCode)
-  || typeof release.versionName !== 'string'
-  || !/^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/.test(release.versionName)
-  || !existsSync(apkPath)) {
-  throw new Error('milkyway/download/QUNDA.apk and valid version.json metadata are required for publishing.');
-}
-const apkHeader = readFileSync(apkPath).subarray(0, 2);
-if (statSync(apkPath).size < 1024 * 1024 || apkHeader[0] !== 0x50 || apkHeader[1] !== 0x4b) {
-  throw new Error('milkyway/download/QUNDA.apk is missing, truncated, or not a ZIP-based APK.');
+const apkPath = sourceApkPath;
+copyFileSync(apkPath, join(downloads, 'QUNDA.apk'));
+const outputApkSha256 = createHash('sha256').update(readFileSync(join(downloads, 'QUNDA.apk'))).digest('hex');
+if (outputApkSha256 !== sourceApkSha256) {
+  throw new Error('Cloudflare output QUNDA APK does not match the signed release APK.');
 }
 const apkPage = join(out, 'milkyway-apk.html');
 const apkPageSource = readFileSync(apkPage, 'utf8');
@@ -96,19 +109,10 @@ const apkPageHtml = apkPageSource
   .replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":${JSON.stringify(release.versionName)}`)
   .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, `$1${release.versionName} (version code ${release.versionCode})`);
 writeFileSync(apkPage, apkPageHtml);
-const publicDownloads = join(out, 'download');
-mkdirSync(publicDownloads, { recursive: true });
-copyFileSync(apkPath, join(downloads, 'MilkyWay.apk'));
-copyFileSync(apkPath, join(publicDownloads, 'QUNDA.apk'));
-copyFileSync(apkPath, join(publicDownloads, 'MilkyWay.apk'));
-copyFileSync(apkPath, join(out, 'MilkyWay.apk'));
-copyFileSync(apkPath, join(out, 'QUNDA.apk'));
 const versionedApk = `QUNDA-${release.versionCode}.apk`;
 copyFileSync(apkPath, join(downloads, versionedApk));
 const versionedApkUrl = `/milkyway/download/${versionedApk}`;
 writeFileSync(join(downloads, 'version.json'), `${JSON.stringify({ ...release, url: versionedApkUrl, apk: versionedApkUrl }, null, 2)}\n`);
-const homepage = join(out, 'index.html');
-writeFileSync(homepage, readFileSync(homepage, 'utf8').replace(/href="\/MilkyWay\.apk"/g, `href="${versionedApkUrl}"`));
 
 // Pages from the old MilkyWay app were removed. Saved links, bookmarks and old notifications that still
 // point at them open the new app instead of an error page.

@@ -34,10 +34,15 @@ $env:ANDROID_RELEASE_STORE_PASSWORD = [System.Net.NetworkCredential]::new('', $s
 $env:ANDROID_RELEASE_KEY_PASSWORD = [System.Net.NetworkCredential]::new('', $keyPassword).Password
 
 npm.cmd ci
+if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 npm.cmd run android:sync
+if ($LASTEXITCODE -ne 0) { throw 'Capacitor sync failed.' }
 .\android\capacitor\gradlew.bat -p .\android\capacitor clean assembleRelease
+if ($LASTEXITCODE -ne 0) { throw 'Release APK assembly/signing failed.' }
 
 $releaseApk = Resolve-Path '.\android\capacitor\app\build\outputs\apk\release\app-release.apk'
+$releaseHash = (Get-FileHash $releaseApk -Algorithm SHA256).Hash
+"Signed release SHA-256: $releaseHash"
 $androidSdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
 if (-not $androidSdk) { throw 'Set ANDROID_SDK_ROOT or ANDROID_HOME to the Android SDK directory.' }
 $buildTools = Get-ChildItem (Join-Path $androidSdk 'build-tools') -Directory |
@@ -49,6 +54,9 @@ $apksigner = Join-Path $buildTools.FullName 'apksigner.bat'
 if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
 $badging = & $aapt dump badging $releaseApk
 $badging | Select-String 'package:|application-label:|application-icon'
+if (($badging -join "`n") -notmatch "package: name='com\.masiyatunda\.milkyway' versionCode='$env:ANDROID_RELEASE_VERSION_CODE'") {
+  throw 'APK package ID or version code does not match the compatible release identity.'
+}
 if (($badging -join "`n") -notmatch "application-label:'QUNDA'") { throw 'APK label is not QUNDA.' }
 if (($badging -join "`n") -notmatch "application-icon-\d+:'res/mipmap-[^']*ic_launcher") { throw 'APK launcher icon is missing.' }
 
@@ -61,13 +69,21 @@ foreach ($required in @('assets/public/index.html', 'assets/public/manifest.json
 }
 
 npm.cmd run android:package
+if ($LASTEXITCODE -ne 0) { throw 'Publishing the signed QUNDA APK failed.' }
 npm.cmd run release:check
+if ($LASTEXITCODE -ne 0) { throw 'Release readiness checks failed.' }
 npm.cmd run build:cloudflare
+if ($LASTEXITCODE -ne 0) { throw 'Cloudflare Pages build failed.' }
+
+$pagesApk = Resolve-Path '.\dist\milkyway\download\QUNDA.apk'
+$pagesHash = (Get-FileHash $pagesApk -Algorithm SHA256).Hash
+"Cloudflare output SHA-256: $pagesHash"
+if ($pagesHash -ne $releaseHash) { throw 'Cloudflare output APK differs from the signed release APK.' }
 
 Remove-Item Env:ANDROID_RELEASE_STORE_PASSWORD, Env:ANDROID_RELEASE_KEY_PASSWORD -ErrorAction SilentlyContinue
 ```
 
-`MilkyWay.apk` is only retained as a legacy URL/file alias; publishing now requires `milkyway\download\QUNDA.apk` and copies that exact QUNDA-signed APK to compatibility URLs. It is never used as a fallback input.
+The canonical downloadable artifact is `milkyway\download\QUNDA.apk`; the Cloudflare Pages build output is `dist\milkyway\download\QUNDA.apk`. The build refuses to clear or generate `dist` unless the signed QUNDA source APK and release metadata are present, excludes other APK inputs from the copied app tree, and verifies the output SHA-256 against the source. It also emits the versioned download at `dist\milkyway\download\QUNDA-<versionCode>.apk`. The compatible Android application ID remains `com.masiyatunda.milkyway` so existing installations can update in place.
 
 To purge the cached website identity and APK after deployment, set `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_API_TOKEN` in the current PowerShell session, then run:
 
@@ -84,16 +100,8 @@ $urls = @(
   'https://www.masiyatunda.com/milkyway-apk.html',
   'https://masiyatunda.com/milkyway/download/QUNDA.apk',
   'https://www.masiyatunda.com/milkyway/download/QUNDA.apk',
-  'https://masiyatunda.com/milkyway/download/MilkyWay.apk',
-  'https://www.masiyatunda.com/milkyway/download/MilkyWay.apk',
-  'https://masiyatunda.com/MilkyWay.apk',
-  'https://www.masiyatunda.com/MilkyWay.apk',
   "https://masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
-  "https://www.masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
-  'https://masiyatunda.com/QUNDA.apk',
-  'https://www.masiyatunda.com/QUNDA.apk',
-  'https://masiyatunda.com/download/QUNDA.apk',
-  'https://www.masiyatunda.com/download/QUNDA.apk'
+  "https://www.masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk"
 )
 $body = @{ files = $urls } | ConvertTo-Json -Depth 3
 Invoke-RestMethod -Method Post `

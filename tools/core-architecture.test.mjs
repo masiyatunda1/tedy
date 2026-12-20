@@ -49,8 +49,10 @@ test('website identity stays Masiyatunda while the Android shell and APK are QUN
   assert.equal(capacitor.appName, 'QUNDA');
   assert.equal(capacitor.appId, 'com.masiyatunda.milkyway');
   assert.match(buildWeb, /split\(path\.sep\)\[0\] !== 'download'/);
-  assert.match(buildCloudflare, /const apkPath = qundaApkPath/);
-  assert.doesNotMatch(buildCloudflare, /compatibilityApkPath/);
+  assert.match(buildCloudflare, /const sourceApkPath = join\(sourceDownloads, 'QUNDA\.apk'\)/);
+  assert.match(buildCloudflare, /outputApkSha256 !== sourceApkSha256/);
+  assert.doesNotMatch(buildCloudflare, /copyFileSync\(apkPath, join\([^,]+, 'MilkyWay\.apk'\)\)/);
+  assert.doesNotMatch(releasePublisher, /MilkyWay\.apk/);
   assert.match(buildCloudflare, /softwareVersion/);
   assert.match(buildCloudflare, /Latest version/);
   assert.match(releasePublisher, /copyFileSync\(releaseApk, 'milkyway\/download\/QUNDA\.apk'\)/);
@@ -2788,15 +2790,16 @@ test('bottom navigation opens Explore discovery and keeps LIVE reachable outside
   assert.match(serviceWorker, /app\/ui\/discovery-view\.js/);
 });
 
-test('homepage APK download is a native static-file link', () => {
+test('homepage APK download opens the QUNDA download page', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /id="appDownload" href="\/MilkyWay\.apk" download="MilkyWay\.apk"/);
+  assert.match(html, /id="appDownload" href="\/milkyway-apk\.html"/);
   assert.doesNotMatch(html, /apk-link\.js/);
   const build = readFileSync(new URL('./build-cloudflare.mjs', import.meta.url), 'utf8');
-  assert.match(build, /copyFileSync\(join\(downloads, 'MilkyWay\.apk'\), join\(out, 'MilkyWay\.apk'\)\)/);
+  assert.match(build, /const sourceApkPath = join\(sourceDownloads, 'QUNDA\.apk'\)/);
+  assert.ok(build.indexOf('sourceApkPath') < build.indexOf('rmSync(out'), 'APK preflight must run before dist is cleared');
+  assert.match(build, /outputApkSha256 !== sourceApkSha256/);
+  assert.doesNotMatch(build, /copyFileSync\(apkPath, join\([^,]+, 'MilkyWay\.apk'\)\)/);
   assert.match(build, /url: versionedApkUrl, apk: versionedApkUrl/);
-  assert.match(build, /const homepage = join\(out, 'index\.html'\)/);
-  assert.match(build, /versionedApkUrl\}"/);
   assert.match(build, /Accept-Ranges: bytes/);
   assert.match(build, /\/MilkyWay\.apk\n  Content-Type: application\/vnd\.android\.package-archive\n  Content-Disposition: attachment; filename="MilkyWay\.apk"\n  Accept-Ranges: bytes\n  Cache-Control: no-cache, no-transform/);
   const server = readFileSync(new URL('../server.js', import.meta.url), 'utf8');
@@ -2815,7 +2818,7 @@ test('homepage navigation contains site links, language selection, and app downl
   }
   assert.match(menu, /id="languageSelect"/);
   assert.match(menu, /id="appOpen" href="\/milkyway\/"/);
-  assert.match(menu, /id="appDownload" href="\/MilkyWay\.apk" download="MilkyWay\.apk"/);
+  assert.match(menu, /id="appDownload" href="\/milkyway-apk\.html"/);
   assert.doesNotMatch(homepage, /mobile-apk-download/);
   assert.match(homepage, /\.links \{ max-height: calc\(100vh - 100px\); overflow-y: auto/);
   assert.match(serviceWorker, /version: 'v14'/);

@@ -24,5 +24,4 @@ metadata.url = `/milkyway/download/QUNDA-${versionCode}.apk`;
 metadata.apk = metadata.url;
 metadata.notes = 'QUNDA Android release with canonical HTTPS loading and Back/Exit controls.';
 copyFileSync(releaseApk, 'milkyway/download/QUNDA.apk');
-copyFileSync(releaseApk, 'milkyway/download/MilkyWay.apk');
 writeFileSync(versionPath, `${JSON.stringify(metadata, null, 2)}\n`);
