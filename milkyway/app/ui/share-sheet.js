@@ -103,7 +103,7 @@ function getTray() {
   return tray;
 }
 
-export function openShare({ title = 'MilkyWay', text = '', url } = {}) {
+export function openShare({ title = 'QUNDA', text = '', url } = {}) {
   if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) {
     toast(t('retry'));
     return;

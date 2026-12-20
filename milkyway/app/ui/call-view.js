@@ -1,4 +1,4 @@
-// One-to-one audio and video calls (LiveKit media, MilkyWay call records via /api/milkyway-call).
+// One-to-one audio and video calls (LiveKit media, QUNDA call records via /api/milkyway-call).
 //
 //   calls.start(peer, 'video')  → rings the other person and opens the call screen
 //   calls.watch()               → listens for incoming calls (Realtime nudge + polling fallback)
@@ -126,7 +126,7 @@ class CallScreen {
   }
 
   #build() {
-    const person = profiles.peek(this.peer) || { id: this.peer, name: 'MilkyWay' };
+    const person = profiles.peek(this.peer) || { id: this.peer, name: 'QUNDA' };
     this.remote = h('div', { class: 'call-remote' });
     this.local = h('div', { class: 'call-local' });
     this.status = h('span', { class: 'call-status', role: 'status', 'aria-live': 'polite' });

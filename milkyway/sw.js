@@ -1,8 +1,8 @@
 // MilkyWay service worker.
 // Precaches the new app shell (index.html + app/ modules) so startup never waits for the network; the feed itself
 // comes from IndexedDB (app/core/store.js). Other assets are cached on first use by the shared stale-while-revalidate rule.
-const CACHE='milkyway-v272-persistent-image-cache';
-const SHELL=['./','./index.html','./manifest.json','./favicon.ico','./icon-192.png','./icon-512.png','./brand/favicon-32.png','./splash.css?v=2','./splash.js?v=2','./brand/milkyway-splash.webp','./brand/milkyway-watermark-galaxy.webp',
+const CACHE='milkyway-v273-qunda-brand';
+const SHELL=['./','./index.html','./manifest.json','./brand/qunda-icon.webp','./brand/qunda-lockup.webp','./brand-rebrand.js','./splash.css?v=3','./splash.js?v=3','./brand/milkyway-splash.webp','./brand/milkyway-watermark-galaxy.webp',
   './app/app.css?v=45','./install-prompt.js','./app/main.js','./app/config.js',
   './app/core/auth-errors.js','./app/core/events.js','./app/core/ringtone.js','./app/core/sdk.js','./app/core/livekit-access.js','./app/core/net.js','./app/core/pending-email-otp.js','./app/core/store.js','./app/core/sync.js','./app/core/device.js','./app/core/media.js','./app/core/offline-images.js','./app/core/media-files.js','./app/core/storage-upload.js','./app/core/media-image.js','./app/core/media-worker.js','./app/core/media-optimizer.js','./app/core/post-download.js','./app/core/update-check.js','./app/core/i18n.js','./app/core/locales.js','./app/core/push.js','./app/core/notification-sound.js',
   './app/data/feed.js','./app/data/profiles.js','./app/data/public-posts.js','./app/data/usernames.js','./app/data/services.js','./app/data/follow-notifications.js','./app/data/comments.js','./app/data/live.js','./app/data/gifts.js','./app/data/chats.js','./app/data/messages.js','./app/data/groups.js','./app/data/chat-media.js','./app/data/presence.js','./app/data/promoted.js','./app/data/post-notifications.js',

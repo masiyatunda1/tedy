@@ -989,7 +989,7 @@ export class FeedView {
     const url = `${location.origin}/share/${encodeURIComponent(post.id)}`;
     try {
       const { openShare } = await import('./share-sheet.js');
-      openShare({ title: displayText(post.author?.name) || 'MilkyWay', text: displayText(post.caption).slice(0, 120), url });
+      openShare({ title: displayText(post.author?.name) || 'QUNDA', text: displayText(post.caption).slice(0, 120), url });
     } catch (error) {
       console.error('[feed] share sheet could not be opened', error);
       toast(t('retry'));

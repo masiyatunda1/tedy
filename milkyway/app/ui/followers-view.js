@@ -37,7 +37,7 @@ const personIsOnline = id => Boolean(
 
 const safePerson = row => ({
   id: String(row?.id || ''),
-  name: displayText(row?.display_name || row?.name) || displayText(row?.username) || 'MilkyWay',
+  name: displayText(row?.display_name || row?.name) || displayText(row?.username) || 'QUNDA',
   username: displayText(row?.username).replace(/^@/, ''),
   avatar: typeof row?.avatar_url === 'string' && !/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(row.avatar_url)
     ? row.avatar_url : displayText(row?.avatar),
@@ -452,7 +452,7 @@ export class FollowersView {
         const cachedProfile = profiles.peek(id);
         peopleById.set(id, cachedProfile || {
           id,
-          name: 'MilkyWay',
+          name: 'QUNDA',
           username: '',
           avatar: '',
           private: null,
@@ -604,7 +604,7 @@ export class FollowersView {
       return;
     }
     const requestRows = (this.requests || []).map(request => {
-      const person = this.peopleById?.get(String(request.requester_id)) || { id: String(request.requester_id), name: 'MilkyWay' };
+      const person = this.peopleById?.get(String(request.requester_id)) || { id: String(request.requester_id), name: 'QUNDA' };
       const accept = h('button', {
         class: 'connection-action hot', type: 'button', onclick: async event => {
           event.stopPropagation();
@@ -692,7 +692,7 @@ export class FollowersView {
 
   #personRow(person, { trailing = null, subtitle = '' } = {}) {
     const id = String(person.id || '');
-    const label = displayText(person.name) || displayText(person.username) || 'MilkyWay';
+    const label = displayText(person.name) || displayText(person.username) || 'QUNDA';
     const username = displayText(person.username).replace(/^@/, '');
     const row = h('article', { class: 'connection-row' });
     const room = this.liveRooms?.get?.(id);

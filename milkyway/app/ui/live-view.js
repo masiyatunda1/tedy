@@ -34,7 +34,7 @@ const roomMembers = status => Array.isArray(status?.members)
   : [];
 const displayName = name => typeof name === 'string' && name.trim() && !/^(null|undefined)$/i.test(name.trim())
   ? name
-  : 'MilkyWay';
+  : 'QUNDA';
 
 /** Builds the chrome shared by viewer slides and the host stage. */
 function liveChrome({ host = false } = {}) {
@@ -232,7 +232,7 @@ function applyRoom(slide, session, status) {
   // Pinned comment
   r.pinned.hidden = !settings.pinned;
   if (settings.pinned) {
-    r.pinned.replaceChildren(h('span', { html: icon.pin }), h('b', {}, settings.pinned.name || 'MilkyWay'), ' ', settings.pinned.body,
+    r.pinned.replaceChildren(h('span', { html: icon.pin }), h('b', {}, settings.pinned.name || 'QUNDA'), ' ', settings.pinned.body,
       host ? h('button', { class: 'live-unpin', type: 'button', 'data-act': 'unpin', 'aria-label': t('unpinComment'), html: icon.close }) : null);
   }
 
@@ -497,7 +497,7 @@ function connectUi(slide, session) {
     session.on('comment', event => {
       if (r.comments.querySelector(`[data-id="${cssId(event.id)}"]`)) return;
       const line = h('p', { class: event.uid === auth.userId ? 'mine' : '', 'data-id': cssId(event.id), 'data-uid': event.uid || '' },
-        h('b', {}, event.name || 'MilkyWay'), ' ', event.body);
+        h('b', {}, event.name || 'QUNDA'), ' ', event.body);
       line._event = event;
       if (session.host && event.uid && event.uid !== auth.userId) { line.dataset.act = 'comment'; line.classList.add('tappable'); }
       r.comments.append(line);
@@ -536,7 +536,7 @@ function connectUi(slide, session) {
         if (!gift) { showingGift = false; return; }
         showingGift = true;
         const item = catalog.value?.find(entry => entry.key === gift.gift);
-        const card = h('div', { class: 'gift-card' }, h('span', { class: 'gift-card-icon' }, giftIcon(gift.gift)), h('div', {}, h('b', {}, gift.name || 'MilkyWay'), h('small', {}, `${t('sent')} ${item?.name || gift.gift}`)));
+        const card = h('div', { class: 'gift-card' }, h('span', { class: 'gift-card-icon' }, giftIcon(gift.gift)), h('div', {}, h('b', {}, gift.name || 'QUNDA'), h('small', {}, `${t('sent')} ${item?.name || gift.gift}`)));
         r.banner.replaceChildren(card);
         setTimeout(() => { card.classList.add('out'); setTimeout(next, 250); }, 2200);
       };
@@ -637,7 +637,7 @@ export class LiveView {
     this.directoryEmptyRetry = h('button', { class: 'live-directory-empty-retry', type: 'button', hidden: true, onclick: () => { void this.#refreshDirectory(); } }, t('retry'));
     this.directoryEmpty = h('section', { class: 'live-directory-empty', hidden: true },
       h('button', { class: 'live-directory-close', type: 'button', 'aria-label': t('close'), onclick: () => this.directorySheet.close() }, '×'),
-      h('div', { class: 'live-directory-brand' }, brandMark('directory'), h('strong', {}, 'MilkyWay')),
+      h('div', { class: 'live-directory-brand' }, brandMark('directory'), h('strong', {}, 'QUNDA')),
       this.directoryEmptyMessage, this.directoryEmptyRetry);
     this.directorySheet.body.append(this.directoryStatus, this.directoryRows, this.directoryRetry, this.directoryEmpty);
     this.surface = h('div', { class: 'live-pager', tabindex: '0', 'aria-label': 'LIVE' });
@@ -938,7 +938,7 @@ export class LiveView {
         Promise.resolve(this.hooks.openGifts({ room: live.room, to: live.host, session: this.session }))
           .catch(error => toast(error?.message || t('giftFailed')));
       }
-      else if (act === 'share') openShare({ title: live.title || 'MilkyWay LIVE', url: `${location.origin}${location.pathname.replace(/[^/]*$/, '')}#live=${encodeURIComponent(live.room)}` });
+      else if (act === 'share') openShare({ title: live.title || 'QUNDA LIVE', url: `${location.origin}${location.pathname.replace(/[^/]*$/, '')}#live=${encodeURIComponent(live.room)}` });
       else if (act === 'profile') this.hooks.openProfile(live.host);
       else if (act === 'follow') { if (this.hooks.requireLogin()) actions.follow(live.host.id, true).then(() => { slide._refs.follow.hidden = true; }).catch(error => toast(error.message)); }
     });
@@ -1509,7 +1509,7 @@ export class LiveView {
       else if (act === 'voice') picker.open();
       else if (act === 'end') finish();
       else if (act === 'retry') session.reconnect().catch(error => { toast(error?.message || t('liveUnavailable')); showRetry(stage, t('liveUnavailable')); });
-      else if (act === 'share') openShare({ title: live.title || 'MilkyWay LIVE', url: `${location.origin}${location.pathname.replace(/[^/]*$/, '')}#live=${encodeURIComponent(live.room)}` });
+      else if (act === 'share') openShare({ title: live.title || 'QUNDA LIVE', url: `${location.origin}${location.pathname.replace(/[^/]*$/, '')}#live=${encodeURIComponent(live.room)}` });
       else if (act === 'guests') controls.openGuests();
       else if (act === 'guest-mute' || act === 'guest-remove' || act === 'guest-kick') {
         event.stopPropagation();

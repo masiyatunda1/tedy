@@ -139,7 +139,7 @@ export class NotificationsView {
             ? `${alert.title} · ${alert.count} ${t('unreadMessages')}`
             : alert.type === 'post'
               ? `${alert.title} · ${t('publishedNewPost')}`
-              : alert.title || `${alert.hostName || 'MilkyWay'} · ${t('live')}`;
+              : alert.title || `${alert.hostName || 'QUNDA'} · ${t('live')}`;
       const detail = alert.type === 'post' ? alert.caption
         : alert.type === 'message' ? t('inbox')
           : alert.type === 'group' ? t('groupChat')

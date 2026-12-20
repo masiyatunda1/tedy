@@ -449,7 +449,7 @@ export class PostViewer {
   async #share() {
     const post = this.post;
     const url = `${location.origin}/share/${encodeURIComponent(post.id)}`;
-    openShare({ title: post.author?.name || 'MilkyWay', text: (post.caption || '').slice(0, 120), url });
+    openShare({ title: post.author?.name || 'QUNDA', text: (post.caption || '').slice(0, 120), url });
   }
 
   // Delete needs a second tap within 3 s.

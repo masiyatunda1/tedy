@@ -238,7 +238,7 @@ export class GroupChatSheet {
         || (row.message_type !== 'video_note' && (row.message_type === 'video' || row.media_type?.startsWith('video/'))
           ? watchableUrl(row.media_url) : '');
       const bubble = h('div', { class: `msg${mine ? ' mine' : ''}`, 'data-id': row.id },
-        !mine ? h('small', { class: 'group-message-sender' }, profile?.name || 'MilkyWay') : null,
+        !mine ? h('small', { class: 'group-message-sender' }, profile?.name || 'QUNDA') : null,
         content,
         sharedUrl ? h('button', { class: 'pill-btn watch-message-action', type: 'button', onclick: () => this.watchParty.startFromLink(sharedUrl) }, t('watchTogether')) : null,
         h('small', {}, formatDateTime(row.created_at, { hour: '2-digit', minute: '2-digit' }), row.edited_at ? ` · ${t('edited')}` : ''));
@@ -430,7 +430,7 @@ class GroupManager {
     const canDelete = creator || ['admin', 'co_admin', 'owner'].includes(group.role);
     const members = h('div', { class: 'group-member-list' });
     for (const member of active) {
-      const person = profileMap.get(member.user_id) || { name: 'MilkyWay', username: '', avatar: '' };
+      const person = profileMap.get(member.user_id) || { name: 'QUNDA', username: '', avatar: '' };
       const actions = h('span', { class: 'group-member-actions' });
       if (creator && member.user_id !== auth.userId) {
         const publicGroup = group.source === 'public.groups';
@@ -446,27 +446,27 @@ class GroupManager {
       }
       members.append(h('div', { class: 'group-member-row' },
         avatar(person, 34),
-        h('span', { class: 'group-member-name' }, person.name || 'MilkyWay'),
+        h('span', { class: 'group-member-name' }, person.name || 'QUNDA'),
         h('small', { class: 'muted' }, roleName(member.role)),
         actions));
     }
 
     const pendingList = h('div', { class: 'group-member-list' });
     for (const member of pending) {
-      const person = profileMap.get(member.user_id) || { name: 'MilkyWay' };
+      const person = profileMap.get(member.user_id) || { name: 'QUNDA' };
       pendingList.append(h('div', { class: 'group-member-row' },
-        h('span', { class: 'group-member-name' }, person.name || 'MilkyWay'),
+        h('span', { class: 'group-member-name' }, person.name || 'QUNDA'),
         button(t('approve'), () => this.#decide(member.user_id, true), 'pill-btn hot'),
         button(t('reject'), () => this.#decide(member.user_id, false))));
     }
     const recruitmentQueue = h('div', { class: 'group-member-list group-recruitment-queue' });
     for (const request of joinRequests) {
-      const person = profileMap.get(request.applicant_id) || { name: 'MilkyWay' };
+      const person = profileMap.get(request.applicant_id) || { name: 'QUNDA' };
       recruitmentQueue.append(h('article', { class: 'group-recruitment-request' },
         h('div', { class: 'group-recruitment-request-person' },
           avatar(person, 34),
           h('div', {},
-            h('b', {}, person.name || 'MilkyWay'),
+            h('b', {}, person.name || 'QUNDA'),
             person.username ? h('small', { class: 'muted' }, `@${person.username}`) : null)),
         h('p', { class: 'group-recruitment-request-message' }, request.message || 'No note provided.'),
         h('div', { class: 'group-recruitment-request-actions' },

@@ -1776,7 +1776,7 @@ export class ComposeSheet {
     const recent = new Map(this.soundRecent.map((url, index) => [url, index]));
     let tracks = this.soundTracks.filter(track => {
       const title = soundText(track.post.caption, t('exploreOriginalSound'));
-      const creator = soundText(track.post.author?.name, 'MilkyWay');
+      const creator = soundText(track.post.author?.name, 'QUNDA');
       return `${title} ${creator}`.toLocaleLowerCase().includes(query);
     });
     if (this.soundCategory === 'favourites') tracks = tracks.filter(track => favourites.has(track.url));
@@ -1791,7 +1791,7 @@ export class ComposeSheet {
     this.soundStatus.textContent = '';
     for (const track of tracks) {
       const title = soundText(track.post.caption, t('exploreOriginalSound')).split(/\r?\n/).map(line => line.trim()).find(Boolean) || t('exploreOriginalSound');
-      const creator = soundText(track.post.author?.name, 'MilkyWay');
+      const creator = soundText(track.post.author?.name, 'QUNDA');
       const isFavourite = favourites.has(track.url);
       const duration = h('span', { class: 'sound-track-duration' }, formatSoundDuration(track.duration));
       const coverUrl = track.post.media?.type === 'image' ? track.post.media.url : '';

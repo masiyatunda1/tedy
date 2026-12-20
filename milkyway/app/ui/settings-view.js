@@ -1,4 +1,4 @@
-// Nova menu: privacy, gift coins, MilkyWay Studio, email / phone / password, online status and language.
+// Nova menu: privacy, gift coins, QUNDA Studio, email / phone / password, online status and language.
 // Everything is saved as the signed-in user: Supabase Auth for email and password, the site API for the rest.
 import { config } from '../config.js';
 import { t, lang, languages, setLanguage } from '../core/i18n.js';
@@ -295,7 +295,7 @@ export class NovaMenu {
     const byId = new Map(rows.map(row => [row.id, row]));
     box.replaceChildren(...ids.map(id => {
       const row = byId.get(id) || {};
-      const person = { id, name: row.display_name || row.username || (id === auth.userId ? auth.name : 'MilkyWay'), avatar: row.avatar_url || '' };
+      const person = { id, name: row.display_name || row.username || (id === auth.userId ? auth.name : 'QUNDA'), avatar: row.avatar_url || '' };
       return h('div', { class: 'nova-list-row' },
         h('span', { class: 'presence-avatar online' }, avatar(person, 40), h('i', { class: 'presence-dot', 'aria-hidden': 'true' })),
         h('div', { class: 'chat-text' }, h('b', {}, person.name), h('span', { class: 'presence-label' }, t('online'))));
@@ -389,7 +389,7 @@ export class NovaMenu {
       const topups = Array.isArray(info?.topups) ? info.topups : [];
       const withdrawals = Array.isArray(info?.withdrawals) ? info.withdrawals : [];
       const transactions = [
-        ...received.map(item => ({ kind: t('giftsReceived'), icon: icons.get(item.gift) || '🎁', detail: item.from || 'MilkyWay', at: item.at, coins: Number(item.earned) || 0 })),
+        ...received.map(item => ({ kind: t('giftsReceived'), icon: icons.get(item.gift) || '🎁', detail: item.from || 'QUNDA', at: item.at, coins: Number(item.earned) || 0 })),
         ...topups.map(item => ({ kind: t('topUp'), icon: '⬇️', detail: t(`studioStatus_${item.status}`), at: item.at, coins: Number(item.coins) || 0 })),
         ...withdrawals.map(item => ({ kind: t('studioWithdrawal'), icon: '⬆️', detail: t(`studioStatus_${item.status}`), at: item.at, coins: -(Number(item.coins) || 0) })),
       ].sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0)).slice(0, 60);
@@ -454,7 +454,7 @@ export class NovaMenu {
     } catch (error) { box.replaceChildren(h('p', { class: 'muted center' }, error?.message || t('retry'))); }
   }
 
-  // ---- MilkyWay Studio -------------------------------------------------------------------------------------
+  // ---- QUNDA Studio -------------------------------------------------------------------------------------
   async #studio(section = 'overview') {
     this.#screen(t('studio'));
     const { StudioView } = await import('./studio-view.js');

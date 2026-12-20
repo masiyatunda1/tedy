@@ -1,9 +1,23 @@
 {
-  "name": "Masiyatunda Co. Ltd",
-  "short_name": "Masiyatunda",
+  "name": "QUNDA",
+  "short_name": "QUNDA",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#051329",
   "theme_color": "#051329",
-  "description": "Global Technology & Security Solutions"
+  "description": "FREEDOM. TRUTH. ONE VOICE.",
+  "icons": [
+    {
+      "src": "/img/qunda-icon.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/qunda-icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -175,7 +175,7 @@ export class DiscoveryView {
     for (const post of sounds) {
       const audio = h('audio', { controls: true, preload: 'none', src: post.media.audioUrl, 'aria-label': t('explorePlaySound') });
       this.results.append(h('article', { class: 'explore-sound' },
-        h('div', {}, h('b', {}, post.author?.name || 'MilkyWay'), h('p', {}, post.caption || t('exploreOriginalSound'))),
+        h('div', {}, h('b', {}, post.author?.name || 'QUNDA'), h('p', {}, post.caption || t('exploreOriginalSound'))),
         audio,
         h('button', { class: 'link', type: 'button', onclick: () => this.openPost(post) }, t('openPost'))));
     }
@@ -193,7 +193,7 @@ export class DiscoveryView {
       const sources = isVideo
         ? [media?.previewItems?.[0], poster(media.url, 480)].filter((source, index, list) => source && list.indexOf(source) === index)
         : [media?.previewItems?.[0] || media?.url || media?.items?.[0]].filter(Boolean);
-      const authorName = post.author?.name || 'MilkyWay';
+      const authorName = post.author?.name || 'QUNDA';
       const tile = h('button', {
         class: `explore-post${isVideo ? ' is-video' : sources.length ? '' : ' is-text'}`, type: 'button',
         'aria-label': `${authorName}: ${(post.caption || '').slice(0, 100)}`,

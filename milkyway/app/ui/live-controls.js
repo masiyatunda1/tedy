@@ -15,7 +15,7 @@ const roomMembers = status => Array.isArray(status?.members)
   : [];
 const displayName = name => typeof name === 'string' && name.trim() && !/^(null|undefined)$/i.test(name.trim())
   ? name
-  : 'MilkyWay';
+  : 'QUNDA';
 
 /** Runs a session action with a toast on failure; returns true on success. */
 async function run(session, action, extra = {}, okMessage = '') {
@@ -226,7 +226,7 @@ export class HostControls {
     for (const participant of this.session.audience()) {
       const known = byId.get(participant.userId);
       if (known) known.online = true;
-      else byId.set(participant.userId, { userId: participant.userId, name: participant.name || 'MilkyWay', avatar: '', state: 'viewer', online: true });
+      else byId.set(participant.userId, { userId: participant.userId, name: participant.name || 'QUNDA', avatar: '', state: 'viewer', online: true });
     }
     const settings = this.session.settings;
     for (const person of byId.values()) {
@@ -467,7 +467,7 @@ export class HostControls {
     // Don't wipe the search box while the host is typing in it.
     const typing = this.moderationSheet.body.contains(document.activeElement) && document.activeElement.matches('input[type="search"]');
     const people = this.#people();
-    const byId = id => people.find(person => person.userId === id) || { userId: id, name: 'MilkyWay' };
+    const byId = id => people.find(person => person.userId === id) || { userId: id, name: 'QUNDA' };
     const muted = (settings.mutedIds || []).map(byId);
     const blocked = (settings.blockedIds || []).map(byId);
 
@@ -500,7 +500,7 @@ export class HostControls {
         segmented('lcModSlow', SLOW_STEPS.map(step => [step, step ? `${step}${t('seconds')}` : t('slowOff')]), settings.slowMode || 0,
           value => run(s, 'settings', { slowMode: Number(value) })),
         toggleRow(t('filterLinks'), settings.filterLinks, value => run(s, 'settings', { filterLinks: value })),
-        settings.pinned ? h('div', { class: 'lc-inline' }, h('span', { class: 'lc-note' }, `📌 ${settings.pinned.name || 'MilkyWay'}: ${settings.pinned.body || ''}`),
+        settings.pinned ? h('div', { class: 'lc-inline' }, h('span', { class: 'lc-note' }, `📌 ${settings.pinned.name || 'QUNDA'}: ${settings.pinned.body || ''}`),
           actionBtn(t('unpinComment'), () => run(s, 'unpin'))) : null),
       section(t('viewersTitle'), search, list),
       section(`${t('mutedCommenters')} (${muted.length})`,
@@ -545,7 +545,7 @@ export class HostControls {
     const id = person.userId;
     const pinnedId = s.settings.pinned?.id;
     const close = () => this.personSheet.close();
-    this.personSheet.title = person.name || 'MilkyWay';
+    this.personSheet.title = person.name || 'QUNDA';
 
     const stage = !s.membersAvailable ? [] : person.state === 'speaker'
       ? [person.hostMuted
@@ -559,7 +559,7 @@ export class HostControls {
           : person.blocked ? [] : [actionBtn(t('invite'), () => run(s, 'invite', { target: id }, t('inviteSent')), 'pill-btn hot')];
 
     this.personSheet.body.replaceChildren(
-      h('div', { class: 'lc-person-head' }, avatar(person, 56), h('b', {}, person.name || 'MilkyWay'),
+      h('div', { class: 'lc-person-head' }, avatar(person, 56), h('b', {}, person.name || 'QUNDA'),
         person.state === 'speaker' ? h('span', { class: 'lc-tag' }, t('onStage')) : null),
       message ? h('blockquote', { class: 'lc-quote' }, message.body) : null,
       h('div', { class: 'lc-actions' },
@@ -584,7 +584,7 @@ export class InvitePrompt {
     this.session = session;
     this.sheet = new Sheet({ title: t('joinLive'), className: 'lc-sheet lc-invite' });
     this.sheet.body.append(
-      h('p', { class: 'lc-invite-text' }, h('b', {}, hostName || 'MilkyWay'), ' ', t('invitedYou')),
+      h('p', { class: 'lc-invite-text' }, h('b', {}, hostName || 'QUNDA'), ' ', t('invitedYou')),
       h('div', { class: 'lc-actions' },
         actionBtn(t('accept'), async () => {
           this.sheet.close();

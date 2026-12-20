@@ -356,7 +356,7 @@ class ChatSheet {
       this.watchParty.join('dm', person.id).catch(error => console.error('[chat] Watch Together setup failed', error));
       this.#clearRevealed();
       this.peer = { ...person, ...(profiles.peek(person.id) || {}), ...person };
-      this.name.textContent = this.peer.name || 'MilkyWay';
+      this.name.textContent = this.peer.name || 'QUNDA';
       this.face.replaceChildren(presenceAvatar(this.peer, 38));
       this.#paintState();
       this.messages.clear();

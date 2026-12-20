@@ -263,10 +263,10 @@ export class WalkieTalkieView {
     const previous = requestedTarget || this.target.value;
     const dmRooms = (rooms || []).map(room => ({
       id: String(room.peer || ''),
-      name: room.name || 'MilkyWay',
+      name: room.name || 'QUNDA',
     })).filter(room => UUID.test(room.id));
     if (person?.id && UUID.test(String(person.id)) && !dmRooms.some(room => room.id === String(person.id))) {
-      dmRooms.unshift({ id: String(person.id), name: person.name || person.username || 'MilkyWay' });
+      dmRooms.unshift({ id: String(person.id), name: person.name || person.username || 'QUNDA' });
     }
     const activeGroups = (groups || []).filter(group => isActiveGroupMember(group));
     const targets = [
@@ -422,7 +422,7 @@ export class WalkieTalkieView {
           const card = this.cards.get(String(message.id));
           if (!card || message.sender_id === auth.userId) continue;
           const person = people.get(message.sender_id);
-          card.sender.textContent = person?.name || 'MilkyWay';
+          card.sender.textContent = person?.name || 'QUNDA';
           card.handle.textContent = person?.username ? `@${person.username}` : '';
         }
       }).catch(error => console.warn('[walkie] sender names could not be loaded', error));
@@ -432,7 +432,7 @@ export class WalkieTalkieView {
   #createCard(message) {
     const own = message.sender_id === auth.userId;
     const profile = profiles.peek(message.sender_id) || {};
-    const sender = h('strong', { class: 'walkie-sender' }, own ? t('you') : profile.name || 'MilkyWay');
+    const sender = h('strong', { class: 'walkie-sender' }, own ? t('you') : profile.name || 'QUNDA');
     const handle = h('span', { class: 'walkie-handle' }, profile.username ? `@${profile.username}` : '');
     const meta = h('div', { class: 'walkie-message-meta' },
       h('time', { datetime: message.created_at || '' }, message.created_at ? formatDateTime(message.created_at) : ''),
@@ -679,7 +679,7 @@ export class WalkieTalkieView {
 
   #setActiveSpeaker(message) {
     const profile = profiles.peek(message?.sender_id) || {};
-    const speaker = message?.sender_id === auth.userId ? t('you') : profile.name || 'MilkyWay';
+    const speaker = message?.sender_id === auth.userId ? t('you') : profile.name || 'QUNDA';
     this.activeSpeaker.textContent = `${t('walkieReceiving')}: ${speaker}`;
   }
 

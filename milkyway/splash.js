@@ -1,4 +1,4 @@
-// Paint the MilkyWay galaxy mark before app modules run, then release the shell as soon as the DOM is ready.
+// Paint the QUNDA lockup before app modules run, then release the shell as soon as the DOM is ready.
 (() => {
   const splash = document.getElementById('mwSplash');
   if (!splash) return;

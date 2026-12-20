@@ -106,9 +106,9 @@ export class AdminView {
             try { await call('admin-restore', { body: { userId: user.id } }); toast('✓'); this.#users(q); }
             catch (error) { toast(error?.message || t('retry')); event.target.disabled = false; }
           } }, L('restore', 'Restore'))
-          : confirmButton(L('suspend', 'Suspend'), async () => { await call('admin-suspend', { body: { userId: user.id, reason: 'Suspended by the MilkyWay owner.' } }); toast('✓'); this.#users(q); });
+          : confirmButton(L('suspend', 'Suspend'), async () => { await call('admin-suspend', { body: { userId: user.id, reason: 'Suspended by the QUNDA owner.' } }); toast('✓'); this.#users(q); });
       return h('div', { class: 'admin-row' }, avatar(user, 40),
-        h('div', { class: 'chat-text' }, h('b', {}, user.name || user.username || 'MilkyWay'), h('span', { class: 'muted' }, user.username ? `@${user.username}` : String(user.id).slice(0, 8))),
+        h('div', { class: 'chat-text' }, h('b', {}, user.name || user.username || 'QUNDA'), h('span', { class: 'muted' }, user.username ? `@${user.username}` : String(user.id).slice(0, 8))),
         suspended ? h('span', { class: 'admin-pill bad' }, L('suspended', 'Suspended')) : null, actions);
     }));
   }
@@ -131,7 +131,7 @@ export class AdminView {
     const lives = Array.isArray(data?.lives) ? data.lives : [];
     if (!lives.length) { this.box.replaceChildren(h('p', { class: 'muted center' }, L('noLives', 'No LIVE rooms right now.'))); return; }
     this.box.replaceChildren(...lives.map(live => {
-      const host = { id: live.host_id, name: live.host?.display_name || live.host?.username || 'MilkyWay', avatar: live.host?.avatar_url || '' };
+      const host = { id: live.host_id, name: live.host?.display_name || live.host?.username || 'QUNDA', avatar: live.host?.avatar_url || '' };
       const node = h('div', { class: 'admin-row' }, avatar(host, 40),
         h('div', { class: 'chat-text' }, h('b', {}, live.title || t('live')), h('span', { class: 'muted' }, `${host.name} · ${/^mw-audio/.test(live.room_name) ? t('audio') : t('video')} · ${ago(live.created_at)}`)),
         confirmButton(L('endLive', 'End LIVE'), async () => { await call('admin-end-live', { body: { room: live.room_name } }); node.remove(); toast('✓'); }));

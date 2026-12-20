@@ -34,7 +34,7 @@ export function groupInviteCard(group) {
     h('header', { class: 'orbit-group-ad-heading' },
       avatar,
       h('div', { class: 'orbit-group-ad-identity' },
-        h('h2', {}, group.name || 'MilkyWay group'),
+        h('h2', {}, group.name || 'QUNDA group'),
         h('p', { class: 'orbit-group-ad-category' }, group.category || 'Community'))),
     h('div', { class: 'orbit-group-ad-facts' },
       h('span', { class: 'orbit-group-ad-members' }, `${new Intl.NumberFormat().format(group.member_count)} members`),

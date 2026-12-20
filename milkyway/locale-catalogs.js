@@ -149,8 +149,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "ويسمح هذا المضيف بالدخول المباشر، ويستخدم طلب الانضمام لشغل مقعد متاح، وتطبق حدود قدرات الجهاز والغرفة."
   ],
   [
-    "Live across MilkyWay",
-    "مباشرةً MilkyWay"
+    "Live across QUNDA",
+    "مباشرةً QUNDA"
   ],
   [
     "Nobody is live right now",
@@ -937,8 +937,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "جلسة حية"
   ],
   [
-    "MilkyWay host",
-    "MilkyWay البلد المضيف"
+    "QUNDA host",
+    "QUNDA البلد المضيف"
   ],
   [
     "Audio",
@@ -1201,8 +1201,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "الضيوف: سجل في البريد والرسالة"
   ],
   [
-    "MilkyWay Moderation",
-    "MilkyWay التحديث"
+    "QUNDA Moderation",
+    "QUNDA التحديث"
   ],
   [
     "Administrators only. Sign in here if your account has not been checked.",
@@ -1213,8 +1213,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "حساب التدقيق..."
   ],
   [
-    "MilkyWay users",
-    "MilkyWay المستخدمون"
+    "QUNDA users",
+    "QUNDA المستخدمون"
   ],
   [
     "Total registered users",
@@ -1373,12 +1373,12 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "القائمة غير المتحققة"
   ],
   [
-    "Add MilkyWay watermark",
-    "مضاف إليها MilkyWay المياة"
+    "Add QUNDA watermark",
+    "مضاف إليها QUNDA المياة"
   ],
   [
-    "Remove MilkyWay watermark",
-    "إزالة الألغام MilkyWay المياة"
+    "Remove QUNDA watermark",
+    "إزالة الألغام QUNDA المياة"
   ],
   [
     "Download with watermark",
@@ -1441,8 +1441,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "لماذا تُبلّغُ هذا التعليقِ؟"
   ],
   [
-    "Report sent to the MilkyWay team.",
-    "Report sent to the MilkyWay فريق."
+    "Report sent to the QUNDA team.",
+    "Report sent to the QUNDA فريق."
   ],
   [
     "Replying to",
@@ -1509,8 +1509,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "السمع:"
   ],
   [
-    "Public — everyone on MilkyWay. Follower-only posts are not available yet.",
-    "عامة - الجميع MilkyWay- لم تتح بعد وظائف المتابعة فقط."
+    "Public — everyone on QUNDA. Follower-only posts are not available yet.",
+    "عامة - الجميع QUNDA- لم تتح بعد وظائف المتابعة فقط."
   ],
   [
     "Up to 10 images or videos per post.",
@@ -1609,8 +1609,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "دعم المساعدة"
   ],
   [
-    "Need help with MilkyWay? Start here:",
-    "تحتاج مساعدة MilkyWayابدأ من هنا"
+    "Need help with QUNDA? Start here:",
+    "تحتاج مساعدة QUNDAابدأ من هنا"
   ],
   [
     "Use ••• › Report on any post or comment that breaks the community rules.",
@@ -1633,12 +1633,12 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "موقع Masiyatunda على الإنترنت"
   ],
   [
-    "About MilkyWay",
-    "بشأن MilkyWay"
+    "About QUNDA",
+    "بشأن QUNDA"
   ],
   [
-    "MilkyWay — Freedom. Truth. Light. — is the social network of Masiyatunda Company Limited for posts, stories, messages and live conversations.",
-    "MilkyWay - الحرية، الحقيقة، الضوء - الشبكة الاجتماعية لشركة ماسياتوندا المحدودة للمناصب والقصص والرسائل والمحادثات الحية."
+    "QUNDA — FREEDOM. TRUTH. ONE VOICE. — is the social network of Masiyatunda Company Limited for posts, stories, messages and live conversations.",
+    "QUNDA - الحرية، الحقيقة، الضوء - الشبكة الاجتماعية لشركة ماسياتوندا المحدودة للمناصب والقصص والرسائل والمحادثات الحية."
   ],
   [
     "Sponsored · Tangazo",
@@ -1717,8 +1717,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "ستتوقف عن الظهور على الفور"
   ],
   [
-    "Install MilkyWay on your screen",
-    "Install MilkyWay على شاشتك"
+    "Install QUNDA on your screen",
+    "Install QUNDA على شاشتك"
   ],
   [
     "Install app",
@@ -1865,8 +1865,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "قولي مرحباً، المحادثة ستبدأ هنا"
   ],
   [
-    "✦ Publish on MilkyWay",
-    "⁇  Publish on MilkyWay"
+    "✦ Publish on QUNDA",
+    "⁇  Publish on QUNDA"
   ],
   [
     "Photo, video or message. Your account will own this post.",
@@ -1997,8 +1997,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "نسخ"
   ],
   [
-    "Instagram and TikTok do not offer a general web link for direct posting. MilkyWay uses phone sharing or Copy Link without needing the user’s password.",
-    "Instagram and TikTok do not offer a general web link for direct posting. MilkyWay ويستخدم الاتصال الهاتفي أو التأليف دون الحاجة إلى كلمة المرور الخاصة بالمستعمل."
+    "Instagram and TikTok do not offer a general web link for direct posting. QUNDA uses phone sharing or Copy Link without needing the user’s password.",
+    "Instagram and TikTok do not offer a general web link for direct posting. QUNDA ويستخدم الاتصال الهاتفي أو التأليف دون الحاجة إلى كلمة المرور الخاصة بالمستعمل."
   ],
   [
     "💬 Echoes",
@@ -2009,8 +2009,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "التقرير"
   ],
   [
-    "Tell the MilkyWay team about content or accounts that break the rules.",
-    "أخبرهم MilkyWay فريق حول المحتوى أو الحسابات التي تكسر القواعد."
+    "Tell the QUNDA team about content or accounts that break the rules.",
+    "أخبرهم QUNDA فريق حول المحتوى أو الحسابات التي تكسر القواعد."
   ],
   [
     "Reason",
@@ -2061,8 +2061,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "الإخطارات العلنية"
   ],
   [
-    "Never share your password. MilkyWay does not store the password in the app database; authentication is handled by Supabase Auth.",
-    "لا تتشارك كلمة سرك MilkyWay لا يخزن كلمة السر في قاعدة بيانات التطبيق؛ ويعالج التوثيق بواسطة Supabase وقتها"
+    "Never share your password. QUNDA does not store the password in the app database; authentication is handled by Supabase Auth.",
+    "لا تتشارك كلمة سرك QUNDA لا يخزن كلمة السر في قاعدة بيانات التطبيق؛ ويعالج التوثيق بواسطة Supabase وقتها"
   ],
   [
     "Documents",
@@ -2085,8 +2085,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "السياسات"
   ],
   [
-    "◉ About MilkyWay",
-    "حول MilkyWay"
+    "◉ About QUNDA",
+    "حول QUNDA"
   ],
   [
     "is Masiyatunda’s social platform with the motto",
@@ -2097,8 +2097,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "ويمكن للمستعملين أن يخلقوا حسابات، وأن ينشروا صورا/صورا، وأن يتبعوا بعضهم البعض، وأن يعطيوا إشارات، وأن يكتبوا Echoes، وأن ينقذوا الوظائف، وأن يبحثوا عن الناس، وأن يتلقوا إخطارات ومضمون التقارير."
   ],
   [
-    "MilkyWay has its own database in Supabase, prepared for later use by Flutter/FlutterFlow through the same backend.",
-    "MilkyWay لديها قاعدة بيانات خاصة بها Supabaseتم إعداده لاستخدامه في وقت لاحق من قبل فلاتر/فلاتر فلو من خلال نفس المساندة."
+    "QUNDA has its own database in Supabase, prepared for later use by Flutter/FlutterFlow through the same backend.",
+    "QUNDA لديها قاعدة بيانات خاصة بها Supabaseتم إعداده لاستخدامه في وقت لاحق من قبل فلاتر/فلاتر فلو من خلال نفس المساندة."
   ],
   [
     "Search people or posts…",
@@ -2113,8 +2113,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "تعليقات على الوظائف"
   ],
   [
-    "Open MilkyWay Live",
-    "مفتوح MilkyWay الحياة"
+    "Open QUNDA Live",
+    "مفتوح QUNDA الحياة"
   ],
   [
     "Alerts / Notifications",
@@ -2145,8 +2145,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "اقتربي من (إيمو)"
   ],
   [
-    "Open MilkyWay 3D Emoji",
-    "مفتوح MilkyWay 3D Emoji"
+    "Open QUNDA 3D Emoji",
+    "مفتوح QUNDA 3D Emoji"
   ],
   [
     "Take a photo or record video",
@@ -2941,8 +2941,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "وقّعْ في لَيْسَكَ ملفاتِ إدارةِ الدفاع."
   ],
   [
-    "Sign in to your MilkyWay account, then reopen LIVE to start your broadcast.",
-    "توقيعك MilkyWay الحساب، ثم إعادة فتح الحي لبدء البث الخاص بك."
+    "Sign in to your QUNDA account, then reopen LIVE to start your broadcast.",
+    "توقيعك QUNDA الحساب، ثم إعادة فتح الحي لبدء البث الخاص بك."
   ],
   [
     "Start a new conversation room to use these controls.",
@@ -3117,8 +3117,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "نشر النجم الأول مع الزر +."
   ],
   [
-    "MilkyWay error",
-    "MilkyWay الخطأ"
+    "QUNDA error",
+    "QUNDA الخطأ"
   ],
   [
     "Online now",
@@ -3421,8 +3421,8 @@ window.MilkyWayLocales.ar = Object.fromEntries([
     "Spam"
   ],
   [
-    "MilkyWay 3D Emoji",
-    "MilkyWay 3D Emoji"
+    "QUNDA 3D Emoji",
+    "QUNDA 3D Emoji"
   ],
   [
     "Verified",
@@ -3607,8 +3607,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Esta máquina permite a admissão direta. Use o pedido de adesão para tomar um assento disponível. Limites de capacidade do dispositivo e do quarto se aplicam."
   ],
   [
-    "Live across MilkyWay",
-    "Viver em frente MilkyWay"
+    "Live across QUNDA",
+    "Viver em frente QUNDA"
   ],
   [
     "Nobody is live right now",
@@ -4395,8 +4395,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Sessão ao vivo"
   ],
   [
-    "MilkyWay host",
-    "MilkyWay máquina"
+    "QUNDA host",
+    "QUNDA máquina"
   ],
   [
     "Audio",
@@ -4659,8 +4659,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Convidado · faça login para postar e mensagem"
   ],
   [
-    "MilkyWay Moderation",
-    "MilkyWay Moderação"
+    "QUNDA Moderation",
+    "QUNDA Moderação"
   ],
   [
     "Administrators only. Sign in here if your account has not been checked.",
@@ -4671,8 +4671,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "A verificar a conta..."
   ],
   [
-    "MilkyWay users",
-    "MilkyWay usuários"
+    "QUNDA users",
+    "QUNDA usuários"
   ],
   [
     "Total registered users",
@@ -4831,12 +4831,12 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Listagem não verificada"
   ],
   [
-    "Add MilkyWay watermark",
-    "Adicionar MilkyWay marca d'água"
+    "Add QUNDA watermark",
+    "Adicionar QUNDA marca d'água"
   ],
   [
-    "Remove MilkyWay watermark",
-    "Remover MilkyWay marca d'água"
+    "Remove QUNDA watermark",
+    "Remover QUNDA marca d'água"
   ],
   [
     "Download with watermark",
@@ -4899,8 +4899,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Por que você está relatando este comentário?"
   ],
   [
-    "Report sent to the MilkyWay team.",
-    "Relatório enviado ao MilkyWay Equipa."
+    "Report sent to the QUNDA team.",
+    "Relatório enviado ao QUNDA Equipa."
   ],
   [
     "Replying to",
@@ -4967,8 +4967,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Audiência:"
   ],
   [
-    "Public — everyone on MilkyWay. Follower-only posts are not available yet.",
-    "Público — todos em MilkyWay. Posts somente para seguidores ainda não estão disponíveis."
+    "Public — everyone on QUNDA. Follower-only posts are not available yet.",
+    "Público — todos em QUNDA. Posts somente para seguidores ainda não estão disponíveis."
   ],
   [
     "Up to 10 images or videos per post.",
@@ -5067,8 +5067,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "& Suporte de ajuda"
   ],
   [
-    "Need help with MilkyWay? Start here:",
-    "Precisa de ajuda com MilkyWayComeça aqui."
+    "Need help with QUNDA? Start here:",
+    "Precisa de ajuda com QUNDAComeça aqui."
   ],
   [
     "Use ••• › Report on any post or comment that breaks the community rules.",
@@ -5091,12 +5091,12 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Masiyatunda website"
   ],
   [
-    "About MilkyWay",
-    "Sobre MilkyWay"
+    "About QUNDA",
+    "Sobre QUNDA"
   ],
   [
-    "MilkyWay — Freedom. Truth. Light. — is the social network of Masiyatunda Company Limited for posts, stories, messages and live conversations.",
-    "MilkyWay — Liberdade. Verdade. Luz. — é a rede social de Masiyatunda Company Limited para posts, histórias, mensagens e conversas ao vivo."
+    "QUNDA — FREEDOM. TRUTH. ONE VOICE. — is the social network of Masiyatunda Company Limited for posts, stories, messages and live conversations.",
+    "QUNDA — FREEDOM. TRUTH. ONE VOICE. — é a rede social de Masiyatunda Company Limited para posts, histórias, mensagens e conversas ao vivo."
   ],
   [
     "Sponsored · Tangazo",
@@ -5175,8 +5175,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Eliminar esta campanha? Ele vai parar de aparecer imediatamente."
   ],
   [
-    "Install MilkyWay on your screen",
-    "Instalar MilkyWay no seu ecrã"
+    "Install QUNDA on your screen",
+    "Instalar QUNDA no seu ecrã"
   ],
   [
     "Install app",
@@ -5323,8 +5323,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Diz olá, a conversa começa aqui."
   ],
   [
-    "✦ Publish on MilkyWay",
-    "Publicar em MilkyWay"
+    "✦ Publish on QUNDA",
+    "Publicar em QUNDA"
   ],
   [
     "Photo, video or message. Your account will own this post.",
@@ -5455,8 +5455,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Copiar"
   ],
   [
-    "Instagram and TikTok do not offer a general web link for direct posting. MilkyWay uses phone sharing or Copy Link without needing the user’s password.",
-    "Instagram e TikTok não oferecem um link geral para postagem direta. MilkyWay usa compartilhamento de telefone ou copiar Link sem precisar da senha do usuário."
+    "Instagram and TikTok do not offer a general web link for direct posting. QUNDA uses phone sharing or Copy Link without needing the user’s password.",
+    "Instagram e TikTok não oferecem um link geral para postagem direta. QUNDA usa compartilhamento de telefone ou copiar Link sem precisar da senha do usuário."
   ],
   [
     "💬 Echoes",
@@ -5467,8 +5467,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Relatório"
   ],
   [
-    "Tell the MilkyWay team about content or accounts that break the rules.",
-    "Diga-lhe que... MilkyWay equipe sobre conteúdo ou contas que quebram as regras."
+    "Tell the QUNDA team about content or accounts that break the rules.",
+    "Diga-lhe que... QUNDA equipe sobre conteúdo ou contas que quebram as regras."
   ],
   [
     "Reason",
@@ -5519,8 +5519,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Notificações de sinais"
   ],
   [
-    "Never share your password. MilkyWay does not store the password in the app database; authentication is handled by Supabase Auth.",
-    "Nunca partilhe a sua palavra-passe. MilkyWay não armazena a senha na base de dados da aplicação; a autenticação é tratada por Supabase Auth."
+    "Never share your password. QUNDA does not store the password in the app database; authentication is handled by Supabase Auth.",
+    "Nunca partilhe a sua palavra-passe. QUNDA não armazena a senha na base de dados da aplicação; a autenticação é tratada por Supabase Auth."
   ],
   [
     "Documents",
@@ -5543,8 +5543,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Política"
   ],
   [
-    "◉ About MilkyWay",
-    "Sobre MilkyWay"
+    "◉ About QUNDA",
+    "Sobre QUNDA"
   ],
   [
     "is Masiyatunda’s social platform with the motto",
@@ -5555,8 +5555,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Os usuários podem criar contas, postar fotos/vídeos, seguir uns aos outros, dar Sinais, escrever Ecos, salvar posts, procurar pessoas, receber notificações e reportar conteúdo."
   ],
   [
-    "MilkyWay has its own database in Supabase, prepared for later use by Flutter/FlutterFlow through the same backend.",
-    "MilkyWay tem sua própria base de dados em Supabase, preparado para uso posterior por Flutter/FlutterFlow através da mesma infra-estrutura."
+    "QUNDA has its own database in Supabase, prepared for later use by Flutter/FlutterFlow through the same backend.",
+    "QUNDA tem sua própria base de dados em Supabase, preparado para uso posterior por Flutter/FlutterFlow através da mesma infra-estrutura."
   ],
   [
     "Search people or posts…",
@@ -5571,8 +5571,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Publicar comentários"
   ],
   [
-    "Open MilkyWay Live",
-    "Abrir MilkyWay Vivo"
+    "Open QUNDA Live",
+    "Abrir QUNDA Vivo"
   ],
   [
     "Alerts / Notifications",
@@ -5603,8 +5603,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Fechar emoji"
   ],
   [
-    "Open MilkyWay 3D Emoji",
-    "Abrir MilkyWay Emoji 3D"
+    "Open QUNDA 3D Emoji",
+    "Abrir QUNDA Emoji 3D"
   ],
   [
     "Take a photo or record video",
@@ -6399,8 +6399,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Iniciar sessão para aceder aos ficheiros DM."
   ],
   [
-    "Sign in to your MilkyWay account, then reopen LIVE to start your broadcast.",
-    "Iniciar sessão na sua MilkyWay conta, em seguida, reabrir LIVE para iniciar sua transmissão."
+    "Sign in to your QUNDA account, then reopen LIVE to start your broadcast.",
+    "Iniciar sessão na sua QUNDA conta, em seguida, reabrir LIVE para iniciar sua transmissão."
   ],
   [
     "Start a new conversation room to use these controls.",
@@ -6575,8 +6575,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Publique a primeira estrela com o botão +."
   ],
   [
-    "MilkyWay error",
-    "MilkyWay erro"
+    "QUNDA error",
+    "QUNDA erro"
   ],
   [
     "Online now",
@@ -6879,8 +6879,8 @@ window.MilkyWayLocales.pt = Object.fromEntries([
     "Spam"
   ],
   [
-    "MilkyWay 3D Emoji",
-    "MilkyWay Emoji 3D"
+    "QUNDA 3D Emoji",
+    "QUNDA Emoji 3D"
   ],
   [
     "Verified",
@@ -7065,8 +7065,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "यह होस्ट प्रत्यक्ष प्रवेश की अनुमति देता है। एक उपलब्ध सीट लेने के लिए शामिल होने के लिए अनुरोध का उपयोग करें। डिवाइस और कमरे की क्षमता सीमा लागू होती है।"
   ],
   [
-    "Live across MilkyWay",
-    "भर में MilkyWay"
+    "Live across QUNDA",
+    "भर में QUNDA"
   ],
   [
     "Nobody is live right now",
@@ -7853,8 +7853,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "लाइव सत्र"
   ],
   [
-    "MilkyWay host",
-    "MilkyWay मेजबान"
+    "QUNDA host",
+    "QUNDA मेजबान"
   ],
   [
     "Audio",
@@ -8117,8 +8117,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "अतिथि पोस्ट और संदेश में लॉग इन करें"
   ],
   [
-    "MilkyWay Moderation",
-    "MilkyWay मॉडरेशन"
+    "QUNDA Moderation",
+    "QUNDA मॉडरेशन"
   ],
   [
     "Administrators only. Sign in here if your account has not been checked.",
@@ -8129,8 +8129,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "चेकिंग खाता..."
   ],
   [
-    "MilkyWay users",
-    "MilkyWay उपयोगकर्ता"
+    "QUNDA users",
+    "QUNDA उपयोगकर्ता"
   ],
   [
     "Total registered users",
@@ -8289,12 +8289,12 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "Unverified लिस्टिंग"
   ],
   [
-    "Add MilkyWay watermark",
-    "जोड़ें MilkyWay वॉटरमार्क"
+    "Add QUNDA watermark",
+    "जोड़ें QUNDA वॉटरमार्क"
   ],
   [
-    "Remove MilkyWay watermark",
-    "निकालें MilkyWay वॉटरमार्क"
+    "Remove QUNDA watermark",
+    "निकालें QUNDA वॉटरमार्क"
   ],
   [
     "Download with watermark",
@@ -8357,8 +8357,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "आप इस टिप्पणी की रिपोर्ट क्यों कर रहे हैं?"
   ],
   [
-    "Report sent to the MilkyWay team.",
-    "रिपोर्ट भेजी गयी MilkyWay टीम।"
+    "Report sent to the QUNDA team.",
+    "रिपोर्ट भेजी गयी QUNDA टीम।"
   ],
   [
     "Replying to",
@@ -8425,8 +8425,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "दर्शक:"
   ],
   [
-    "Public — everyone on MilkyWay. Follower-only posts are not available yet.",
-    "सार्वजनिक - सभी पर MilkyWayअभी तक अनुयायी-केवल पोस्ट उपलब्ध नहीं हैं।"
+    "Public — everyone on QUNDA. Follower-only posts are not available yet.",
+    "सार्वजनिक - सभी पर QUNDAअभी तक अनुयायी-केवल पोस्ट उपलब्ध नहीं हैं।"
   ],
   [
     "Up to 10 images or videos per post.",
@@ -8525,8 +8525,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "सहायता और समर्थन"
   ],
   [
-    "Need help with MilkyWay? Start here:",
-    "मदद की आवश्यकता है MilkyWayयहाँ शुरू करें:"
+    "Need help with QUNDA? Start here:",
+    "मदद की आवश्यकता है QUNDAयहाँ शुरू करें:"
   ],
   [
     "Use ••• › Report on any post or comment that breaks the community rules.",
@@ -8549,12 +8549,12 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "भारत वेबसाइट"
   ],
   [
-    "About MilkyWay",
-    "के बारे में MilkyWay"
+    "About QUNDA",
+    "के बारे में QUNDA"
   ],
   [
-    "MilkyWay — Freedom. Truth. Light. — is the social network of Masiyatunda Company Limited for posts, stories, messages and live conversations.",
-    "MilkyWay - फ्रीडम। ट्रुथ। लाइट। - पोस्ट, कहानियों, संदेशों और लाइव वार्तालापों के लिए Masiyatunda कंपनी लिमिटेड का सामाजिक नेटवर्क है।"
+    "QUNDA — FREEDOM. TRUTH. ONE VOICE. — is the social network of Masiyatunda Company Limited for posts, stories, messages and live conversations.",
+    "QUNDA - फ्रीडम। ट्रुथ। लाइट। - पोस्ट, कहानियों, संदेशों और लाइव वार्तालापों के लिए Masiyatunda कंपनी लिमिटेड का सामाजिक नेटवर्क है।"
   ],
   [
     "Sponsored · Tangazo",
@@ -8633,8 +8633,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "इस अभियान को हटा दें? यह तुरंत दिखाना बंद कर देगा।"
   ],
   [
-    "Install MilkyWay on your screen",
-    "स्थापित करना MilkyWay अपनी स्क्रीन पर"
+    "Install QUNDA on your screen",
+    "स्थापित करना QUNDA अपनी स्क्रीन पर"
   ],
   [
     "Install app",
@@ -8781,8 +8781,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "हैलो कहो। बातचीत यहाँ शुरू होती है।"
   ],
   [
-    "✦ Publish on MilkyWay",
-    "To put on. MilkyWay"
+    "✦ Publish on QUNDA",
+    "To put on. QUNDA"
   ],
   [
     "Photo, video or message. Your account will own this post.",
@@ -8913,8 +8913,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "कॉपी"
   ],
   [
-    "Instagram and TikTok do not offer a general web link for direct posting. MilkyWay uses phone sharing or Copy Link without needing the user’s password.",
-    "Instagram और TikTok प्रत्यक्ष पोस्टिंग के लिए एक सामान्य वेब लिंक प्रदान नहीं करते हैं। MilkyWay उपयोगकर्ता के पासवर्ड की आवश्यकता के बिना फोन शेयरिंग या कॉपी लिंक का उपयोग करता है।"
+    "Instagram and TikTok do not offer a general web link for direct posting. QUNDA uses phone sharing or Copy Link without needing the user’s password.",
+    "Instagram और TikTok प्रत्यक्ष पोस्टिंग के लिए एक सामान्य वेब लिंक प्रदान नहीं करते हैं। QUNDA उपयोगकर्ता के पासवर्ड की आवश्यकता के बिना फोन शेयरिंग या कॉपी लिंक का उपयोग करता है।"
   ],
   [
     "💬 Echoes",
@@ -8925,8 +8925,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "रिपोर्ट"
   ],
   [
-    "Tell the MilkyWay team about content or accounts that break the rules.",
-    "बताओ MilkyWay उन सामग्री या खातों के बारे में टीम जो नियमों को तोड़ती हैं।"
+    "Tell the QUNDA team about content or accounts that break the rules.",
+    "बताओ QUNDA उन सामग्री या खातों के बारे में टीम जो नियमों को तोड़ती हैं।"
   ],
   [
     "Reason",
@@ -8977,8 +8977,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "सिग्नल अधिसूचनाएं"
   ],
   [
-    "Never share your password. MilkyWay does not store the password in the app database; authentication is handled by Supabase Auth.",
-    "कभी भी अपने पासवर्ड को साझा न करें। MilkyWay एप्लिकेशन डेटाबेस में पासवर्ड स्टोर नहीं करता है; प्रमाणीकरण द्वारा संभाला जाता है Supabase Auth."
+    "Never share your password. QUNDA does not store the password in the app database; authentication is handled by Supabase Auth.",
+    "कभी भी अपने पासवर्ड को साझा न करें। QUNDA एप्लिकेशन डेटाबेस में पासवर्ड स्टोर नहीं करता है; प्रमाणीकरण द्वारा संभाला जाता है Supabase Auth."
   ],
   [
     "Documents",
@@ -9001,8 +9001,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "नीति"
   ],
   [
-    "◉ About MilkyWay",
-    "The most important to the world of the world. MilkyWay"
+    "◉ About QUNDA",
+    "The most important to the world of the world. QUNDA"
   ],
   [
     "is Masiyatunda’s social platform with the motto",
@@ -9013,8 +9013,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "उपयोगकर्ता एक दूसरे का अनुसरण करने, सिग्नल देने, इको लिखने, पोस्ट सहेजने, लोगों की तलाश करने, अधिसूचना प्राप्त करने और सामग्री की रिपोर्ट करने के लिए खातों, पोस्ट फोटो / वीडियो बना सकते हैं।"
   ],
   [
-    "MilkyWay has its own database in Supabase, prepared for later use by Flutter/FlutterFlow through the same backend.",
-    "MilkyWay में अपना खुद का डेटाबेस है Supabaseबाद में Flutter/FlutterFlow द्वारा उसी बैकएंड के माध्यम से उपयोग के लिए तैयार किया गया।"
+    "QUNDA has its own database in Supabase, prepared for later use by Flutter/FlutterFlow through the same backend.",
+    "QUNDA में अपना खुद का डेटाबेस है Supabaseबाद में Flutter/FlutterFlow द्वारा उसी बैकएंड के माध्यम से उपयोग के लिए तैयार किया गया।"
   ],
   [
     "Search people or posts…",
@@ -9029,8 +9029,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "पोस्ट टिप्पणी"
   ],
   [
-    "Open MilkyWay Live",
-    "खुला MilkyWay लाइव"
+    "Open QUNDA Live",
+    "खुला QUNDA लाइव"
   ],
   [
     "Alerts / Notifications",
@@ -9061,8 +9061,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "बंद इमोजी"
   ],
   [
-    "Open MilkyWay 3D Emoji",
-    "खुला MilkyWay 3D इमोजी"
+    "Open QUNDA 3D Emoji",
+    "खुला QUNDA 3D इमोजी"
   ],
   [
     "Take a photo or record video",
@@ -9857,8 +9857,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "DM फ़ाइलों को एक्सेस करने के लिए साइन इन करें।"
   ],
   [
-    "Sign in to your MilkyWay account, then reopen LIVE to start your broadcast.",
-    "साइन इन करें MilkyWay खाता, फिर अपने प्रसारण शुरू करने के लिए लाइव को फिर से खोलना।"
+    "Sign in to your QUNDA account, then reopen LIVE to start your broadcast.",
+    "साइन इन करें QUNDA खाता, फिर अपने प्रसारण शुरू करने के लिए लाइव को फिर से खोलना।"
   ],
   [
     "Start a new conversation room to use these controls.",
@@ -10033,8 +10033,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "पहले सितारे को बटन के साथ प्रकाशित करें।"
   ],
   [
-    "MilkyWay error",
-    "MilkyWay त्रुटि"
+    "QUNDA error",
+    "QUNDA त्रुटि"
   ],
   [
     "Online now",
@@ -10337,8 +10337,8 @@ window.MilkyWayLocales.hi = Object.fromEntries([
     "स्पैम"
   ],
   [
-    "MilkyWay 3D Emoji",
-    "MilkyWay 3D इमोजी"
+    "QUNDA 3D Emoji",
+    "QUNDA 3D इमोजी"
   ],
   [
     "Verified",
@@ -10724,10 +10724,10 @@ window.MilkyWayAdditionalPhrases = {
     "Spam",
     "垃圾信息"
   ],
-  "MilkyWay 3D Emoji": [
-    "MilkyWay 3D Emoji",
-    "Emoji 3D MilkyWay",
-    "MilkyWay 3D 表情"
+  "QUNDA 3D Emoji": [
+    "QUNDA 3D Emoji",
+    "Emoji 3D QUNDA",
+    "QUNDA 3D 表情"
   ],
   "Verified": [
     "Imethibitishwa",
@@ -10762,14 +10762,14 @@ Object.assign(window.MilkyWayLocales.ar, {"Chats": "الدردشات", "Groups":
 Object.assign(window.MilkyWayLocales.pt, {"Chats": "Conversas", "Groups": "Grupos", "New chat": "Nova conversa", "New group": "Novo grupo", "Voice call": "Chamada de voz", "Video call": "Chamada de vídeo", "More options": "Mais opções", "View contact": "Ver contato", "Search messages": "Pesquisar mensagens", "Add member": "Adicionar membro", "Clear chat": "Limpar conversa", "Close chat": "Fechar conversa", "Clear this chat?": "Limpar esta conversa?", "Messages are removed only from your account. The other people in the chat still see them.": "As mensagens são removidas apenas da sua conta. As outras pessoas da conversa continuam a vê-las.", "Chat cleared.": "Conversa limpa.", "Delete message?": "Apagar mensagem?", "Delete for me": "Apagar para mim", "Delete for everyone": "Apagar para todos", "Delete for everyone removes it on both sides. Delete for me hides it only on your account.": "Apagar para todos remove dos dois lados. Apagar para mim oculta apenas na sua conta.", "This hides the message only on your account. The sender still sees it.": "Isto oculta a mensagem apenas na sua conta. O remetente continua a vê-la.", "Message deleted.": "Mensagem apagada.", "Copy": "Copiar", "Copied.": "Copiado.", "Today": "Hoje", "Yesterday": "Ontem", "Message": "Mensagem", "Group": "Grupo", "{n} members": "{n} membros", "No messages yet. Say hello!": "Ainda não há mensagens. Diga olá!", "No chats yet. Tap the new chat button to start one.": "Ainda não há conversas. Toque no botão de nova conversa para começar.", "You have not joined a group yet.": "Ainda não entrou em nenhum grupo.", "Search by name or @username": "Pesquisar por nome ou @utilizador", "Attach files": "Anexar ficheiros", "Camera": "Câmara", "Older encrypted message": "Mensagem encriptada antiga"});
 Object.assign(window.MilkyWayLocales.hi, {"Chats": "चैट", "Groups": "समूह", "New chat": "नई चैट", "New group": "नया समूह", "Voice call": "वॉइस कॉल", "Video call": "वीडियो कॉल", "More options": "और विकल्प", "View contact": "संपर्क देखें", "Search messages": "संदेश खोजें", "Add member": "सदस्य जोड़ें", "Clear chat": "चैट साफ़ करें", "Close chat": "चैट बंद करें", "Clear this chat?": "क्या यह चैट साफ़ करें?", "Messages are removed only from your account. The other people in the chat still see them.": "संदेश केवल आपके खाते से हटाए जाते हैं। चैट के अन्य लोग उन्हें अब भी देख सकते हैं।", "Chat cleared.": "चैट साफ़ हो गई।", "Delete message?": "संदेश हटाएँ?", "Delete for me": "मेरे लिए हटाएँ", "Delete for everyone": "सभी के लिए हटाएँ", "Delete for everyone removes it on both sides. Delete for me hides it only on your account.": "सभी के लिए हटाएँ इसे दोनों ओर से हटा देता है। मेरे लिए हटाएँ इसे केवल आपके खाते में छिपाता है।", "This hides the message only on your account. The sender still sees it.": "यह संदेश केवल आपके खाते में छिपाता है। भेजने वाला इसे अब भी देख सकता है।", "Message deleted.": "संदेश हटा दिया गया।", "Copy": "कॉपी करें", "Copied.": "कॉपी हो गया।", "Today": "आज", "Yesterday": "कल", "Message": "संदेश", "Group": "समूह", "{n} members": "{n} सदस्य", "No messages yet. Say hello!": "अभी कोई संदेश नहीं। नमस्ते कहें!", "No chats yet. Tap the new chat button to start one.": "अभी कोई चैट नहीं। शुरू करने के लिए नई चैट बटन दबाएँ।", "You have not joined a group yet.": "आप अभी तक किसी समूह में शामिल नहीं हुए हैं।", "Search by name or @username": "नाम या @यूज़रनेम से खोजें", "Attach files": "फ़ाइलें संलग्न करें", "Camera": "कैमरा", "Older encrypted message": "पुराना एन्क्रिप्टेड संदेश"});
 Object.assign(window.MilkyWayLocales.de ||= {}, {"Chats": "Chats", "Groups": "Gruppen", "New chat": "Neuer Chat", "New group": "Neue Gruppe", "Voice call": "Sprachanruf", "Video call": "Videoanruf", "More options": "Weitere Optionen", "View contact": "Kontakt anzeigen", "Search messages": "Nachrichten durchsuchen", "Add member": "Mitglied hinzufügen", "Clear chat": "Chat leeren", "Close chat": "Chat schließen", "Clear this chat?": "Diesen Chat leeren?", "Messages are removed only from your account. The other people in the chat still see them.": "Die Nachrichten werden nur aus deinem Konto entfernt. Die anderen im Chat sehen sie weiterhin.", "Chat cleared.": "Chat geleert.", "Delete message?": "Nachricht löschen?", "Delete for me": "Für mich löschen", "Delete for everyone": "Für alle löschen", "Delete for everyone removes it on both sides. Delete for me hides it only on your account.": "Für alle löschen entfernt sie auf beiden Seiten. Für mich löschen blendet sie nur in deinem Konto aus.", "This hides the message only on your account. The sender still sees it.": "Die Nachricht wird nur in deinem Konto ausgeblendet. Der Absender sieht sie weiterhin.", "Message deleted.": "Nachricht gelöscht.", "Copy": "Kopieren", "Copied.": "Kopiert.", "Today": "Heute", "Yesterday": "Gestern", "Message": "Nachricht", "Group": "Gruppe", "{n} members": "{n} Mitglieder", "No messages yet. Say hello!": "Noch keine Nachrichten. Sag Hallo!", "No chats yet. Tap the new chat button to start one.": "Noch keine Chats. Tippe auf „Neuer Chat“, um zu beginnen.", "You have not joined a group yet.": "Du bist noch keiner Gruppe beigetreten.", "Search by name or @username": "Nach Name oder @Benutzername suchen", "Attach files": "Dateien anhängen", "Camera": "Kamera", "Older encrypted message": "Ältere verschlüsselte Nachricht"});
-Object.assign(window.MilkyWayLocales.ar, { 'Android app': 'تطبيق أندرويد', 'Download the MilkyWay Android app': 'تنزيل تطبيق MilkyWay لأندرويد' });
-Object.assign(window.MilkyWayLocales.pt, { 'Android app': 'App Android', 'Download the MilkyWay Android app': 'Baixar o app MilkyWay para Android' });
-Object.assign(window.MilkyWayLocales.hi, { 'Android app': 'Android ऐप', 'Download the MilkyWay Android app': 'MilkyWay Android ऐप डाउनलोड करें' });
-Object.assign(window.MilkyWayLocales.de ||= {}, { 'Android app': 'Android-App', 'Download the MilkyWay Android app': 'MilkyWay-Android-App herunterladen' });
-Object.assign(window.MilkyWayLocales.ar, {"Assets": "الأصول", "Balance": "الرصيد", "Personal tools": "أدوات شخصية", "Activity centre": "مركز النشاط", "Offline videos": "فيديوهات بلا اتصال", "Your QR code": "رمز QR الخاص بك", "Creation & business tools": "أدوات الإنشاء والأعمال", "MilkyWay Studio": "MilkyWay Studio", "Settings and privacy": "الإعدادات والخصوصية", "Admin · Users": "المشرف · المستخدمون", "Edit profile": "تعديل الملف الشخصي", "Saved": "المحفوظات", "MilkyWay Coins": "عملات MilkyWay"});
-Object.assign(window.MilkyWayLocales.pt, {"Assets": "Ativos", "Balance": "Saldo", "Personal tools": "Ferramentas pessoais", "Activity centre": "Central de atividades", "Offline videos": "Vídeos offline", "Your QR code": "Seu código QR", "Creation & business tools": "Ferramentas de criação e negócios", "MilkyWay Studio": "MilkyWay Studio", "Settings and privacy": "Configurações e privacidade", "Admin · Users": "Admin · Usuários", "Edit profile": "Editar perfil", "Saved": "Salvos", "MilkyWay Coins": "Moedas MilkyWay"});
-Object.assign(window.MilkyWayLocales.hi, {"Assets": "संपत्तियाँ", "Balance": "बैलेंस", "Personal tools": "व्यक्तिगत टूल", "Activity centre": "गतिविधि केंद्र", "Offline videos": "ऑफ़लाइन वीडियो", "Your QR code": "आपका QR कोड", "Creation & business tools": "निर्माण और व्यवसाय टूल", "MilkyWay Studio": "MilkyWay Studio", "Settings and privacy": "सेटिंग्स और गोपनीयता", "Admin · Users": "एडमिन · उपयोगकर्ता", "Edit profile": "प्रोफ़ाइल संपादित करें", "Saved": "सहेजे गए", "MilkyWay Coins": "MilkyWay कॉइन"});
-Object.assign(window.MilkyWayLocales.de ||= {}, {"Assets": "Guthaben", "Balance": "Kontostand", "Personal tools": "Persönliche Tools", "Activity centre": "Aktivitätscenter", "Offline videos": "Offline-Videos", "Your QR code": "Dein QR-Code", "Creation & business tools": "Kreativ- und Business-Tools", "MilkyWay Studio": "MilkyWay Studio", "Settings and privacy": "Einstellungen und Datenschutz", "Admin · Users": "Admin · Nutzer", "Edit profile": "Profil bearbeiten", "Saved": "Gespeichert", "MilkyWay Coins": "MilkyWay-Münzen"});
+Object.assign(window.MilkyWayLocales.ar, { 'Android app': 'تطبيق أندرويد', 'Download the QUNDA Android app': 'تنزيل تطبيق QUNDA لأندرويد' });
+Object.assign(window.MilkyWayLocales.pt, { 'Android app': 'App Android', 'Download the QUNDA Android app': 'Baixar o app QUNDA para Android' });
+Object.assign(window.MilkyWayLocales.hi, { 'Android app': 'Android ऐप', 'Download the QUNDA Android app': 'QUNDA Android ऐप डाउनलोड करें' });
+Object.assign(window.MilkyWayLocales.de ||= {}, { 'Android app': 'Android-App', 'Download the QUNDA Android app': 'QUNDA-Android-App herunterladen' });
+Object.assign(window.MilkyWayLocales.ar, {"Assets": "الأصول", "Balance": "الرصيد", "Personal tools": "أدوات شخصية", "Activity centre": "مركز النشاط", "Offline videos": "فيديوهات بلا اتصال", "Your QR code": "رمز QR الخاص بك", "Creation & business tools": "أدوات الإنشاء والأعمال", "QUNDA Studio": "QUNDA Studio", "Settings and privacy": "الإعدادات والخصوصية", "Admin · Users": "المشرف · المستخدمون", "Edit profile": "تعديل الملف الشخصي", "Saved": "المحفوظات", "QUNDA Coins": "عملات QUNDA"});
+Object.assign(window.MilkyWayLocales.pt, {"Assets": "Ativos", "Balance": "Saldo", "Personal tools": "Ferramentas pessoais", "Activity centre": "Central de atividades", "Offline videos": "Vídeos offline", "Your QR code": "Seu código QR", "Creation & business tools": "Ferramentas de criação e negócios", "QUNDA Studio": "QUNDA Studio", "Settings and privacy": "Configurações e privacidade", "Admin · Users": "Admin · Usuários", "Edit profile": "Editar perfil", "Saved": "Salvos", "QUNDA Coins": "Moedas QUNDA"});
+Object.assign(window.MilkyWayLocales.hi, {"Assets": "संपत्तियाँ", "Balance": "बैलेंस", "Personal tools": "व्यक्तिगत टूल", "Activity centre": "गतिविधि केंद्र", "Offline videos": "ऑफ़लाइन वीडियो", "Your QR code": "आपका QR कोड", "Creation & business tools": "निर्माण और व्यवसाय टूल", "QUNDA Studio": "QUNDA Studio", "Settings and privacy": "सेटिंग्स और गोपनीयता", "Admin · Users": "एडमिन · उपयोगकर्ता", "Edit profile": "प्रोफ़ाइल संपादित करें", "Saved": "सहेजे गए", "QUNDA Coins": "QUNDA कॉइन"});
+Object.assign(window.MilkyWayLocales.de ||= {}, {"Assets": "Guthaben", "Balance": "Kontostand", "Personal tools": "Persönliche Tools", "Activity centre": "Aktivitätscenter", "Offline videos": "Offline-Videos", "Your QR code": "Dein QR-Code", "Creation & business tools": "Kreativ- und Business-Tools", "QUNDA Studio": "QUNDA Studio", "Settings and privacy": "Einstellungen und Datenschutz", "Admin · Users": "Admin · Nutzer", "Edit profile": "Profil bearbeiten", "Saved": "Gespeichert", "QUNDA Coins": "QUNDA-Münzen"});
 
 Object.assign(window.MilkyWayLocales.ar, { 'Language & appearance': 'اللغة والمظهر', 'Security & policies': 'الأمان والسياسات', 'This person only accepts messages from people who follow them.': 'يقبل هذا الشخص الرسائل من متابعيه فقط.', 'This person is not accepting messages.': 'هذا الشخص لا يستقبل الرسائل.' });
 Object.assign(window.MilkyWayLocales.pt, { 'Language & appearance': 'Idioma e aparência', 'Security & policies': 'Segurança e políticas', 'This person only accepts messages from people who follow them.': 'Esta pessoa só aceita mensagens de quem a segue.', 'This person is not accepting messages.': 'Esta pessoa não está aceitando mensagens.' });
@@ -10783,20 +10783,20 @@ Object.entries({"Your deep-space creator control room": "आपका डीप-
 Object.entries({"Your deep-space creator control room": "Dein Creator-Kontrollraum im tiefen All", "Ready to go LIVE": "Bereit für LIVE", "You are LIVE now": "Du bist jetzt LIVE", "Return to LIVE": "Zurück zum LIVE", "Multi-guest layout": "Mehrgast-Layout", "Used the next time you go LIVE.": "Gilt beim nächsten LIVE.", "Create": "Erstellen", "Insights": "Statistiken", "Camera + microphone": "Kamera + Mikrofon", "Voice only, no camera": "Nur Stimme, keine Kamera", "Go Video LIVE": "Video-LIVE starten", "Go Audio LIVE": "Audio-LIVE starten", "Create, go LIVE and track how your content performs.": "Erstelle Inhalte, geh LIVE und verfolge ihre Wirkung."}).forEach(([key, value]) => { const table = (window.MilkyWayLocales.de ||= {});if (!table[key]) table[key] = value; });
 
 // Chat search and calls.
-Object.assign(window.MilkyWayLocales.ar ||= {}, {"Search chats and people": "ابحث في الدردشات والأشخاص", "Clear search": "مسح البحث", "Searching…": "جارٍ البحث…", "People": "الأشخاص", "No one found with that name.": "لم يتم العثور على أحد بهذا الاسم.", "No chats match “{q}”.": "لا توجد دردشات تطابق “{q}”.", "Turn on call alerts so calls ring even when MilkyWay is closed.": "فعّل تنبيهات المكالمات لترن المكالمات حتى عندما يكون MilkyWay مغلقًا.", "Turn on": "تفعيل", "Call alerts are on for this device.": "تنبيهات المكالمات مفعّلة على هذا الجهاز.", "Call alerts could not be turned on. Retry.": "تعذر تفعيل تنبيهات المكالمات. أعد المحاولة.", "Call in progress · tap to return": "مكالمة جارية · اضغط للعودة", "The other person is reconnecting…": "الطرف الآخر يعيد الاتصال…", "This call has already ended.": "انتهت هذه المكالمة بالفعل."});
-Object.assign(window.MilkyWayLocales.pt ||= {}, {"Search chats and people": "Pesquisar conversas e pessoas", "Clear search": "Limpar pesquisa", "Searching…": "A pesquisar…", "People": "Pessoas", "No one found with that name.": "Ninguém encontrado com esse nome.", "No chats match “{q}”.": "Nenhuma conversa corresponde a “{q}”.", "Turn on call alerts so calls ring even when MilkyWay is closed.": "Ative os alertas de chamada para que as chamadas toquem mesmo com o MilkyWay fechado.", "Turn on": "Ativar", "Call alerts are on for this device.": "Os alertas de chamada estão ativos neste dispositivo.", "Call alerts could not be turned on. Retry.": "Não foi possível ativar os alertas de chamada. Tente novamente.", "Call in progress · tap to return": "Chamada em curso · toque para voltar", "The other person is reconnecting…": "A outra pessoa está a religar…", "This call has already ended.": "Esta chamada já terminou."});
-Object.assign(window.MilkyWayLocales.hi ||= {}, {"Search chats and people": "चैट और लोग खोजें", "Clear search": "खोज साफ़ करें", "Searching…": "खोज रहे हैं…", "People": "लोग", "No one found with that name.": "इस नाम से कोई नहीं मिला।", "No chats match “{q}”.": "“{q}” से मेल खाती कोई चैट नहीं।", "Turn on call alerts so calls ring even when MilkyWay is closed.": "कॉल अलर्ट चालू करें ताकि MilkyWay बंद होने पर भी कॉल बजे।", "Turn on": "चालू करें", "Call alerts are on for this device.": "इस डिवाइस पर कॉल अलर्ट चालू हैं।", "Call alerts could not be turned on. Retry.": "कॉल अलर्ट चालू नहीं हो सके। फिर कोशिश करें।", "Call in progress · tap to return": "कॉल जारी है · लौटने के लिए टैप करें", "The other person is reconnecting…": "दूसरा व्यक्ति फिर से जुड़ रहा है…", "This call has already ended.": "यह कॉल पहले ही समाप्त हो चुकी है।"});
-Object.assign(window.MilkyWayLocales.de ||= {}, {"Search chats and people": "Chats und Personen suchen", "Clear search": "Suche löschen", "Searching…": "Suche läuft…", "People": "Personen", "No one found with that name.": "Niemand mit diesem Namen gefunden.", "No chats match “{q}”.": "Keine Chats passen zu „{q}“.", "Turn on call alerts so calls ring even when MilkyWay is closed.": "Aktiviere Anrufbenachrichtigungen, damit Anrufe auch bei geschlossenem MilkyWay klingeln.", "Turn on": "Aktivieren", "Call alerts are on for this device.": "Anrufbenachrichtigungen sind auf diesem Gerät aktiv.", "Call alerts could not be turned on. Retry.": "Anrufbenachrichtigungen konnten nicht aktiviert werden. Versuche es erneut.", "Call in progress · tap to return": "Anruf läuft · tippen, um zurückzukehren", "The other person is reconnecting…": "Die andere Person verbindet sich neu…", "This call has already ended.": "Dieser Anruf ist bereits beendet."});
+Object.assign(window.MilkyWayLocales.ar ||= {}, {"Search chats and people": "ابحث في الدردشات والأشخاص", "Clear search": "مسح البحث", "Searching…": "جارٍ البحث…", "People": "الأشخاص", "No one found with that name.": "لم يتم العثور على أحد بهذا الاسم.", "No chats match “{q}”.": "لا توجد دردشات تطابق “{q}”.", "Turn on call alerts so calls ring even when QUNDA is closed.": "فعّل تنبيهات المكالمات لترن المكالمات حتى عندما يكون QUNDA مغلقًا.", "Turn on": "تفعيل", "Call alerts are on for this device.": "تنبيهات المكالمات مفعّلة على هذا الجهاز.", "Call alerts could not be turned on. Retry.": "تعذر تفعيل تنبيهات المكالمات. أعد المحاولة.", "Call in progress · tap to return": "مكالمة جارية · اضغط للعودة", "The other person is reconnecting…": "الطرف الآخر يعيد الاتصال…", "This call has already ended.": "انتهت هذه المكالمة بالفعل."});
+Object.assign(window.MilkyWayLocales.pt ||= {}, {"Search chats and people": "Pesquisar conversas e pessoas", "Clear search": "Limpar pesquisa", "Searching…": "A pesquisar…", "People": "Pessoas", "No one found with that name.": "Ninguém encontrado com esse nome.", "No chats match “{q}”.": "Nenhuma conversa corresponde a “{q}”.", "Turn on call alerts so calls ring even when QUNDA is closed.": "Ative os alertas de chamada para que as chamadas toquem mesmo com o QUNDA fechado.", "Turn on": "Ativar", "Call alerts are on for this device.": "Os alertas de chamada estão ativos neste dispositivo.", "Call alerts could not be turned on. Retry.": "Não foi possível ativar os alertas de chamada. Tente novamente.", "Call in progress · tap to return": "Chamada em curso · toque para voltar", "The other person is reconnecting…": "A outra pessoa está a religar…", "This call has already ended.": "Esta chamada já terminou."});
+Object.assign(window.MilkyWayLocales.hi ||= {}, {"Search chats and people": "चैट और लोग खोजें", "Clear search": "खोज साफ़ करें", "Searching…": "खोज रहे हैं…", "People": "लोग", "No one found with that name.": "इस नाम से कोई नहीं मिला।", "No chats match “{q}”.": "“{q}” से मेल खाती कोई चैट नहीं।", "Turn on call alerts so calls ring even when QUNDA is closed.": "कॉल अलर्ट चालू करें ताकि QUNDA बंद होने पर भी कॉल बजे।", "Turn on": "चालू करें", "Call alerts are on for this device.": "इस डिवाइस पर कॉल अलर्ट चालू हैं।", "Call alerts could not be turned on. Retry.": "कॉल अलर्ट चालू नहीं हो सके। फिर कोशिश करें।", "Call in progress · tap to return": "कॉल जारी है · लौटने के लिए टैप करें", "The other person is reconnecting…": "दूसरा व्यक्ति फिर से जुड़ रहा है…", "This call has already ended.": "यह कॉल पहले ही समाप्त हो चुकी है।"});
+Object.assign(window.MilkyWayLocales.de ||= {}, {"Search chats and people": "Chats und Personen suchen", "Clear search": "Suche löschen", "Searching…": "Suche läuft…", "People": "Personen", "No one found with that name.": "Niemand mit diesem Namen gefunden.", "No chats match “{q}”.": "Keine Chats passen zu „{q}“.", "Turn on call alerts so calls ring even when QUNDA is closed.": "Aktiviere Anrufbenachrichtigungen, damit Anrufe auch bei geschlossenem QUNDA klingeln.", "Turn on": "Aktivieren", "Call alerts are on for this device.": "Anrufbenachrichtigungen sind auf diesem Gerät aktiv.", "Call alerts could not be turned on. Retry.": "Anrufbenachrichtigungen konnten nicht aktiviert werden. Versuche es erneut.", "Call in progress · tap to return": "Anruf läuft · tippen, um zurückzukehren", "The other person is reconnecting…": "Die andere Person verbindet sich neu…", "This call has already ended.": "Dieser Anruf ist bereits beendet."});
 
 // Phone search, optional sign-up phone number and missed-call card
-Object.assign(window.MilkyWayLocales.ar ||= {}, {"Search chats, people or phone numbers": "ابحث في الدردشات أو الأشخاص أو أرقام الهواتف", "Phone number (optional)": "رقم الهاتف (اختياري)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "اختياري. يمكن للأصدقاء الذين يعرفون رقمك العثور عليك في الدردشات. يمكنك تخطيه.", "That phone number does not look right. Fix it or leave it empty.": "يبدو رقم الهاتف غير صحيح. صحّحه أو اتركه فارغًا.", "Your account is ready, but the phone number was not saved:": "حسابك جاهز، لكن لم يتم حفظ رقم الهاتف:", "Phone number": "رقم الهاتف", "Looking up this number…": "جارٍ البحث عن هذا الرقم…", "No MilkyWay account uses {q} yet. Invite them to join.": "لا يوجد حساب MilkyWay يستخدم {q} بعد. ادعه للانضمام.", "The phone search is unavailable. Retry.": "البحث برقم الهاتف غير متاح. أعد المحاولة.", "Connect": "تواصل", "Connected": "متصل", "Message": "مراسلة", "Invite by SMS": "دعوة عبر SMS", "WhatsApp": "واتساب", "Share invite": "مشاركة الدعوة", "Join me on MilkyWay: {url}": "انضم إليّ على MilkyWay: {url}", "Invite link copied.": "تم نسخ رابط الدعوة.", "Missed call": "مكالمة فائتة", "Call back": "معاودة الاتصال", "Dismiss": "تجاهل"});
-Object.assign(window.MilkyWayLocales.pt ||= {}, {"Search chats, people or phone numbers": "Pesquisar conversas, pessoas ou números de telefone", "Phone number (optional)": "Número de telefone (opcional)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "Opcional. Amigos que sabem seu número podem encontrá-lo nas conversas. Você pode pular.", "That phone number does not look right. Fix it or leave it empty.": "Esse número de telefone não parece correto. Corrija ou deixe em branco.", "Your account is ready, but the phone number was not saved:": "Sua conta está pronta, mas o número de telefone não foi salvo:", "Phone number": "Número de telefone", "Looking up this number…": "Procurando este número…", "No MilkyWay account uses {q} yet. Invite them to join.": "Nenhuma conta MilkyWay usa {q} ainda. Convide a pessoa.", "The phone search is unavailable. Retry.": "A pesquisa por telefone não está disponível. Tente novamente.", "Connect": "Conectar", "Connected": "Conectado", "Message": "Mensagem", "Invite by SMS": "Convidar por SMS", "WhatsApp": "WhatsApp", "Share invite": "Compartilhar convite", "Join me on MilkyWay: {url}": "Junte-se a mim no MilkyWay: {url}", "Invite link copied.": "Link de convite copiado.", "Missed call": "Chamada perdida", "Call back": "Retornar ligação", "Dismiss": "Dispensar"});
-Object.assign(window.MilkyWayLocales.hi ||= {}, {"Search chats, people or phone numbers": "चैट, लोग या फ़ोन नंबर खोजें", "Phone number (optional)": "फ़ोन नंबर (वैकल्पिक)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "वैकल्पिक। आपका नंबर जानने वाले दोस्त आपको चैट में ढूंढ सकते हैं। आप इसे छोड़ सकते हैं।", "That phone number does not look right. Fix it or leave it empty.": "यह फ़ोन नंबर सही नहीं लगता। इसे ठीक करें या खाली छोड़ दें।", "Your account is ready, but the phone number was not saved:": "आपका खाता तैयार है, लेकिन फ़ोन नंबर सहेजा नहीं गया:", "Phone number": "फ़ोन नंबर", "Looking up this number…": "यह नंबर खोजा जा रहा है…", "No MilkyWay account uses {q} yet. Invite them to join.": "अभी कोई MilkyWay खाता {q} का उपयोग नहीं करता। उन्हें आमंत्रित करें।", "The phone search is unavailable. Retry.": "फ़ोन खोज उपलब्ध नहीं है। फिर कोशिश करें।", "Connect": "जुड़ें", "Connected": "जुड़े हुए", "Message": "संदेश", "Invite by SMS": "SMS से आमंत्रित करें", "WhatsApp": "WhatsApp", "Share invite": "आमंत्रण शेयर करें", "Join me on MilkyWay: {url}": "MilkyWay पर मुझसे जुड़ें: {url}", "Invite link copied.": "आमंत्रण लिंक कॉपी हो गया।", "Missed call": "मिस्ड कॉल", "Call back": "वापस कॉल करें", "Dismiss": "हटाएं"});
-Object.assign(window.MilkyWayLocales.de ||= {}, {"Search chats, people or phone numbers": "Chats, Personen oder Telefonnummern suchen", "Phone number (optional)": "Telefonnummer (optional)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "Optional. Freunde, die deine Nummer kennen, finden dich in den Chats. Du kannst das überspringen.", "That phone number does not look right. Fix it or leave it empty.": "Diese Telefonnummer sieht nicht richtig aus. Korrigiere sie oder lass das Feld leer.", "Your account is ready, but the phone number was not saved:": "Dein Konto ist bereit, aber die Telefonnummer wurde nicht gespeichert:", "Phone number": "Telefonnummer", "Looking up this number…": "Diese Nummer wird gesucht…", "No MilkyWay account uses {q} yet. Invite them to join.": "Noch kein MilkyWay-Konto nutzt {q}. Lade die Person ein.", "The phone search is unavailable. Retry.": "Die Telefonsuche ist nicht verfügbar. Versuche es erneut.", "Connect": "Verbinden", "Connected": "Verbunden", "Message": "Nachricht", "Invite by SMS": "Per SMS einladen", "WhatsApp": "WhatsApp", "Share invite": "Einladung teilen", "Join me on MilkyWay: {url}": "Komm zu mir auf MilkyWay: {url}", "Invite link copied.": "Einladungslink kopiert.", "Missed call": "Verpasster Anruf", "Call back": "Zurückrufen", "Dismiss": "Ausblenden"});
-Object.assign(window.MilkyWayLocales.ar, { 'Galaxy 3D Dynamic': 'مجرة ثلاثية الأبعاد ديناميكية', 'Clean MilkyWay Galaxy': 'مجرة MilkyWay النقية', 'Uploading': 'جارٍ الرفع' });
-Object.assign(window.MilkyWayLocales.pt, { 'Galaxy 3D Dynamic': 'Galáxia 3D dinâmica', 'Clean MilkyWay Galaxy': 'Galáxia MilkyWay limpa', 'Uploading': 'Enviando' });
-Object.assign(window.MilkyWayLocales.hi, { 'Galaxy 3D Dynamic': 'डायनेमिक 3D गैलेक्सी', 'Clean MilkyWay Galaxy': 'साफ़ MilkyWay गैलेक्सी', 'Uploading': 'अपलोड हो रहा है' });
-Object.assign(window.MilkyWayLocales.de ||= {}, { 'Galaxy 3D Dynamic': 'Dynamische 3D-Galaxie', 'Clean MilkyWay Galaxy': 'Klare MilkyWay-Galaxie', 'Uploading': 'Wird hochgeladen' });
+Object.assign(window.MilkyWayLocales.ar ||= {}, {"Search chats, people or phone numbers": "ابحث في الدردشات أو الأشخاص أو أرقام الهواتف", "Phone number (optional)": "رقم الهاتف (اختياري)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "اختياري. يمكن للأصدقاء الذين يعرفون رقمك العثور عليك في الدردشات. يمكنك تخطيه.", "That phone number does not look right. Fix it or leave it empty.": "يبدو رقم الهاتف غير صحيح. صحّحه أو اتركه فارغًا.", "Your account is ready, but the phone number was not saved:": "حسابك جاهز، لكن لم يتم حفظ رقم الهاتف:", "Phone number": "رقم الهاتف", "Looking up this number…": "جارٍ البحث عن هذا الرقم…", "No QUNDA account uses {q} yet. Invite them to join.": "لا يوجد حساب QUNDA يستخدم {q} بعد. ادعه للانضمام.", "The phone search is unavailable. Retry.": "البحث برقم الهاتف غير متاح. أعد المحاولة.", "Connect": "تواصل", "Connected": "متصل", "Message": "مراسلة", "Invite by SMS": "دعوة عبر SMS", "WhatsApp": "واتساب", "Share invite": "مشاركة الدعوة", "Join me on QUNDA: {url}": "انضم إليّ على QUNDA: {url}", "Invite link copied.": "تم نسخ رابط الدعوة.", "Missed call": "مكالمة فائتة", "Call back": "معاودة الاتصال", "Dismiss": "تجاهل"});
+Object.assign(window.MilkyWayLocales.pt ||= {}, {"Search chats, people or phone numbers": "Pesquisar conversas, pessoas ou números de telefone", "Phone number (optional)": "Número de telefone (opcional)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "Opcional. Amigos que sabem seu número podem encontrá-lo nas conversas. Você pode pular.", "That phone number does not look right. Fix it or leave it empty.": "Esse número de telefone não parece correto. Corrija ou deixe em branco.", "Your account is ready, but the phone number was not saved:": "Sua conta está pronta, mas o número de telefone não foi salvo:", "Phone number": "Número de telefone", "Looking up this number…": "Procurando este número…", "No QUNDA account uses {q} yet. Invite them to join.": "Nenhuma conta QUNDA usa {q} ainda. Convide a pessoa.", "The phone search is unavailable. Retry.": "A pesquisa por telefone não está disponível. Tente novamente.", "Connect": "Conectar", "Connected": "Conectado", "Message": "Mensagem", "Invite by SMS": "Convidar por SMS", "WhatsApp": "WhatsApp", "Share invite": "Compartilhar convite", "Join me on QUNDA: {url}": "Junte-se a mim no QUNDA: {url}", "Invite link copied.": "Link de convite copiado.", "Missed call": "Chamada perdida", "Call back": "Retornar ligação", "Dismiss": "Dispensar"});
+Object.assign(window.MilkyWayLocales.hi ||= {}, {"Search chats, people or phone numbers": "चैट, लोग या फ़ोन नंबर खोजें", "Phone number (optional)": "फ़ोन नंबर (वैकल्पिक)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "वैकल्पिक। आपका नंबर जानने वाले दोस्त आपको चैट में ढूंढ सकते हैं। आप इसे छोड़ सकते हैं।", "That phone number does not look right. Fix it or leave it empty.": "यह फ़ोन नंबर सही नहीं लगता। इसे ठीक करें या खाली छोड़ दें।", "Your account is ready, but the phone number was not saved:": "आपका खाता तैयार है, लेकिन फ़ोन नंबर सहेजा नहीं गया:", "Phone number": "फ़ोन नंबर", "Looking up this number…": "यह नंबर खोजा जा रहा है…", "No QUNDA account uses {q} yet. Invite them to join.": "अभी कोई QUNDA खाता {q} का उपयोग नहीं करता। उन्हें आमंत्रित करें।", "The phone search is unavailable. Retry.": "फ़ोन खोज उपलब्ध नहीं है। फिर कोशिश करें।", "Connect": "जुड़ें", "Connected": "जुड़े हुए", "Message": "संदेश", "Invite by SMS": "SMS से आमंत्रित करें", "WhatsApp": "WhatsApp", "Share invite": "आमंत्रण शेयर करें", "Join me on QUNDA: {url}": "QUNDA पर मुझसे जुड़ें: {url}", "Invite link copied.": "आमंत्रण लिंक कॉपी हो गया।", "Missed call": "मिस्ड कॉल", "Call back": "वापस कॉल करें", "Dismiss": "हटाएं"});
+Object.assign(window.MilkyWayLocales.de ||= {}, {"Search chats, people or phone numbers": "Chats, Personen oder Telefonnummern suchen", "Phone number (optional)": "Telefonnummer (optional)", "Optional. Friends who know your number can find you in Chats. You can skip it.": "Optional. Freunde, die deine Nummer kennen, finden dich in den Chats. Du kannst das überspringen.", "That phone number does not look right. Fix it or leave it empty.": "Diese Telefonnummer sieht nicht richtig aus. Korrigiere sie oder lass das Feld leer.", "Your account is ready, but the phone number was not saved:": "Dein Konto ist bereit, aber die Telefonnummer wurde nicht gespeichert:", "Phone number": "Telefonnummer", "Looking up this number…": "Diese Nummer wird gesucht…", "No QUNDA account uses {q} yet. Invite them to join.": "Noch kein QUNDA-Konto nutzt {q}. Lade die Person ein.", "The phone search is unavailable. Retry.": "Die Telefonsuche ist nicht verfügbar. Versuche es erneut.", "Connect": "Verbinden", "Connected": "Verbunden", "Message": "Nachricht", "Invite by SMS": "Per SMS einladen", "WhatsApp": "WhatsApp", "Share invite": "Einladung teilen", "Join me on QUNDA: {url}": "Komm zu mir auf QUNDA: {url}", "Invite link copied.": "Einladungslink kopiert.", "Missed call": "Verpasster Anruf", "Call back": "Zurückrufen", "Dismiss": "Ausblenden"});
+Object.assign(window.MilkyWayLocales.ar, { 'Galaxy 3D Dynamic': 'مجرة ثلاثية الأبعاد ديناميكية', 'Clean QUNDA Galaxy': 'مجرة QUNDA النقية', 'Uploading': 'جارٍ الرفع' });
+Object.assign(window.MilkyWayLocales.pt, { 'Galaxy 3D Dynamic': 'Galáxia 3D dinâmica', 'Clean QUNDA Galaxy': 'Galáxia QUNDA limpa', 'Uploading': 'Enviando' });
+Object.assign(window.MilkyWayLocales.hi, { 'Galaxy 3D Dynamic': 'डायनेमिक 3D गैलेक्सी', 'Clean QUNDA Galaxy': 'साफ़ QUNDA गैलेक्सी', 'Uploading': 'अपलोड हो रहा है' });
+Object.assign(window.MilkyWayLocales.de ||= {}, { 'Galaxy 3D Dynamic': 'Dynamische 3D-Galaxie', 'Clean QUNDA Galaxy': 'Klare QUNDA-Galaxie', 'Uploading': 'Wird hochgeladen' });
 
 // Posts: reposts, inline comments and the photo zoom viewer.
 Object.assign(window.MilkyWayLocales.ar, { 'Repost': 'إعادة نشر', 'Repost to your feed': 'أعد النشر في صفحتك', 'Reposting…': 'جارٍ إعادة النشر…', 'Reposted to your feed.': 'تمت إعادة النشر في صفحتك.', 'Reposted from': 'أعيد نشره من', 'You already reposted this post.': 'لقد أعدت نشر هذا المنشور بالفعل.', 'You cannot repost your own post.': 'لا يمكنك إعادة نشر منشورك.', 'Comment not sent:': 'لم يُرسل التعليق:', 'Hide comments': 'إخفاء التعليقات', 'Photo viewer': 'عارض الصور', 'Reset zoom': 'إعادة ضبط التكبير', 'Close photo': 'إغلاق الصورة', 'Pinch or double-tap to zoom': 'اقرص أو انقر مرتين للتكبير' });
@@ -10811,10 +10811,10 @@ Object.assign(window.MilkyWayLocales.hi, { 'Sunlight (outdoor)': 'धूप (ब
 Object.assign(window.MilkyWayLocales.de ||= {}, { 'Sunlight (outdoor)': 'Sonnenlicht (draußen)' });
 
 // Country detected at sign-up, shown on the profile.
-Object.assign(window.MilkyWayLocales.ar ||= {}, {"Country": "البلد", "Detected automatically when you joined MilkyWay.": "تم اكتشافه تلقائيًا عند انضمامك إلى MilkyWay."});
-Object.assign(window.MilkyWayLocales.pt ||= {}, {"Country": "País", "Detected automatically when you joined MilkyWay.": "Detectado automaticamente quando você entrou no MilkyWay."});
-Object.assign(window.MilkyWayLocales.hi ||= {}, {"Country": "देश", "Detected automatically when you joined MilkyWay.": "MilkyWay से जुड़ते समय अपने आप पहचाना गया।"});
-Object.assign(window.MilkyWayLocales.de ||= {}, {"Country": "Land", "Detected automatically when you joined MilkyWay.": "Automatisch erkannt, als du MilkyWay beigetreten bist."});
+Object.assign(window.MilkyWayLocales.ar ||= {}, {"Country": "البلد", "Detected automatically when you joined QUNDA.": "تم اكتشافه تلقائيًا عند انضمامك إلى QUNDA."});
+Object.assign(window.MilkyWayLocales.pt ||= {}, {"Country": "País", "Detected automatically when you joined QUNDA.": "Detectado automaticamente quando você entrou no QUNDA."});
+Object.assign(window.MilkyWayLocales.hi ||= {}, {"Country": "देश", "Detected automatically when you joined QUNDA.": "QUNDA से जुड़ते समय अपने आप पहचाना गया।"});
+Object.assign(window.MilkyWayLocales.de ||= {}, {"Country": "Land", "Detected automatically when you joined QUNDA.": "Automatisch erkannt, als du QUNDA beigetreten bist."});
 
 
 // Date of birth and gender on the sign-up form and profile.
