@@ -90,7 +90,7 @@ const filter = source => {
   return true;
 };
 
-for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
+for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'masiyatunda-modern.css', 'site-appearance.css', 'site-appearance.js', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
   if (existsSync(join(root, file))) cpSync(join(root, file), join(out, file));
 }
 if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), join(out, '.well-known'), { recursive: true });
@@ -159,9 +159,8 @@ if (release) {
   console.log('No QUNDA release configured; building the web site without APK files.');
 }
 
-// Root and legacy account paths open the primary QUNDA app.
+// Legacy account paths open the primary QUNDA app.
 writeFileSync(join(out, '_redirects'), [
-  '/ /qunda/ 302',
   '/account.html /qunda/ 301',
   '/account /qunda/ 301',
   '/portal.html / 301',

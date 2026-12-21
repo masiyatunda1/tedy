@@ -2,9 +2,16 @@
 importScripts('/sw-cache.js');
 self.MWCache.install({
   prefix: 'masiyatunda-',
-  version: 'v17',
-  precache: ['/', '/manifest.webmanifest', '/placeholder.svg', '/img/masiyatunda-logo-96.webp', '/img/masiyatunda-logo-192.webp', '/img/hero-placeholder.webp', '/slides/33886-720.webp', '/site-appearance.js', '/site-appearance.css', '/milkyway/media-images.js', '/milkyway/theme.css', '/milkyway/release.css', '/milkyway/themes.css?v=2', '/milkyway/mw-dialog.css', '/milkyway/live-themes.css?v=2', '/milkyway/mw-dialog.js'],
-  // MilkyWay pages are left to the MilkyWay worker; the old site cache name is cleared.
-  inScope: (address, request) => request.mode === 'navigate' ? !address.pathname.startsWith('/milkyway/') : !new URL(request.referrer || self.location.href).pathname.startsWith('/milkyway/'),
+  version: 'v18',
+  precache: ['/manifest.webmanifest', '/placeholder.svg', '/img/masiyatunda-logo-96.webp', '/img/masiyatunda-logo-192.webp', '/img/hero-placeholder.webp', '/slides/33886-720.webp', '/site-appearance.js', '/site-appearance.css', '/masiyatunda-modern.css', '/milkyway/media-images.js', '/milkyway/theme.css', '/milkyway/release.css', '/milkyway/themes.css?v=2', '/milkyway/mw-dialog.css', '/milkyway/live-themes.css?v=2', '/milkyway/mw-dialog.js'],
+  // Keep the root shell network-first and leave the app's own service worker scopes alone.
+  inScope: (address, request) => {
+    const pathname = request.mode === 'navigate'
+      ? address.pathname
+      : new URL(request.referrer || self.location.href).pathname;
+    return !(request.mode === 'navigate' && pathname === '/')
+      && !pathname.startsWith('/qunda/')
+      && !pathname.startsWith('/milkyway/');
+  },
   legacy: [key => key === 'milkyway-v28-5-e2e-key-publish-retry'],
 });

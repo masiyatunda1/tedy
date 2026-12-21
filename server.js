@@ -60,7 +60,7 @@ app.use((request, response, next) => blocked.test(request.path) ? response.sendS
 const noCache = (response, path) => { if (/(^|[\\/])sw(-cache)?\.js$|\.webmanifest$|\.html$/.test(path)) response.setHeader('Cache-Control', 'no-cache'); };
 const options = { index: false, dotfiles: 'ignore', setHeaders: noCache, maxAge: '1h' };
 const apkHeaders = { 'Content-Type': 'application/vnd.android.package-archive', 'Content-Disposition': 'attachment; filename="QUNDA.apk"', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache, no-transform' };
-for (const file of ['sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html']) {
+for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'site-appearance.js', 'site-appearance.css', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html']) {
   app.get(`/${file}`, (_request, response) => response.sendFile(join(root, file), { headers: /\.(js|webmanifest|html)$/.test(file) ? { 'Cache-Control': 'no-cache' } : {} }));
 }
 for (const folder of ['img', 'slides']) app.use(`/${folder}`, express.static(join(root, folder), options));
@@ -87,7 +87,7 @@ app.use('/download', express.static(join(root, 'qunda', 'download'), { ...option
   if (/\.apk$/i.test(path)) for (const [name, value] of Object.entries(apkHeaders)) response.setHeader(name, value);
 } }));
 app.use('/qunda', express.static(join(root, 'qunda'), { ...options, index: 'index.html' }));
-app.get('/', (_request, response) => response.sendFile(join(root, 'qunda', 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
+app.get('/', (_request, response) => response.sendFile(join(root, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
 
 app.use((_request, response) => response.status(404).type('text/plain').send('Not found'));
 
