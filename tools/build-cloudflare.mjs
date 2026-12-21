@@ -103,6 +103,10 @@ if (/<(?:link|script)\b[^>]*(?:href|src)=["']\/qunda\/[^"']+\.(?:css|js)(?:\?[^"
 if ((rootHomepage.match(/<a\b[^>]*href=["']\/qunda\/["']/gi) || []).length !== 1) {
   throw new Error('The root website must contain exactly one QUNDA app link.');
 }
+if (!rootHomepage.includes('href="https://github.com/masiyatunda1/tedy/releases/latest/download/QUNDA.apk"')
+  || !rootHomepage.includes('href="/qunda-apk.html"')) {
+  throw new Error('The root website must include the QUNDA APK release link and its APK page fallback.');
+}
 if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), join(out, '.well-known'), { recursive: true });
 for (const folder of ['img', 'slides', 'qunda']) {
   if (existsSync(join(root, folder))) cpSync(join(root, folder), join(out, folder), { recursive: true, filter });
