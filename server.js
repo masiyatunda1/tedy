@@ -1,5 +1,5 @@
 import express from 'express';
-import { existsSync, readdirSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { postShareResponse } from './api/_lib/post-share.js';
@@ -64,7 +64,43 @@ for (const file of ['sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder
   app.get(`/${file}`, (_request, response) => response.sendFile(join(root, file), { headers: /\.(js|webmanifest|html)$/.test(file) ? { 'Cache-Control': 'no-cache' } : {} }));
 }
 for (const folder of ['img', 'slides']) app.use(`/${folder}`, express.static(join(root, folder), options));
-app.get('/qunda/download/QUNDA.apk', (_request, response) => response.sendFile(join(root, 'qunda', 'download', 'QUNDA.apk'), { headers: apkHeaders }));
+const qUndaApk = join(root, 'qunda', 'download', 'QUNDA.apk');
+const isApkArchive = path => {
+  const descriptor = openSync(path, 'r');
+  try {
+    const signature = Buffer.alloc(2);
+    return readSync(descriptor, signature, 0, signature.length, 0) === signature.length
+      && signature[0] === 0x50 && signature[1] === 0x4b;
+  } finally {
+    closeSync(descriptor);
+  }
+};
+const hasPublishedApk = path => {
+  if (!existsSync(path)) return false;
+  const info = statSync(path);
+  return info.isFile() && info.size >= 1024 * 1024 && isApkArchive(path);
+};
+app.get('/qunda/download/QUNDA.apk', (_request, response) => {
+  if (!hasPublishedApk(qUndaApk)) {
+    return response.status(404).type('text/plain').send('QUNDA APK is not published.');
+  }
+  return response.sendFile(qUndaApk, { headers: apkHeaders });
+});
+const qUndaVersion = join(root, 'qunda', 'download', 'version.json');
+const sendReleaseMetadata = (_request, response) => {
+  if (!hasPublishedApk(qUndaApk) || !existsSync(qUndaVersion) || !statSync(qUndaVersion).isFile()) {
+    return response.status(404).type('text/plain').send('QUNDA release metadata is not published.');
+  }
+  response.setHeader('Cache-Control', 'no-cache');
+  return response.sendFile(qUndaVersion);
+};
+app.get(['/qunda/download/version.json', '/download/version.json'], sendReleaseMetadata);
+app.get('/download/QUNDA.apk', (_request, response) => {
+  if (!hasPublishedApk(qUndaApk)) {
+    return response.status(404).type('text/plain').send('QUNDA APK is not published.');
+  }
+  return response.sendFile(qUndaApk, { headers: apkHeaders });
+});
 app.get('/share/:postId', async (request, response) => {
   try {
     const url = `${request.protocol}://${request.get('host')}${request.originalUrl}`;
@@ -78,9 +114,11 @@ app.get('/share/:postId', async (request, response) => {
   }
 });
 app.get('/masiyatunda-modern.css', (_request, response) => {
+  const stylesheet = join(root, 'masiyatunda-modern.css');
+  if (!existsSync(stylesheet)) return response.status(404).type('text/plain').send('Not found.');
   response.setHeader('Content-Type', 'text/css; charset=utf-8');
   response.setHeader('Cache-Control', 'no-cache');
-  response.sendFile(join(root, 'masiyatunda-modern.css'));
+  response.sendFile(stylesheet);
 });
 app.use('/download', express.static(join(root, 'qunda', 'download'), { ...options, setHeaders(response, path) {
   noCache(response, path);
@@ -88,10 +126,16 @@ app.use('/download', express.static(join(root, 'qunda', 'download'), { ...option
 } }));
 app.use('/qunda', express.static(join(root, 'qunda'), { ...options, index: 'index.html' }));
 app.get('/milkyway-apk.html', (_request, response) => response.redirect(301, '/qunda-apk.html'));
+app.get('/milkyway/download/QUNDA.apk', (_request, response) => response.redirect(301, '/qunda/download/QUNDA.apk'));
+app.get('/milkyway/download/version.json', (_request, response) => response.redirect(301, '/qunda/download/version.json'));
 app.get(['/milkyway', '/milkyway/'], (_request, response) => response.redirect(301, '/'));
 app.get('/milkyway/*', (_request, response) => response.redirect(301, '/'));
 app.get('/', (_request, response) => response.sendFile(join(root, 'qunda', 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
 
+const staticAsset = /\.(?:apk|avif|css|gif|ico|jpe?g|js|json|mjs|otf|png|svg|ttf|webmanifest|webp|woff2?)$/i;
+app.use((request, response, next) => staticAsset.test(request.path)
+  ? response.status(404).type('text/plain').send('Not found.')
+  : next());
 app.use((_request, response) => response.status(404).type('text/plain').send('Not found'));
 
 const port = Number(process.env.PORT) || 3000;
