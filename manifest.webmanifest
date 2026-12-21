@@ -1,11 +1,11 @@
 {
-  "name": "Masiyatunda Co. Ltd",
-  "short_name": "Masiyatunda",
+  "name": "QUNDA",
+  "short_name": "QUNDA",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#051329",
   "theme_color": "#051329",
-  "description": "Global Technology & Security Solutions",
+  "description": "FREEDOM. TRUTH. ONE VOICE.",
   "icons": [
     {
       "src": "/img/masiyatunda-logo-192.webp",

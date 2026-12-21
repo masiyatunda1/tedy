@@ -11,12 +11,11 @@ compatibility_flags = ["nodejs_compat"]
 # Optionally set QUNDA_RELEASE_BASE_URL to a public release-assets directory containing QUNDA.apk and version.json.
 # Without it (and without local release artifacts), the web build succeeds without publishing APK files.
 # Set VITE_SUPABASE_URL (and optionally VITE_SUPABASE_ANON_KEY) in the Pages build environment.
-# Without those overrides, the app uses the public Supabase defaults in milkyway/app/config.js.
+# Without those overrides, the app uses the public Supabase defaults in qunda/app/config.js.
 # Set credentials as Pages secrets, never as vars in this file:
 #   wrangler pages secret put LIVEKIT_API_KEY --project-name qunda-project
 #   wrangler pages secret put LIVEKIT_API_SECRET --project-name qunda-project
 #   wrangler pages secret put SUPABASE_ANON_KEY --project-name qunda-project
 [vars]
-LIVEKIT_URL = "wss://masiyatunda-milkyway-live-mgh6b1np.livekit.cloud"
 SUPABASE_URL = "https://vdyjrnkhdegvcgjzvvdk.supabase.co"
 VITE_SUPABASE_URL = "https://vdyjrnkhdegvcgjzvvdk.supabase.co"

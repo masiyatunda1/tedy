@@ -87,14 +87,12 @@ app.use('/download', express.static(join(root, 'qunda', 'download'), { ...option
   if (/\.apk$/i.test(path)) for (const [name, value] of Object.entries(apkHeaders)) response.setHeader(name, value);
 } }));
 app.use('/qunda', express.static(join(root, 'qunda'), { ...options, index: 'index.html' }));
-app.get('/milkyway', (_request, response) => response.redirect(301, '/'));
-app.get('/milkyway/*', (_request, response) => response.redirect(301, '/'));
 app.get('/', (_request, response) => response.sendFile(join(root, 'qunda', 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
 
 app.use((_request, response) => response.status(404).type('text/plain').send('Not found'));
 
 const port = Number(process.env.PORT) || 3000;
-// Surface misconfiguration at boot; GET /api/milkyway-health runs the full live check.
+// Surface misconfiguration at boot; GET /api/qunda-health runs the full live check.
 const configured = (...names) => names.map(name => (process.env[name] || '').trim()).find(Boolean) || '';
 const startupUrl = configured('SUPABASE_URL', 'VITE_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL');
 if (startupUrl && !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(startupUrl)) console.warn('SUPABASE_URL is not a valid https://<project>.supabase.co address.');

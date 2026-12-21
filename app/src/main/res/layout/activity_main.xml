@@ -7,6 +7,13 @@
     android:orientation="vertical"
     android:padding="32dp">
 
+    <ImageView
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/qunda_icon" />
+
     <TextView
         android:id="@+id/qunda_title"
         android:layout_width="wrap_content"

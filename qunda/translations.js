@@ -152,7 +152,7 @@
     genderMissing: ["Choose your gender.", "Chagua jinsia yako.", "Choisissez votre genre.", "请选择你的性别。"],
     phoneSearchTitle: ["Phone number", "Namba ya simu", "Numéro de téléphone", "手机号码"],
     phoneSearching: ["Looking up this number…", "Inatafuta namba hii…", "Recherche du numéro…", "正在查找此号码…"],
-    phoneNotOnMilkyWay: ["No QUNDA account uses {q} yet. Invite them to join.", "Hakuna akaunti ya QUNDA yenye {q} bado. Mkaribishe ajiunge.", "Aucun compte QUNDA n’utilise {q}. Invitez cette personne.", "还没有 QUNDA 账户使用 {q}，邀请对方加入吧。"],
+    phoneNotOnQunda: ["No QUNDA account uses {q} yet. Invite them to join.", "Hakuna akaunti ya QUNDA yenye {q} bado. Mkaribishe ajiunge.", "Aucun compte QUNDA n’utilise {q}. Invitez cette personne.", "还没有 QUNDA 账户使用 {q}，邀请对方加入吧。"],
     phoneSearchFailed: ["The phone search is unavailable. Retry.", "Utafutaji wa namba haupatikani. Jaribu tena.", "Recherche par numéro indisponible. Réessayez.", "号码搜索不可用，请重试。"],
     phoneConnect: ["Connect", "Unganisha", "Se connecter", "关注"],
     phoneConnected: ["Connected", "Mmeunganishwa", "Connecté", "已关注"],

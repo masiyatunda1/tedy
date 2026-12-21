@@ -1,7 +1,7 @@
 {
-  "versionCode": 34,
-  "versionName": "34.0.0",
-  "url": "/milkyway/download/QUNDA-34.apk",
+  "versionCode": 35,
+  "versionName": "35.0.0",
+  "url": "/qunda/download/QUNDA-35.apk",
   "required": false,
-  "notes": "Rebuilt Capacitor Android app with canonical HTTPS loading and Back/Exit controls."
+  "notes": "Native QUNDA Android app."
 }

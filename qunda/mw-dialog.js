@@ -8,7 +8,7 @@
     search: ['Search…', 'Tafuta…', 'Rechercher…', '搜索…', 'بحث…', 'Pesquisar…', 'खोजें…', 'Suchen…'],
     empty: ['No matches', 'Hakuna kinacholingana', 'Aucun résultat', '没有匹配项', 'لا نتائج', 'Sem resultados', 'कोई परिणाम नहीं', 'Keine Treffer'],
     required: ['Please fill this in.', 'Tafadhali jaza hapa.', 'Veuillez remplir ce champ.', '请填写此项。', 'يرجى ملء هذا الحقل.', 'Preencha este campo.', 'कृपया इसे भरें।', 'Bitte ausfüllen.'],
-    notice: ['MilkyWay', 'MilkyWay', 'MilkyWay', 'MilkyWay', 'MilkyWay', 'MilkyWay', 'MilkyWay', 'MilkyWay'],
+    notice: ['QUNDA', 'QUNDA', 'QUNDA', 'QUNDA', 'QUNDA', 'QUNDA', 'QUNDA', 'QUNDA'],
   };
   const order = ['en', 'sw', 'fr', 'zh', 'ar', 'pt', 'hi', 'de'];
   const language = () => { try { return window.MilkyWayI18n?.language?.() || localStorage.getItem('mw_lang') || 'sw'; } catch { return 'sw'; } };

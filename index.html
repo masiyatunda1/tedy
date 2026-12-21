@@ -8,23 +8,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/site-appearance.js"></script>
-<meta name="description" content="Masiyatunda Co. Ltd — Global Technology &amp; Security Solutions.">
-<title>MASIYATUNDA | Global Technology &amp; Security Solutions</title>
+<meta name="description" content="QUNDA — FREEDOM. TRUTH. ONE VOICE.">
+<title>QUNDA — FREEDOM. TRUTH. ONE VOICE.</title>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#051329">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MASIYATUNDA">
-<meta property="og:title" content="MASIYATUNDA | Global Technology &amp; Security Solutions">
-<meta property="og:description" content="Masiyatunda Co. Ltd — Global Technology &amp; Security Solutions.">
-<meta property="og:image" content="https://www.masiyatunda.com/img/masiyatunda-logo-192.webp">
-<meta property="og:image:alt" content="Masiyatunda Co. Ltd">
+<meta property="og:site_name" content="QUNDA">
+<meta property="og:title" content="QUNDA — FREEDOM. TRUTH. ONE VOICE.">
+<meta property="og:description" content="Short videos and LIVE on QUNDA.">
+<meta property="og:image" content="https://www.masiyatunda.com/img/qunda-lockup.webp">
+<meta property="og:image:alt" content="QUNDA — FREEDOM. TRUTH. ONE VOICE.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MASIYATUNDA | Global Technology &amp; Security Solutions">
-<meta name="twitter:description" content="Masiyatunda Co. Ltd — Global Technology &amp; Security Solutions.">
-<meta name="twitter:image" content="https://www.masiyatunda.com/img/masiyatunda-logo-192.webp">
-<link rel="icon" type="image/webp" href="/img/masiyatunda-logo-192.webp" sizes="192x192">
-<link rel="shortcut icon" type="image/webp" href="/img/masiyatunda-logo-192.webp">
-<link rel="apple-touch-icon" href="/img/masiyatunda-logo-192.webp" sizes="192x192">
+<meta name="twitter:title" content="QUNDA — FREEDOM. TRUTH. ONE VOICE.">
+<meta name="twitter:description" content="Short videos and LIVE on QUNDA.">
+<meta name="twitter:image" content="https://www.masiyatunda.com/img/qunda-lockup.webp">
+<link rel="icon" type="image/webp" href="/img/qunda-icon.webp" sizes="192x192">
+<link rel="shortcut icon" type="image/webp" href="/img/qunda-icon.webp">
+<link rel="apple-touch-icon" href="/img/qunda-icon.webp" sizes="192x192">
 <meta property="og:url" content="https://www.masiyatunda.com/">
 <link rel="canonical" href="https://www.masiyatunda.com/">
 <script type="application/ld+json">{
@@ -347,8 +347,8 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 14px; 
 <header>
   <nav class="nav">
     <a class="brand" href="#home">
-      <img src="/img/masiyatunda-logo-96.webp" srcset="/img/masiyatunda-logo-96.webp 1x, /img/masiyatunda-logo-192.webp 2x" width="48" height="48" decoding="async" alt="Masiyatunda Logo">
-      <span>MASIYATUNDA CO. LTD</span>
+      <img src="/img/qunda-icon.webp" width="48" height="48" decoding="async" alt="QUNDA">
+      <span>QUNDA</span>
     </a>
     <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
       <span class="menu-icon" aria-hidden="true">☰</span>
@@ -356,7 +356,7 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 14px; 
     </button>
     <div class="tools">
       <a class="app-btn" id="appOpen" href="/qunda/" aria-label="Open QUNDA" title="Open QUNDA"><img src="/img/qunda-icon.webp" alt="QUNDA"><span class="app-label">QUNDA</span></a>
-      <a class="app-dl" id="appDownload" href="/qunda-apk.html" aria-label="Download QUNDA APK" title="Download QUNDA APK"><img src="/img/qunda-icon.webp" alt="" width="28" height="28"><span aria-hidden="true">↓</span><span>QUNDA APK</span></a>
+      <a class="app-dl" id="appDownload" href="https://github.com/masiyatunda1/tedy/releases/latest/download/QUNDA.apk" download="QUNDA.apk" aria-label="Download QUNDA APK" title="Download QUNDA APK"><img src="/img/qunda-icon.webp" alt="" width="28" height="28"><span aria-hidden="true">↓</span><span>QUNDA APK</span></a>
       <button class="admin-btn" id="adminOpen" type="button" aria-label="Open Masiyatunda Admin" data-i18n="adminBtn">Admin</button>
     </div>
     <ul class="links" id="navLinks" aria-label="More navigation">
@@ -632,7 +632,7 @@ function mediaNode(value, isVideo, className, width = 800) {
     node.decoding = 'async';
     node.alt = '';
     const source = safeMediaUrl(value) || new URL('placeholder.svg', location.origin).href;
-    node.src = safeMediaUrl((window.QundaMedia || window.MilkyWayMedia).image(source, width)) || source;
+    node.src = safeMediaUrl(window.QundaMedia.image(source, width)) || source;
   }
   return node;
 }

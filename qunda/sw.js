@@ -2,7 +2,7 @@
 // Precaches the new app shell (index.html + app/ modules) so startup never waits for the network; the feed itself
 // comes from IndexedDB (app/core/store.js). Other assets are cached on first use by the shared stale-while-revalidate rule.
 const CACHE='qunda-v273-brand';
-const SHELL=['./','./index.html','./manifest.json','./brand/qunda-icon.webp','./brand/qunda-lockup.webp','./brand-rebrand.js','./splash.css?v=4','./splash.js?v=4','./brand/milkyway-splash.webp','./brand/milkyway-watermark-galaxy.webp',
+const SHELL=['./','./index.html','./manifest.json','./brand/qunda-icon.webp','./brand/qunda-lockup.webp','./brand-rebrand.js','./splash.css?v=4','./splash.js?v=4',
   './app/app.css?v=45','./install-prompt.js','./app/main.js','./app/config.js',
   './app/core/auth-errors.js','./app/core/events.js','./app/core/ringtone.js','./app/core/sdk.js','./app/core/livekit-access.js','./app/core/net.js','./app/core/pending-email-otp.js','./app/core/store.js','./app/core/sync.js','./app/core/device.js','./app/core/media.js','./app/core/offline-images.js','./app/core/media-files.js','./app/core/storage-upload.js','./app/core/media-image.js','./app/core/media-worker.js','./app/core/media-optimizer.js','./app/core/post-download.js','./app/core/update-check.js','./app/core/i18n.js','./app/core/locales.js','./app/core/push.js','./app/core/notification-sound.js',
   './app/data/feed.js','./app/data/profiles.js','./app/data/public-posts.js','./app/data/usernames.js','./app/data/services.js','./app/data/follow-notifications.js','./app/data/comments.js','./app/data/live.js','./app/data/gifts.js','./app/data/chats.js','./app/data/messages.js','./app/data/groups.js','./app/data/chat-media.js','./app/data/presence.js','./app/data/promoted.js','./app/data/post-notifications.js',
@@ -12,8 +12,8 @@ const SHELL=['./','./index.html','./manifest.json','./brand/qunda-icon.webp','./
 // The test harness loads this file without importScripts, so caching is skipped there.
 if (typeof importScripts === 'function') importScripts('/sw-cache.js');
 if (self.MWCache) self.MWCache.install({
-  prefix: 'milkyway-',
-  version: CACHE.replace(/^milkyway-/, ''),
+  prefix: 'qunda-',
+  version: CACHE.replace(/^qunda-/, ''),
   directMedia: true,
   skipWaiting: true,
   startingHtml: '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUNDA</title>'
@@ -21,7 +21,7 @@ if (self.MWCache) self.MWCache.install({
     + '<main><h1 style="color:#d4af37;font-size:1.5rem;margin:0">QUNDA</h1><p>FREEDOM. TRUTH. ONE VOICE.</p><p>Reconnecting to the app...</p></main>'
     + '<script>(()=>{let d=2000;const go=()=>fetch(location.href,{cache:"no-store"}).then(()=>location.reload(),()=>{setTimeout(go,d);d=Math.min(d*2,30000)});'
     + 'addEventListener("online",()=>{d=2000;go()});setTimeout(go,d)})()</script></body></html>',
-  legacy: [key => ['milkyway-images', 'mw-media-v1', 'mw-feed-videos', 'mw-offline-videos', 'Offline videos'].includes(key)],
+  legacy: [key => ['mw-media-v1', 'mw-feed-videos', 'mw-offline-videos', 'Offline videos'].includes(key)],
   precache: SHELL,
   required: ['./', './index.html', './brand/qunda-icon.webp', './brand/qunda-lockup.webp', './splash.css?v=4', './splash.js?v=4', './app/app.css?v=45', './install-prompt.js', './app/main.js', './app/core/auth-errors.js', './app/core/events.js', './app/core/i18n.js', './app/core/store.js', './app/core/pending-email-otp.js', './app/core/offline-images.js', './app/data/feed.js', './app/data/profiles.js', './app/data/public-posts.js', './app/data/usernames.js', './app/ui/dom.js', './app/ui/playback.js', './app/ui/feed-view.js', './app/ui/discovery-view.js', './app/ui/inbox-view.js', './app/ui/watch-party.js', './app/ui/email-otp-sheet.js', './app/ui/forgot-password-sheet.js'],
   offlinePage: './index.html',
@@ -33,7 +33,7 @@ function showCall(data){
   const address=new URL(data.url,self.location.origin),match=CALL_HASH.exec(address.hash);
   if(!match||match[1].toLowerCase()!==String(call.id||'').toLowerCase()||!['ring','missed'].includes(call.kind))return Promise.resolve();
   return self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{
-    const visible=clients.filter(client=>client.visibilityState==='visible'&&new URL(client.url).pathname.startsWith('/milkyway/'));
+    const visible=clients.filter(client=>client.visibilityState==='visible'&&new URL(client.url).pathname.startsWith('/qunda/'));
     // An open app rings by itself; the push only nudges it to check straight away.
     if(call.kind==='ring'&&visible.length){visible.forEach(client=>client.postMessage({type:'mw-call-push',id:call.id,mode:call.mode,callType:call.callType,videoEnabled:call.videoEnabled,isVideo:call.isVideo}));return}
     const ring=call.kind==='ring';
@@ -48,7 +48,7 @@ self.addEventListener('push', event => {
   if (!data || typeof data.title !== 'string' || typeof data.body !== 'string' || typeof data.url !== 'string') return;
   let address;
   try { address = new URL(data.url, self.location.origin); } catch { return; }
-  if (address.origin !== self.location.origin || address.pathname !== '/milkyway/') return;
+  if (address.origin !== self.location.origin || address.pathname !== '/qunda/') return;
   if (data.call) { event.waitUntil(showCall(data)); return; }
   if (data.post && POST_ID.test(data.post.id || '')
     && address.searchParams.get('post') === data.post.id) {
@@ -87,15 +87,15 @@ self.addEventListener('push', event => {
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   let address;
-  try { address = new URL(event.notification.data?.url || '/milkyway/', self.location.origin); }
+  try { address = new URL(event.notification.data?.url || '/qunda/', self.location.origin); }
   catch { return; }
-  if (address.origin !== self.location.origin || address.pathname !== '/milkyway/') return;
+  if (address.origin !== self.location.origin || address.pathname !== '/qunda/') return;
   const call = event.notification.data?.call;
   if (call && CALL_HASH.test(address.hash)) {
     // Ringing: Answer / Decline / tap; missed: open the chats. "return" brings back an ongoing call.
     const action = call.kind === 'ring' ? (['answer', 'decline'].includes(event.action) ? event.action : 'open') : call.kind === 'active' ? 'return' : 'missed';
     event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async clients => {
-      const client = clients.find(item => new URL(item.url).pathname.startsWith('/milkyway/'));
+      const client = clients.find(item => new URL(item.url).pathname.startsWith('/qunda/'));
       if (client) { client.postMessage({ type: 'mw-call-action', id: call.id, action, mode: call.mode, callType: call.callType, videoEnabled: call.videoEnabled, isVideo: call.isVideo });await client.focus?.().catch(() => {}); }
       else {
         address.searchParams.set('do', action);
@@ -105,7 +105,7 @@ self.addEventListener('notificationclick', event => {
     return;
   }
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async clients => {
-    const client = clients.find(item => new URL(item.url).pathname.startsWith('/milkyway/'));
+    const client = clients.find(item => new URL(item.url).pathname.startsWith('/qunda/'));
     if (client) { client.postMessage({ type: 'mw-notification-click', url: address.href });await client.focus?.(); }
     else await self.clients.openWindow(address.href);
   }));
@@ -117,7 +117,7 @@ self.addEventListener('fetch', event => {
   let address;try{address=new URL(url)}catch{return}
   if(address.origin!==self.location.origin)return;
   // Locale catalogs are fetched only when needed and cached after first use for offline language support.
-  if (/\/milkyway\/locales\/(?:ar|pt|hi|de)(?:-extra)?\.js(?:\?|$)/i.test(url)) {
+  if (/\/qunda\/locales\/(?:ar|pt|hi|de)(?:-extra)?\.js(?:\?|$)/i.test(url)) {
     event.respondWith((async () => {
       const cache = await caches.open('mw-locale-catalogs-v1');
       try {

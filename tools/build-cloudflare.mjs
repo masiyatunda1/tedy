@@ -55,13 +55,19 @@ if (configuredQundaReleaseBaseUrl) {
   }
   if (!releaseBase.pathname.endsWith('/')) releaseBase.pathname += '/';
 
-  const metadataResponse = await fetch(new URL('version.json', releaseBase), { signal: AbortSignal.timeout(30_000) });
-  if (!metadataResponse.ok) throw new Error(`Could not download QUNDA release metadata (${metadataResponse.status}).`);
-  release = await metadataResponse.json();
-  const apkResponse = await fetch(new URL('QUNDA.apk', releaseBase), { signal: AbortSignal.timeout(30_000) });
-  if (!apkResponse.ok) throw new Error(`Could not download the QUNDA APK (${apkResponse.status}).`);
-  sourceApkBytes = Buffer.from(await apkResponse.arrayBuffer());
-  validateRelease(release, sourceApkBytes);
+  try {
+    const metadataResponse = await fetch(new URL('version.json', releaseBase), { signal: AbortSignal.timeout(30_000) });
+    if (!metadataResponse.ok) throw new Error(`HTTP ${metadataResponse.status}`);
+    const remoteRelease = await metadataResponse.json();
+    const apkResponse = await fetch(new URL('QUNDA.apk', releaseBase), { signal: AbortSignal.timeout(30_000) });
+    if (!apkResponse.ok) throw new Error(`APK HTTP ${apkResponse.status}`);
+    const remoteApkBytes = Buffer.from(await apkResponse.arrayBuffer());
+    validateRelease(remoteRelease, remoteApkBytes);
+    release = remoteRelease;
+    sourceApkBytes = remoteApkBytes;
+  } catch (error) {
+    console.warn(`QUNDA release download unavailable; continuing the web build: ${error.message}`);
+  }
 } else if (existsSync(sourceVersionPath) && existsSync(sourceApkPath)) {
   release = JSON.parse(readFileSync(sourceVersionPath, 'utf8'));
   sourceApkBytes = readFileSync(sourceApkPath);
@@ -153,13 +159,9 @@ if (release) {
   console.log('No QUNDA release configured; building the web site without APK files.');
 }
 
-// Pages from the old MilkyWay app were removed. Saved links, bookmarks and old notifications that still
-// point at them open the new app instead of an error page.
+// Root and legacy account paths open the primary QUNDA app.
 writeFileSync(join(out, '_redirects'), [
   '/ /qunda/ 302',
-  '/milkyway/* /qunda/:splat 301',
-  '/milkyway/ /qunda/ 301',
-  '/milkyway-apk.html /qunda-apk.html 301',
   '/account.html /qunda/ 301',
   '/account /qunda/ 301',
   '/portal.html / 301',

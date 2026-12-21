@@ -5,9 +5,8 @@ android/capacitor-web/
 *.aab
 *.jks
 *.keystore
-*.jks
-*.keystore
 keystore.properties
+keystore.properties.*
 *.p12
 *.pfx
 local.properties
@@ -15,6 +14,9 @@ android/capacitor/.gradle/
 android/capacitor/**/build/
 android/capacitor/app/google-services.json
 app/build/
+app/build/**
 build/
+**/build/
+.gradle/
 captures/
 .gradle/

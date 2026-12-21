@@ -113,7 +113,7 @@
     // Off the critical path: the channel and a silent re-registration (only when already granted).
     idle(async () => {
       try {
-        await push.createChannel({ id: 'milkyway_default', name: 'MilkyWay', description: 'Ujumbe, likes, maoni na taarifa za Admin', importance: 5, sound: 'default', vibration: true, visibility: 1 }).catch(() => {});
+        await push.createChannel({ id: 'qunda_default', name: 'QUNDA', description: 'Ujumbe, likes, maoni na taarifa za Admin', importance: 5, sound: 'default', vibration: true, visibility: 1 }).catch(() => {});
         if (await permission() === 'granted') await register();
       } catch {}
     });

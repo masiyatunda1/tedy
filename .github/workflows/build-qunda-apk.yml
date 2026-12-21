@@ -7,10 +7,12 @@ on:
         description: Android version code
         required: true
         type: string
+        default: "35"
       version_name:
         description: Android version name
         required: true
         type: string
+        default: "35.0.0"
 
 permissions:
   contents: write

@@ -1,10 +1,10 @@
 import { copyFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 
-const versionPath = 'milkyway/download/version.json';
+const versionPath = 'qunda/download/version.json';
 const metadata = JSON.parse(readFileSync(versionPath, 'utf8'));
 const versionCode = Number(process.env.ANDROID_RELEASE_VERSION_CODE);
 const versionName = process.env.ANDROID_RELEASE_VERSION_NAME;
-const releaseApk = 'android/capacitor/app/build/outputs/apk/release/app-release.apk';
+const releaseApk = 'app/build/outputs/apk/release/app-release.apk';
 
 if (!Number.isInteger(versionCode) || versionCode <= metadata.versionCode
   || typeof versionName !== 'string'
@@ -20,8 +20,8 @@ if (statSync(releaseApk).size < 1024 * 1024 || apkHeader[0] !== 0x50 || apkHeade
 
 metadata.versionCode = versionCode;
 metadata.versionName = versionName;
-metadata.url = `/milkyway/download/QUNDA-${versionCode}.apk`;
+metadata.url = `/qunda/download/QUNDA-${versionCode}.apk`;
 metadata.apk = metadata.url;
 metadata.notes = 'QUNDA Android release with canonical HTTPS loading and Back/Exit controls.';
-copyFileSync(releaseApk, 'milkyway/download/QUNDA.apk');
+copyFileSync(releaseApk, 'qunda/download/QUNDA.apk');
 writeFileSync(versionPath, `${JSON.stringify(metadata, null, 2)}\n`);

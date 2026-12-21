@@ -1,4 +1,4 @@
-// MilkyWay gift catalog: 100 gifts from 0.1 coin (TZS 100) to 100 coins (TZS 100,000), grouped into six categories.
+// QUNDA gift catalog: 100 gifts from 0.1 coin (TZS 100) to 100 coins (TZS 100,000), grouped into six categories.
 // Names, categories and descriptions are translated for every app language; gifts.js picks the user's language.
 // The server keeps the matching keys and prices in lib/coins.ts.
 window.MilkyWayGiftCatalog = (() => {

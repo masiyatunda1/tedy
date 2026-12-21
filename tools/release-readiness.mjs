@@ -18,7 +18,7 @@ for (const [label, args] of [
 }
 
 // Public client code must never embed a Supabase service-role key or private key.
-const scanRoots = ['index.html', 'admin.html', 'media.html', 'sanaa.html', 'careers.html', 'lib', 'milkyway'];
+const scanRoots = ['index.html', 'admin.html', 'media.html', 'sanaa.html', 'careers.html', 'lib', 'qunda'];
 const secretPatterns = [/service_role/i, /SUPABASE_SERVICE_ROLE_KEY/i, /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/];
 function walk(p) {
   if (!fs.existsSync(path.join(root, p))) return [];
@@ -53,7 +53,7 @@ else {
   else console.log(`PASS: QUNDA Android splash image is a recognizable WebP (${bytes.length} bytes)`);
 }
 
-const apk = path.join(root, 'milkyway/download/QUNDA.apk');
+const apk = path.join(root, 'qunda/download/QUNDA.apk');
 if (!fs.existsSync(apk)) issues.push('Downloadable QUNDA Android APK is missing.');
 else {
   const bytes = fs.readFileSync(apk);

@@ -1,12 +1,12 @@
 
 (() => {
-  // App-wide themes: Galaxy 3D Dynamic, Clean MilkyWay Galaxy, Clear Glass (light) and Sunlight (high-contrast for outdoor use).
+  // App-wide themes: Galaxy 3D Dynamic, Clean QUNDA Galaxy, Clear Glass (light) and Sunlight (high-contrast for outdoor use).
   // Clear Glass is the startup default because it is the fastest to paint; a theme picked in Appearance always wins.
   const themes = ['galaxy', 'milkyway', 'nebula', 'ocean', 'emerald', 'rose', 'light', 'sunlight'];
   const tones = { galaxy: 'dark', milkyway: 'dark', nebula: 'dark', ocean: 'dark', emerald: 'dark', rose: 'dark', light: 'light', sunlight: 'light' };
   const apply = () => {
     let saved = localStorage.getItem('mw_appearance');
-    // Aurora, Obsidian and Andromeda were removed; anyone who had picked one moves to Clean MilkyWay Galaxy.
+    // Aurora, Obsidian and Andromeda were removed; anyone who had picked one moves to Clean QUNDA Galaxy.
     if (['aurora', 'obsidian', 'andromeda'].includes(saved)) { saved = 'milkyway';localStorage.setItem('mw_appearance', saved); }
     const theme = themes.includes(saved) ? saved : 'light';
     // The selected MilkyWay theme owns the app palette. Light Glass stays light and airy

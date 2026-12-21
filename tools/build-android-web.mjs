@@ -1,7 +1,7 @@
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
-const source = path.resolve('milkyway');
+const source = path.resolve('qunda');
 const webDir = path.resolve('android/capacitor-web');
 const requiredFiles = [
   'index.html',
