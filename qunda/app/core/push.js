@@ -153,7 +153,7 @@ export function initPushNotifications() {
     push.addListener('registrationError', error => console.warn('[push] FCM registration failed.', error));
     push.addListener('pushNotificationActionPerformed', action => {
       const url = action?.notification?.data?.url;
-      if (typeof url === 'string' && url.startsWith('/qunda/')) location.href = url;
+      if (typeof url === 'string' && url.startsWith('/milkyway/')) location.href = url;
     });
   }
   document.addEventListener('click', event => {

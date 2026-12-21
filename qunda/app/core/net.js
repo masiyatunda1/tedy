@@ -134,7 +134,7 @@ function isPasswordRecoveryAppLink(address) {
     || hash.has('error_description');
   return address.protocol === 'https:'
     && address.hostname === 'www.masiyatunda.com'
-    && (address.pathname === '/qunda/' || address.pathname === '/qunda')
+    && (address.pathname === '/milkyway/' || address.pathname === '/milkyway')
     && isRecoveryCallback
     && hasCallbackData;
 }
@@ -364,19 +364,19 @@ export function supabase() {
 }
 
 export function passwordRecoveryRedirectTo() {
-  return new URL('/qunda/?flow=recovery', 'https://www.masiyatunda.com').href;
+  return new URL('/milkyway/?flow=recovery', 'https://www.masiyatunda.com').href;
 }
 
 export function authCallbackRedirectTo() {
   return nativeOAuthBridge()
     ? NATIVE_OAUTH_CALLBACK
-    : new URL('/qunda/', location.origin).href;
+    : new URL('/milkyway/', location.origin).href;
 }
 
 export async function beginGoogleOAuth() {
   const sb = await supabase();
   const bridge = nativeOAuthBridge();
-  const redirectTo = bridge ? NATIVE_OAUTH_CALLBACK : new URL('/qunda/', location.origin).href;
+  const redirectTo = bridge ? NATIVE_OAUTH_CALLBACK : new URL('/milkyway/', location.origin).href;
   console.info('[auth] Google OAuth starting', {
     platform: bridge ? 'android' : 'web',
     redirectTo,

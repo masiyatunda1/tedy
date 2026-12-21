@@ -485,7 +485,7 @@ function openNotificationUrl(value) {
   let target;
   try { target = new URL(value, location.href); }
   catch { return; }
-  if (target.origin !== location.origin || target.pathname !== '/qunda/') return;
+  if (target.origin !== location.origin || target.pathname !== '/milkyway/') return;
   const call = callLink(target.hash);
   if (call || target.hash.startsWith('#live')) {
     history.pushState(null, '', `${target.pathname}${target.search}${target.hash}`);

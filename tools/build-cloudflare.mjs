@@ -90,7 +90,7 @@ const filter = source => {
   return true;
 };
 
-for (const file of ['index.html', '404.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'site-appearance.css', 'site-appearance.js', 'masiyatunda-modern.css', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
+for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
   if (existsSync(join(root, file))) cpSync(join(root, file), join(out, file));
 }
 if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), join(out, '.well-known'), { recursive: true });
@@ -102,21 +102,13 @@ const appVersion = { buildId, updatedAt: new Date().toISOString() };
 writeFileSync(join(out, 'qunda', 'app', 'app-version.json'), `${JSON.stringify(appVersion, null, 2)}\n`);
 const workerPath = join(out, 'qunda', 'sw.js');
 const workerSource = readFileSync(workerPath, 'utf8');
-if (!workerSource.includes("const CACHE='qunda-v274-brand';")) {
+if (!workerSource.includes("const CACHE='qunda-v273-brand';")) {
   throw new Error('The QUNDA service worker cache version must be explicitly updated when the app shell changes.');
-}
-const rootWorkerSource = readFileSync(join(out, 'sw.js'), 'utf8');
-if (!rootWorkerSource.includes("version: 'v20'")) {
-  throw new Error('The root service worker cache version must be updated with the current site shell.');
-}
-const appIndexPath = join(out, 'qunda', 'index.html');
-const appIndexSource = readFileSync(appIndexPath, 'utf8');
-if (!appIndexSource.includes('href="app/app.css?v=46"')) {
-  throw new Error('The QUNDA app shell stylesheet and service worker versions are out of sync.');
 }
 
 {
-  const html = readFileSync(appIndexPath, 'utf8');
+  const appIndex = join(out, 'qunda', 'index.html');
+  const html = readFileSync(appIndex, 'utf8');
   const config = JSON.stringify(buildSupabaseUrl).replace(/</g, '\\u003c');
   const anonKey = JSON.stringify(configuredSupabaseAnonKey).replace(/</g, '\\u003c');
   const deployment = JSON.stringify(buildId).replace(/</g, '\\u003c');
@@ -128,7 +120,7 @@ if (!appIndexSource.includes('href="app/app.css?v=46"')) {
     ? `supabase:{...((window.MW_CONFIG||{}).supabase||{}),${supabaseOverrides.join(',')}},`
     : '';
   const injection = `<script>window.MW_CONFIG={...(window.MW_CONFIG||{}),deploymentId:${deployment},${supabaseConfig}};</script>\n`;
-  writeFileSync(appIndexPath, html.replace('<!-- Optional provider overrides', `${injection}<!-- Optional provider overrides`));
+  writeFileSync(appIndex, html.replace('<!-- Optional provider overrides', `${injection}<!-- Optional provider overrides`));
 }
 
 const apkPage = join(out, 'qunda-apk.html');
@@ -145,78 +137,37 @@ if (release) {
   if (outputApkSha256 !== sourceApkSha256) {
     throw new Error('Cloudflare output QUNDA APK does not match the release APK.');
   }
+  const apkPageHtml = apkPageSource
+    .replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":${JSON.stringify(release.versionName)}`)
+    .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, `$1${release.versionName} (version code ${release.versionCode})`);
+  writeFileSync(apkPage, apkPageHtml);
   const versionedApk = `QUNDA-${release.versionCode}.apk`;
   writeFileSync(join(downloads, versionedApk), sourceApkBytes);
   const versionedApkUrl = `/qunda/download/${versionedApk}`;
-  const stableApkUrl = '/qunda/download/QUNDA.apk';
-  writeFileSync(join(downloads, 'version.json'), `${JSON.stringify({
-    ...release,
-    url: versionedApkUrl,
-    apk: versionedApkUrl,
-    download_url: stableApkUrl,
-  }, null, 2)}\n`);
-  const publishedApkPage = apkPageSource
-    .replace(/("softwareVersion":\s*)"[^"]*"/, `$1${JSON.stringify(release.versionName)}`)
-    .replace(/("softwareVersion":\s*"[^"]*",)/, `$1\n    "downloadUrl": ${JSON.stringify(stableApkUrl)},`)
-    .replace('<p class="notice">The signed QUNDA APK has not been published yet.</p>',
-      `<a class="download" href="${stableApkUrl}" download="QUNDA.apk" type="application/vnd.android.package-archive">Download QUNDA APK</a>`)
-    .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, `$1${release.versionName} (version code ${release.versionCode})`);
-  if (!/"downloadUrl":\s*"\/qunda\/download\/QUNDA\.apk"/.test(publishedApkPage)
-    || !publishedApkPage.includes(`href="${stableApkUrl}"`)) {
-    throw new Error('The published QUNDA APK page does not link to the validated local release asset.');
-  }
-  writeFileSync(apkPage, publishedApkPage);
+  writeFileSync(join(downloads, 'version.json'), `${JSON.stringify({ ...release, url: versionedApkUrl, apk: versionedApkUrl }, null, 2)}\n`);
 } else {
-  if (/downloadUrl|releases\/latest\/download\/QUNDA\.apk|class="download"/.test(apkPageSource)) {
-    throw new Error('The unpublished QUNDA APK page still contains a download URL.');
-  }
+  const apkPageHtml = apkPageSource
+    .replace(/"softwareVersion":\s*"[^"]*"/, '"softwareVersion":"Not published"')
+    .replace(/<a class="download"[^>]*>[\s\S]*?<\/a>/, '<p class="notice">The signed QUNDA APK has not been published yet.</p>')
+    .replace(/(<strong>Latest version<\/strong><span>)[^<]*/, '$1Not published');
+  writeFileSync(apkPage, apkPageHtml);
+  const homePage = join(out, 'index.html');
+  writeFileSync(homePage, readFileSync(homePage, 'utf8').replace(
+    'href="/qunda/download/QUNDA.apk"',
+    'href="/qunda-apk.html"',
+  ));
   console.log('No QUNDA release configured; building the web site without APK files.');
 }
 
-const homePage = join(out, 'index.html');
-let homeHtml = readFileSync(homePage, 'utf8');
-let homeDownloadFound = false;
-homeHtml = homeHtml.replace(/<a class="app-dl" id="appDownload"[\s\S]*?<\/a>/, anchor => {
-  homeDownloadFound = true;
-  const href = release ? '/qunda/download/QUNDA.apk' : '/qunda-apk.html';
-  if (!/href="[^"]*"/.test(anchor)) throw new Error('The QUNDA APK toolbar link has no href attribute.');
-  let updated = anchor.replace(/href="[^"]*"/, `href="${href}"`).replace(/\sdownload="[^"]*"/, '');
-  if (!release) return updated;
-  updated = updated
-    .replace('aria-label="QUNDA APK availability"', 'aria-label="Download QUNDA APK"')
-    .replace('title="QUNDA APK availability"', 'title="Download QUNDA APK"');
-  return updated.replace('<a ', '<a download="QUNDA.apk" ');
-});
-if (!homeDownloadFound) throw new Error('The QUNDA APK toolbar link was not found in the root page.');
-if (!release && /id="appDownload"[^>]*download=/.test(homeHtml)) {
-  throw new Error('The unpublished QUNDA APK toolbar link must not download the informational page as an APK.');
-}
-writeFileSync(homePage, homeHtml);
-
-cpSync(join(root, '_redirects'), join(out, '_redirects'));
-const builtRedirects = readFileSync(join(out, '_redirects'), 'utf8');
-if (!/^\/ \/qunda\/ 200$/m.test(builtRedirects)) throw new Error('The root must be a 200 rewrite to /qunda/.');
-for (const legacyRule of [
-  '/milkyway-apk.html /qunda-apk.html 301',
-  '/milkyway/download/QUNDA.apk /qunda/download/QUNDA.apk 301',
-  '/milkyway/download/version.json /qunda/download/version.json 301',
-  '/milkyway / 301',
-  '/milkyway/ / 301',
-  '/milkyway/* / 301',
-]) {
-  if (!builtRedirects.split(/\r?\n/).includes(legacyRule)) {
-    throw new Error(`Missing legacy redirect rule: ${legacyRule}`);
-  }
-}
-if (!existsSync(join(out, '404.html'))) throw new Error('Cloudflare Pages requires a top-level 404.html to disable SPA fallback for missing assets.');
-const builtDownloads = join(out, 'qunda', 'download');
-if (release) {
-  if (!existsSync(join(builtDownloads, 'QUNDA.apk')) || !existsSync(join(builtDownloads, 'version.json'))) {
-    throw new Error('A configured QUNDA release must publish both the APK and version metadata.');
-  }
-} else if (existsSync(join(builtDownloads, 'QUNDA.apk')) || existsSync(join(builtDownloads, 'version.json'))) {
-  throw new Error('An unpublished QUNDA release must not leave HTML or stale APK metadata at download URLs.');
-}
+// Root and legacy account paths open the primary QUNDA app.
+writeFileSync(join(out, '_redirects'), [
+  '/ /qunda/ 302',
+  '/account.html /qunda/ 301',
+  '/account /qunda/ 301',
+  '/portal.html / 301',
+  '/portal / 301',
+  '',
+].join('\n'));
 
 // Same response headers server.js sets. LIVE needs the camera and microphone on this origin.
 writeFileSync(join(out, '_headers'), `/*

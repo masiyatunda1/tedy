@@ -7,7 +7,7 @@ const javaRoot = path.join(appRoot, 'src/main/java/com/masiyatunda/qunda');
 const legacyJavaRoot = path.join(appRoot, 'src/main/java/com/masiyatunda/milkyway');
 const buildFile = path.join(appRoot, 'build.gradle');
 const config = JSON.parse(readFileSync('capacitor.config.json', 'utf8'));
-const version = JSON.parse(readFileSync('qunda/download/version.json', 'utf8'));
+const version = JSON.parse(readFileSync('milkyway/download/version.json', 'utf8'));
 const configuredVersionCode = process.env.ANDROID_RELEASE_VERSION_CODE;
 const buildVersionCode = configuredVersionCode ? Number(configuredVersionCode) : version.versionCode;
 const buildVersionName = process.env.ANDROID_RELEASE_VERSION_NAME || version.versionName;
@@ -123,7 +123,7 @@ if (!/android\.permission\.INTERNET/.test(manifest)) {
 }
 if (!manifest.includes('android:autoVerify="true"')
   || !manifest.includes('android:host="www.masiyatunda.com"')
-  || !manifest.includes('android:pathPrefix="/qunda/"')) {
+  || !manifest.includes('android:pathPrefix="/milkyway/"')) {
   const appLinkFilter = `            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -131,7 +131,7 @@ if (!manifest.includes('android:autoVerify="true"')
                 <data
                     android:scheme="https"
                     android:host="www.masiyatunda.com"
-                    android:pathPrefix="/qunda/" />
+                    android:pathPrefix="/milkyway/" />
             </intent-filter>
 
 `;
