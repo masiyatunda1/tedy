@@ -90,7 +90,7 @@ app.use('/qunda', express.static(join(root, 'qunda'), { ...options, index: 'inde
 app.get('/milkyway-apk.html', (_request, response) => response.redirect(301, '/qunda-apk.html'));
 app.get(['/milkyway', '/milkyway/'], (_request, response) => response.redirect(301, '/'));
 app.get('/milkyway/*', (_request, response) => response.redirect(301, '/'));
-app.get('/', (_request, response) => response.redirect(301, '/qunda/'));
+app.get('/', (_request, response) => response.sendFile(join(root, 'qunda', 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
 
 app.use((_request, response) => response.status(404).type('text/plain').send('Not found'));
 
