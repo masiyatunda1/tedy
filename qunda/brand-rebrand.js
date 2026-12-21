@@ -1,7 +1,7 @@
 (() => {
   const nativeApp = typeof globalThis.Capacitor?.isNativePlatform === 'function'
     && globalThis.Capacitor.isNativePlatform();
-  if (!nativeApp && !location.pathname.startsWith('/milkyway/')) return;
+  if (!nativeApp && !location.pathname.startsWith('/qunda/')) return;
 
   const replaceBrandText = (value) => String(value)
     .replace(/Milky\s*Way|MilkyWay|M1Q/gi, 'QUNDA')

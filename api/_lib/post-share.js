@@ -4,7 +4,7 @@ const html = value => String(value ?? '').replace(/[&<>"']/g, character => ({
 
 const publicUrl = value => typeof value === 'string' && /^https:\/\//i.test(value) ? value : '';
 const postUrl = (origin, id) => new URL(`/share/${encodeURIComponent(id)}`, origin).href;
-const appUrl = (origin, id) => new URL(`/milkyway/?post=${encodeURIComponent(id)}`, origin).href;
+const appUrl = (origin, id) => new URL(`/qunda/?post=${encodeURIComponent(id)}`, origin).href;
 
 export async function postShareResponse(requestUrl, postId, userAgent = '') {
   const request = new URL(requestUrl);
@@ -46,7 +46,7 @@ export async function postShareResponse(requestUrl, postId, userAgent = '') {
     || (media?.type === 'video'
       ? publicUrl(media.url && /\/storage\/v1\/object\/public\//i.test(media.url) ? `${media.url.split(/[?#]/, 1)[0]}.poster.jpg` : '')
       : publicUrl(media?.url) || publicUrl(media?.items?.[0]))
-    || new URL('/milkyway/brand/milkyway-splash.webp', request.origin).href;
+    || new URL('/qunda/brand/qunda-lockup.webp', request.origin).href;
   const video = media?.type === 'video' ? publicUrl(media.url) : '';
   const tags = [
     '<!doctype html>',

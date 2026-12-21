@@ -87,7 +87,10 @@ app.use('/download', express.static(join(root, 'qunda', 'download'), { ...option
   if (/\.apk$/i.test(path)) for (const [name, value] of Object.entries(apkHeaders)) response.setHeader(name, value);
 } }));
 app.use('/qunda', express.static(join(root, 'qunda'), { ...options, index: 'index.html' }));
-app.get('/', (_request, response) => response.sendFile(join(root, 'qunda', 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }));
+app.get('/milkyway-apk.html', (_request, response) => response.redirect(301, '/qunda-apk.html'));
+app.get(['/milkyway', '/milkyway/'], (_request, response) => response.redirect(301, '/'));
+app.get('/milkyway/*', (_request, response) => response.redirect(301, '/'));
+app.get('/', (_request, response) => response.redirect(301, '/qunda/'));
 
 app.use((_request, response) => response.status(404).type('text/plain').send('Not found'));
 

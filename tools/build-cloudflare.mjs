@@ -90,7 +90,7 @@ const filter = source => {
   return true;
 };
 
-for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
+for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'site-appearance.css', 'site-appearance.js', 'masiyatunda-modern.css', 'placeholder.svg', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
   if (existsSync(join(root, file))) cpSync(join(root, file), join(out, file));
 }
 if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), join(out, '.well-known'), { recursive: true });
@@ -102,7 +102,7 @@ const appVersion = { buildId, updatedAt: new Date().toISOString() };
 writeFileSync(join(out, 'qunda', 'app', 'app-version.json'), `${JSON.stringify(appVersion, null, 2)}\n`);
 const workerPath = join(out, 'qunda', 'sw.js');
 const workerSource = readFileSync(workerPath, 'utf8');
-if (!workerSource.includes("const CACHE='qunda-v273-brand';")) {
+if (!workerSource.includes("const CACHE='qunda-v274-brand';")) {
   throw new Error('The QUNDA service worker cache version must be explicitly updated when the app shell changes.');
 }
 
@@ -159,15 +159,7 @@ if (release) {
   console.log('No QUNDA release configured; building the web site without APK files.');
 }
 
-// Root and legacy account paths open the primary QUNDA app.
-writeFileSync(join(out, '_redirects'), [
-  '/ /qunda/ 302',
-  '/account.html /qunda/ 301',
-  '/account /qunda/ 301',
-  '/portal.html / 301',
-  '/portal / 301',
-  '',
-].join('\n'));
+cpSync(join(root, '_redirects'), join(out, '_redirects'));
 
 // Same response headers server.js sets. LIVE needs the camera and microphone on this origin.
 writeFileSync(join(out, '_headers'), `/*
