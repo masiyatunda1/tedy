@@ -110,8 +110,7 @@
 
 .masiyatunda-main .menu,
 .masiyatunda-main .admin-btn,
-.masiyatunda-main .app-btn,
-.masiyatunda-main .app-dl {
+.masiyatunda-main .app-btn {
   min-height: 42px;
   padding: 8px 13px;
   border: 1px solid #52657b;
@@ -125,8 +124,7 @@
 }
 
 .masiyatunda-main .menu:hover,
-.masiyatunda-main .app-btn:hover,
-.masiyatunda-main .app-dl:hover {
+.masiyatunda-main .app-btn:hover {
   background: #243b56;
   border-color: #8ca2bc;
   color: #fff;
@@ -153,35 +151,11 @@
 
 .masiyatunda-main .hero {
   isolation: isolate;
-  min-height: min(790px, 88vh);
+  min-height: min(760px, 82svh);
   display: grid;
   align-items: center;
   overflow: hidden;
   background-color: #09172a;
-}
-
-.masiyatunda-main .hero-slides {
-  position: absolute;
-  inset: 0 !important;
-  z-index: 0;
-}
-
-.masiyatunda-main .hero-slides img,
-.masiyatunda-main .hero-slides img.solar-slide {
-  width: 100%;
-  height: 100%;
-  object-fit: cover !important;
-  object-position: center;
-}
-
-.masiyatunda-main .hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, rgba(4, 12, 23, .92) 0%, rgba(4, 12, 23, .78) 48%, rgba(4, 12, 23, .34) 100%),
-    linear-gradient(0deg, rgba(4, 12, 23, .70) 0%, rgba(4, 12, 23, .12) 65%, rgba(4, 12, 23, .35) 100%) !important;
-  backdrop-filter: none;
 }
 
 .masiyatunda-main .hero-content {
@@ -793,7 +767,7 @@
 
 @media (max-width: 900px) {
   .masiyatunda-main .nav { column-gap: 8px; }
-  .masiyatunda-main .hero { min-height: 700px; min-height: max(82vh, 620px); }
+  .masiyatunda-main .hero { min-height: min(680px, calc(100svh - 90px)); }
   .masiyatunda-main .hero-content { width: min(780px, calc(100% - 40px)); }
   .masiyatunda-admin-v3 .top { align-items: flex-start; }
   .masiyatunda-admin-v3 .dashboard-lower { grid-template-columns: 1fr; }
@@ -801,7 +775,7 @@
 
 @media (max-width: 700px) {
   .masiyatunda-main section { padding: 52px 18px; }
-  .masiyatunda-main .hero { min-height: max(78vh, 560px); }
+  .masiyatunda-main .hero { min-height: min(600px, calc(100svh - 80px)); }
   .masiyatunda-main .hero-content { padding: 52px 0; }
   .masiyatunda-main .hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.8rem); }
   .masiyatunda-main .grid,
@@ -855,8 +829,7 @@ html[data-mw-appearance] body.masiyatunda-main .primary-links a {
 }
 
 html[data-mw-appearance] body.masiyatunda-main .menu,
-html[data-mw-appearance] body.masiyatunda-main .app-btn,
-html[data-mw-appearance] body.masiyatunda-main .app-dl {
+html[data-mw-appearance] body.masiyatunda-main .app-btn {
   background: #172a42 !important;
   border-color: #52657b !important;
   color: #f7faff !important;
@@ -999,22 +972,6 @@ html[data-mw-appearance] body.masiyatunda-admin-v3 .mw-shared-language select {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-.masiyatunda-main .hero-overlay {
-  background:
-    linear-gradient(90deg, rgba(3, 10, 23, .95) 0%, rgba(3, 10, 23, .82) 52%, rgba(3, 10, 23, .48) 100%),
-    linear-gradient(0deg, rgba(3, 10, 23, .78) 0%, rgba(3, 10, 23, .18) 68%, rgba(3, 10, 23, .44) 100%) !important;
-}
-
-.masiyatunda-main .hero-content::before {
-  content: "";
-  position: absolute;
-  inset: 0 -36px;
-  z-index: -1;
-  border-radius: 20px;
-  background: linear-gradient(90deg, rgba(3, 10, 23, .66), rgba(3, 10, 23, .38) 76%, transparent);
-  pointer-events: none;
 }
 
 .masiyatunda-main .hero h1 {
@@ -1253,8 +1210,6 @@ body,
 }
 
 .masiyatunda-main .hero,
-.masiyatunda-main .hero-slides,
-.masiyatunda-main .hero-overlay,
 .masiyatunda-main .hero-content {
   max-width: 100%;
   overflow-x: hidden;
@@ -1263,18 +1218,6 @@ body,
 .masiyatunda-main .hero {
   z-index: 0;
   isolation: isolate;
-}
-
-.masiyatunda-main .hero-slides {
-  z-index: 0;
-  pointer-events: none;
-}
-
-.masiyatunda-main .hero-overlay {
-  z-index: 1;
-  background: rgba(3, 12, 28, 0.72) !important;
-  backdrop-filter: none;
-  pointer-events: none;
 }
 
 .masiyatunda-main .hero-content {
@@ -1300,7 +1243,6 @@ body,
 }
 
 .masiyatunda-main .tools .app-btn,
-.masiyatunda-main .tools .app-dl,
 .masiyatunda-main .tools .admin-btn {
   min-height: 38px;
   height: 38px;

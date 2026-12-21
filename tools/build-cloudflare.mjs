@@ -93,6 +93,16 @@ const filter = source => {
 for (const file of ['index.html', 'sw.js', 'sw-cache.js', 'manifest.webmanifest', 'placeholder.svg', 'masiyatunda-modern.css', 'site-appearance.css', 'site-appearance.js', 'careers.html', 'media.html', 'sanaa.html', 'admin.html', 'privacy.html', 'account-deletion.html', 'qunda-apk.html', 'robots.txt', 'sitemap.xml']) {
   if (existsSync(join(root, file))) cpSync(join(root, file), join(out, file));
 }
+for (const file of ['masiyatunda-modern.css', 'site-appearance.css', 'site-appearance.js']) {
+  if (!existsSync(join(out, file))) throw new Error(`The root website asset was not copied into the Cloudflare build: ${file}`);
+}
+const rootHomepage = readFileSync(join(out, 'index.html'), 'utf8');
+if (/<(?:link|script)\b[^>]*(?:href|src)=["']\/qunda\/[^"']+\.(?:css|js)(?:\?[^"']*)?["']/i.test(rootHomepage)) {
+  throw new Error('The root website must not load QUNDA application CSS or JavaScript.');
+}
+if ((rootHomepage.match(/<a\b[^>]*href=["']\/qunda\/["']/gi) || []).length !== 1) {
+  throw new Error('The root website must contain exactly one QUNDA app link.');
+}
 if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), join(out, '.well-known'), { recursive: true });
 for (const folder of ['img', 'slides', 'qunda']) {
   if (existsSync(join(root, folder))) cpSync(join(root, folder), join(out, folder), { recursive: true, filter });
