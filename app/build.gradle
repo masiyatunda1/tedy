@@ -10,7 +10,9 @@ if (keystorePropertiesFile.exists()) {
 
 def envOrProperty = { String name ->
     def value = System.getenv(name)
-    if (value != null && !value.trim().isEmpty()) return value.trim()
+    if (value != null && !value.trim().isEmpty()) {
+        return value.trim()
+    }
     def propertyValue = keystoreProperties[name]
     return propertyValue != null ? propertyValue.toString().trim() : null
 }
@@ -55,5 +57,8 @@ android {
 }
 
 dependencies {
-    implementation "androidx.appcompat:appcompat:1.7.1"
+    implementation("androidx.appcompat:appcompat:1.7.1") {
+        exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-jdk7"
+        exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-jdk8"
+    }
 }
