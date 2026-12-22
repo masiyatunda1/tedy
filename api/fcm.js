@@ -259,7 +259,7 @@ async function deliverPush(recipientId, notification, payload, ttl) {
 async function profileName(userId) {
   const response = await serviceRequest(`mw_profiles?id=eq.${userId}&select=display_name,username&limit=1`);
   const [profile] = await response.json();
-  return String(profile?.display_name || profile?.username || 'MilkyWay user').slice(0, 80);
+  return String(profile?.display_name || profile?.username || 'QUNDA user').slice(0, 80);
 }
 
 async function event(req, res) {
@@ -273,10 +273,10 @@ async function event(req, res) {
 
   if (type === 'post' && UUID.test(record.post_id || '') && UUID.test(record.recipient_id || '')) {
     recipientId = record.recipient_id;
-    const author = String(record.actor_name || 'MilkyWay').slice(0, 80);
+    const author = String(record.actor_name || 'QUNDA').slice(0, 80);
     const caption = String(record.caption || '').trim().slice(0, 140);
     notification = { title: `${author} published a new post`, body: caption || 'Tap to see the new post.' };
-    const url = `/milkyway/?post=${encodeURIComponent(record.post_id)}`;
+    const url = `/qunda/?post=${encodeURIComponent(record.post_id)}`;
     data = { url, kind: 'post', postId: record.post_id };
     web = { title: notification.title, body: notification.body, url, tag: `post:${record.post_id}`, post: { id: record.post_id } };
     ttl = 86400;
@@ -285,7 +285,7 @@ async function event(req, res) {
     recipientId = record.receiver_id;
     const sender = await profileName(record.sender_id);
     notification = { title: 'New message', body: `${sender} sent you a message.` };
-    const url = `/milkyway/?message=${encodeURIComponent(record.sender_id)}`;
+    const url = `/qunda/?message=${encodeURIComponent(record.sender_id)}`;
     data = { url, kind: 'message', peerId: record.sender_id };
     web = { title: notification.title, body: notification.body, url, tag: `message:${record.sender_id}`, message: { peerId: record.sender_id } };
     ttl = 3600;
@@ -294,7 +294,7 @@ async function event(req, res) {
     recipientId = record.recipient_id;
     const actor = String(record.actor_name || await profileName(record.actor_id)).slice(0, 80);
     notification = { title: 'New follower', body: `${actor} followed you.` };
-    const url = `/milkyway/?profile=${encodeURIComponent(record.actor_id)}`;
+    const url = `/qunda/?profile=${encodeURIComponent(record.actor_id)}`;
     data = { url, kind: 'follow', profileId: record.actor_id };
     web = { title: notification.title, body: notification.body, url, tag: `follow:${record.id || record.actor_id}`, profile: { id: record.actor_id } };
     ttl = 86400;
@@ -307,7 +307,7 @@ async function event(req, res) {
     const caller = await profileName(record.caller_id);
     const mode = record.offer?.callType === 'video' || record.offer?.mode === 'video' || record.offer?.videoEnabled === true || record.offer?.isVideo === true ? 'video' : 'audio';
     notification = { title: `Incoming ${mode} call`, body: `${caller} is calling you.` };
-    const url = `/milkyway/#call=${record.id}`;
+    const url = `/qunda/#call=${record.id}`;
     data = { url, kind: 'ring', callId: record.id, mode, callType: mode, videoEnabled: String(mode === 'video'), isVideo: String(mode === 'video') };
     web = {
       title: notification.title, body: notification.body, url, tag: `call:${record.id}`,

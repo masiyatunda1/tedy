@@ -18,7 +18,7 @@ export class DiscoveryView {
     this.posts = [];
     this.tab = 'all';
     this.heading = h('header', { class: 'explore-heading' },
-      h('div', {}, h('span', { class: 'explore-eyebrow' }, 'MILKYWAY'), h('h1', {}, t('explore'))));
+      h('div', {}, h('span', { class: 'explore-eyebrow' }, 'QUNDA'), h('h1', {}, t('explore'))));
     this.search = h('input', {
       class: 'field explore-search', type: 'search', placeholder: t('exploreSearch'),
       autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': t('exploreSearch'),

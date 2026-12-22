@@ -84,7 +84,7 @@ async function liveToken(req, res, body) {
     const sources = broadcasting ? (audio ? [MIC] : [CAMERA, MIC])
       : approvedGuest ? (audio ? (member.host_muted ? [] : [MIC]) : (member.host_muted ? [CAMERA] : [CAMERA, MIC]))
       : [];
-    const name = String(profile?.display_name || profile?.username || body.name || 'MilkyWay user').slice(0, 80);
+    const name = String(profile?.display_name || profile?.username || body.name || 'QUNDA user').slice(0, 80);
     const token = accessToken({
       identity: me, name, room, canPublish: sources.length > 0, sources, ttlSeconds: 60,
       metadata: JSON.stringify({ avatar: String(profile?.avatar_url || '').slice(0, 500) }),
@@ -121,7 +121,7 @@ async function callToken(req, res, body) {
     const [profile] = await ctx.rest(`mw_profiles?id=eq.${me}&select=display_name,username,avatar_url&limit=1`).catch(() => []) || [];
     const token = accessToken({
       identity: me, room, canPublish: true, sources: video ? [CAMERA, MIC] : [MIC], ttlSeconds: 60,
-      name: String(profile?.display_name || profile?.username || body.name || 'MilkyWay user').slice(0, 80),
+      name: String(profile?.display_name || profile?.username || body.name || 'QUNDA user').slice(0, 80),
       metadata: JSON.stringify({ avatar: String(profile?.avatar_url || '').slice(0, 500), callType, videoEnabled: video }),
     }, ctx.env);
     return res.status(200).json({ contractVersion: 2, token, serverUrl: livekitUrl(ctx.env), roomName: room, room, callType, videoEnabled: video, service: 'netlify' });

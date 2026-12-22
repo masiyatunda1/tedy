@@ -1,10 +1,10 @@
-// Masiyatunda site pages (home, media, Sanaa, careers, admin). MilkyWay has its own worker under /milkyway/.
+// Masiyatunda site pages (home, media, Sanaa, careers, admin). QUNDA app has its own worker under /qunda/.
 importScripts('/sw-cache.js');
 self.MWCache.install({
   prefix: 'masiyatunda-site-',
   version: 'v20',
   skipWaiting: true,
-  precache: ['/manifest.webmanifest', '/placeholder.svg', '/img/masiyatunda-logo-96.webp', '/img/masiyatunda-logo-192.webp', '/site-appearance.js', '/site-appearance.css', '/masiyatunda-modern.css', '/milkyway/media-images.js', '/milkyway/theme.css', '/milkyway/release.css', '/milkyway/themes.css?v=2', '/milkyway/mw-dialog.css', '/milkyway/live-themes.css?v=2', '/milkyway/mw-dialog.js'],
+  precache: ['/manifest.webmanifest', '/placeholder.svg', '/img/qunda-icon.webp', '/img/qunda-lockup.webp', '/site-appearance.js', '/site-appearance.css', '/masiyatunda-modern.css', '/qunda/media-images.js', '/qunda/theme.css', '/qunda/release.css', '/qunda/themes.css?v=2', '/qunda/mw-dialog.css', '/qunda/live-themes.css?v=2', '/qunda/mw-dialog.js'],
   // Keep the root shell network-first and leave the app's own service worker scopes alone.
   inScope: address => address.pathname !== '/'
     && address.pathname !== '/qunda'

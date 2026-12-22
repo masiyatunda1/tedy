@@ -4,7 +4,7 @@ const html = value => String(value ?? '').replace(/[&<>"']/g, character => ({
 
 const publicUrl = value => typeof value === 'string' && /^https:\/\//i.test(value) ? value : '';
 const postUrl = (origin, id) => new URL(`/share/${encodeURIComponent(id)}`, origin).href;
-const appUrl = (origin, id) => new URL(`/milkyway/?post=${encodeURIComponent(id)}`, origin).href;
+const appUrl = (origin, id) => new URL(`/qunda/?post=${encodeURIComponent(id)}`, origin).href;
 
 export async function postShareResponse(requestUrl, postId, userAgent = '') {
   const request = new URL(requestUrl);
@@ -37,16 +37,16 @@ export async function postShareResponse(requestUrl, postId, userAgent = '') {
   const id = post.id;
   const canonical = postUrl(request.origin, id);
   const destination = appUrl(request.origin, id);
-  const name = String(post.author?.name || 'MilkyWay').slice(0, 100);
+  const name = String(post.author?.name || 'QUNDA').slice(0, 100);
   const caption = String(post.caption || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-  const title = String(post.title || caption || `${name} on MilkyWay`).replace(/\s+/g, ' ').trim().slice(0, 160);
-  const description = caption || `A post by ${name} on MilkyWay.`;
+  const title = String(post.title || caption || `${name} on QUNDA`).replace(/\s+/g, ' ').trim().slice(0, 160);
+  const description = caption || `A post by ${name} on QUNDA.`;
   const media = post.media;
   const image = publicUrl(media?.previewItems?.[0])
     || (media?.type === 'video'
       ? publicUrl(media.url && /\/storage\/v1\/object\/public\//i.test(media.url) ? `${media.url.split(/[?#]/, 1)[0]}.poster.jpg` : '')
       : publicUrl(media?.url) || publicUrl(media?.items?.[0]))
-    || new URL('/milkyway/brand/milkyway-splash.webp', request.origin).href;
+    || new URL('/qunda/brand/qunda-lockup.webp', request.origin).href;
   const video = media?.type === 'video' ? publicUrl(media.url) : '';
   const tags = [
     '<!doctype html>',
@@ -73,9 +73,9 @@ export async function postShareResponse(requestUrl, postId, userAgent = '') {
     html(description),
     `</p><img src="${html(image)}" alt="${html(title)}" style="max-width:100%;height:auto"><p>Shared by `,
     html(name),
-    ' on MilkyWay.</p><p><a href="',
+    ' on QUNDA.</p><p><a href="',
     html(destination),
-    '">Open this post in MilkyWay</a></p></main></body></html>',
+    '">Open this post in QUNDA</a></p></main></body></html>',
   ];
   return new Response(tags.join(''), {
     status: 200,

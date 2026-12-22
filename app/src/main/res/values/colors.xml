@@ -2,4 +2,5 @@
 <resources>
     <color name="qunda_background">#05061A</color>
     <color name="qunda_gold">#D4AF37</color>
+    <color name="ic_launcher_background">#05061A</color>
 </resources>

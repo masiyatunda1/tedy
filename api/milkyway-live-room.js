@@ -65,7 +65,7 @@ async function whoAmI(ctx) {
   const cached = profiles.get(ctx.user.id);
   if (cached && Date.now() - cached.at < 60000) return cached.value;
   const [row] = await ctx.rest(`mw_profiles?id=eq.${ctx.user.id}&select=display_name,username,avatar_url&limit=1`).catch(() => []) || [];
-  const value = { name: String(row?.display_name || row?.username || ctx.user.user_metadata?.name || 'MilkyWay user').slice(0, 80), avatar: String(row?.avatar_url || '').slice(0, 500) };
+  const value = { name: String(row?.display_name || row?.username || ctx.user.user_metadata?.name || 'QUNDA user').slice(0, 80), avatar: String(row?.avatar_url || '').slice(0, 500) };
   profiles.set(ctx.user.id, { at: Date.now(), value });
   if (profiles.size > 1000) profiles.delete(profiles.keys().next().value);
   return value;

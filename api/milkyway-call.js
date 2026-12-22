@@ -32,7 +32,7 @@ async function access(ctx, call, name) {
   try { [profile] = await ctx.rest(`mw_profiles?id=eq.${ctx.user.id}&select=display_name,username,avatar_url&limit=1`) || []; } catch {}
   const token = accessToken({
     identity: ctx.user.id, room: roomName, canPublish: true, sources: videoEnabled ? [CAMERA, MIC] : [MIC], ttlSeconds: 60,
-    name: String(name || profile?.display_name || profile?.username || 'MilkyWay user').slice(0, 80),
+    name: String(name || profile?.display_name || profile?.username || 'QUNDA user').slice(0, 80),
     metadata: JSON.stringify({ avatar: String(profile?.avatar_url || '').slice(0, 500), callType, mode: callType, videoEnabled, isVideo: videoEnabled }),
   }, ctx.env);
   return { token, serverUrl: livekitUrl(ctx.env), roomName, identity: ctx.user.id, mode: callType, callType, videoEnabled, isVideo: videoEnabled };

@@ -162,7 +162,7 @@ export async function retryRoomCleanups(ctx, limit = 1) {
 export function accessToken({ identity, name = '', metadata = '', room, canPublish = false, sources = [], ttlSeconds = 60 }, environment = null) {
   const now = Math.floor(Date.now() / 1000);
   return sign({
-    iss: env('LIVEKIT_API_KEY', environment), sub: identity, name: String(name || 'MilkyWay user').slice(0, 80), metadata, jti: randomUUID(),
+    iss: env('LIVEKIT_API_KEY', environment), sub: identity, name: String(name || 'QUNDA user').slice(0, 80), metadata, jti: randomUUID(),
     nbf: now - 5, exp: now + ttlSeconds,
     video: {
       room, roomJoin: true, canSubscribe: true, canPublishData: true, canPublish,

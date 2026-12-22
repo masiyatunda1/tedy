@@ -22,7 +22,7 @@ window.MilkyWayGiftCatalog = (() => {
       about: ['Luxury cars, jewels and VIP style', 'Magari ya kifahari, vito na mtindo wa VIP', 'Voitures de luxe, bijoux et style VIP', '豪车、珠宝与贵宾风范', 'سيارات فاخرة ومجوهرات وأسلوب كبار الشخصيات', 'Carros de luxo, joias e estilo VIP', 'लग्ज़री कारें, गहने और वीआईपी अंदाज़', 'Luxusautos, Juwelen und VIP-Stil'] },
     { key: 'galaxy', from: 76, to: 100, icon: '👑',
       name: ['Galaxy legends', 'Hadithi za galaksi', 'Légendes de la galaxie', '银河传奇', 'أساطير المجرة', 'Lendas da galáxia', 'आकाशगंगा की किंवदंतियाँ', 'Galaxie-Legenden'],
-      about: ['Out-of-this-world gifts, up to the MilkyWay Crown', 'Zawadi za angani, hadi Taji ya MilkyWay', 'Des cadeaux hors du commun, jusqu’à la Couronne MilkyWay', '超凡礼物，直至 MilkyWay 王冠', 'هدايا من عالم آخر حتى تاج MilkyWay', 'Presentes fora deste mundo, até a Coroa MilkyWay', 'अलौकिक तोहफ़े, MilkyWay ताज तक', 'Geschenke nicht von dieser Welt, bis zur MilkyWay-Krone'] },
+      about: ['Out-of-this-world gifts, up to the QUNDA Crown', 'Zawadi za angani, hadi Taji ya QUNDA', 'Des cadeaux hors du commun, jusqu’à la Couronne QUNDA', '超凡礼物，直至 QUNDA 王冠', 'هدايا من عالم آخر حتى تاج QUNDA', 'Presentes fora deste mundo, até a Coroa QUNDA', 'अलौकिक तोहफ़े, QUNDA ताज तक', 'Geschenke nicht von dieser Welt, bis zur QUNDA-Krone'] },
   ];
 
   // [key, coins, emoji, names, descriptions], cheapest first. 1 coin = TZS 1,000, so 0.1 coin is TZS 100.
@@ -212,7 +212,7 @@ window.MilkyWayGiftCatalog = (() => {
     ['farasi-wa-nyota', 88, '🦄', ['Star unicorn', 'Farasi wa nyota', 'Licorne étoilée', '星辰独角兽', 'وحيد القرن النجمي', 'Unicórnio estelar', 'सितारों का यूनिकॉर्न', 'Sternen-Einhorn'],
       ['One of a kind', 'Wa kipekee kabisa', 'Unique en son genre', '独一无二', 'فريد من نوعه', 'Único no mundo', 'अपनी तरह का अकेला', 'Einzigartig']],
     ['ngao-ya-galaxy', 89, '🛡️', ['Galaxy shield', 'Ngao ya Galaksi', 'Bouclier galactique', '银河盾牌', 'درع المجرة', 'Escudo galáctico', 'आकाशगंगा ढाल', 'Galaxie-Schild'],
-      ['Protector of the MilkyWay', 'Mlinzi wa MilkyWay', 'Protecteur de la MilkyWay', 'MilkyWay 的守护者', 'حامي MilkyWay', 'Protetor da MilkyWay', 'MilkyWay का रक्षक', 'Beschützer der MilkyWay']],
+      ['Protector of QUNDA', 'Mlinzi wa QUNDA', 'Protecteur de QUNDA', 'QUNDA 的守护者', 'حامي QUNDA', 'Protetor da QUNDA', 'QUNDA का रक्षक', 'Beschützer von QUNDA']],
     ['joka-la-anga', 90, '🐉', ['Sky dragon', 'Joka la anga', 'Dragon céleste', '天空巨龙', 'تنين السماء', 'Dragão celeste', 'आकाशीय ड्रैगन', 'Himmelsdrache'],
       ['Legendary power', 'Nguvu ya hadithi', 'Une puissance légendaire', '传奇之力', 'قوة أسطورية', 'Poder lendário', 'पौराणिक शक्ति', 'Legendäre Kraft']],
     ['wingu-la-nyota', 91, '💫', ['Nebula', 'Wingu la nyota', 'Nébuleuse', '星云', 'سديم', 'Nebulosa', 'नीहारिका', 'Nebel'],
@@ -225,14 +225,14 @@ window.MilkyWayGiftCatalog = (() => {
       ['A palace among the stars', 'Kasri katikati ya nyota', 'Un palais parmi les étoiles', '群星中的宫殿', 'قصر بين النجوم', 'Um palácio entre as estrelas', 'तारों के बीच एक महल', 'Ein Palast zwischen den Sternen']],
     ['fataki-za-galaksi', 95, '🎆', ['Galaxy fireworks', 'Fataki za galaksi', 'Feu d’artifice galactique', '银河烟花', 'ألعاب نارية مجرية', 'Fogos galácticos', 'आकाशगंगा आतिशबाज़ी', 'Galaxie-Feuerwerk'],
       ['Light up the whole sky', 'Angaza anga lote', 'Illuminez tout le ciel', '点亮整片天空', 'أضئ السماء كلها', 'Ilumine o céu inteiro', 'पूरा आसमान रोशन करें', 'Den ganzen Himmel erleuchten']],
-    ['galaksi', 96, '🌌', ['MilkyWay galaxy', 'Galaksi ya MilkyWay', 'Galaxie MilkyWay', 'MilkyWay 银河', 'مجرة MilkyWay', 'Galáxia MilkyWay', 'MilkyWay आकाशगंगा', 'MilkyWay-Galaxie'],
+    ['galaksi', 96, '🌌', ['QUNDA galaxy', 'Galaksi ya QUNDA', 'Galaxie QUNDA', 'QUNDA 银河', 'مجرة QUNDA', 'Galáxia QUNDA', 'QUNDA आकाशगंगा', 'QUNDA-Galaxie'],
       ['Billions of stars to give', 'Mabilioni ya nyota kama zawadi', 'Des milliards d’étoiles à offrir', '亿万繁星，全都献给你', 'مليارات النجوم هدية', 'Bilhões de estrelas de presente', 'तोहफ़े में अरबों तारे', 'Milliarden Sterne als Geschenk']],
     ['moyo-wa-galaksi', 97, '💜', ['Galaxy heart', 'Moyo wa galaksi', 'Cœur galactique', '银河之心', 'قلب المجرة', 'Coração galáctico', 'आकाशगंगा का दिल', 'Galaxie-Herz'],
       ['Love as big as the universe', 'Upendo mkubwa kama ulimwengu', 'Un amour grand comme l’univers', '像宇宙一样大的爱', 'حب بحجم الكون', 'Amor do tamanho do universo', 'ब्रह्मांड जितना बड़ा प्यार', 'Liebe so groß wie das Universum']],
     ['kito-cha-galaksi', 98, '💠', ['Galaxy jewel', 'Kito cha galaksi', 'Joyau galactique', '银河宝石', 'جوهرة المجرة', 'Joia galáctica', 'आकाशगंगा रत्न', 'Galaxie-Juwel'],
       ['The rarest treasure in space', 'Hazina adimu kuliko zote angani', 'Le trésor le plus rare de l’espace', '太空中最稀有的宝藏', 'أندر كنز في الفضاء', 'O tesouro mais raro do espaço', 'अंतरिक्ष का सबसे दुर्लभ खज़ाना', 'Der seltenste Schatz im All']],
-    ['taji-ya-milkyway', 100, '👑', ['MilkyWay Crown', 'Taji ya MilkyWay', 'Couronne MilkyWay', 'MilkyWay 王冠', 'تاج MilkyWay', 'Coroa MilkyWay', 'MilkyWay ताज', 'MilkyWay-Krone'],
-      ['The ultimate honour on MilkyWay', 'Heshima ya juu kabisa ndani ya MilkyWay', 'L’honneur suprême sur MilkyWay', 'MilkyWay 的至高荣耀', 'أعلى تكريم في MilkyWay', 'A honra máxima na MilkyWay', 'MilkyWay का सर्वोच्च सम्मान', 'Die höchste Ehre auf MilkyWay']],
+    ['taji-ya-milkyway', 100, '👑', ['QUNDA Crown', 'Taji ya QUNDA', 'Couronne QUNDA', 'QUNDA 王冠', 'تاج QUNDA', 'Coroa QUNDA', 'QUNDA ताज', 'QUNDA-Krone'],
+      ['The ultimate honour on QUNDA', 'Heshima ya juu kabisa ndani ya QUNDA', 'L’honneur suprême sur QUNDA', 'QUNDA 的至高荣耀', 'أعلى تكريم في QUNDA', 'A honra máxima na QUNDA', 'QUNDA का सर्वोच्च सम्मान', 'Die höchste Ehre auf QUNDA']],
   ];
 
   // Celebration size follows the price: small bursts for everyday gifts, the biggest for luxury and galaxy gifts.

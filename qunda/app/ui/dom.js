@@ -130,7 +130,7 @@ export class WaitIndicator {
 
 /** Universal QUNDA watermark: a semi-transparent brand mark laid over posts, videos, audio and LIVE views.
  *  It is a display overlay only; uploaded originals are never modified. */
-export const BRAND_MARK_SRC = new URL('../../brand/milkyway-watermark-galaxy.webp', import.meta.url).href;
+export const BRAND_MARK_SRC = new URL('../../brand/qunda-icon.webp', import.meta.url).href;
 export const brandMark = (variant = 'post') => h('img', { class: `mw-mark mw-mark--${variant}`, src: BRAND_MARK_SRC, alt: '', 'aria-hidden': 'true', draggable: 'false', decoding: 'async', loading: 'eager' });
 
 const svg = path => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;

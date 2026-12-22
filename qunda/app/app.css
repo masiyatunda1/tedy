@@ -218,7 +218,7 @@ html[data-view="walkie"] .topbar { display: none; }
   .install-guide { align-items: center; padding: 20px; }
   .install-guide-sheet { border-bottom: 1px solid rgba(190,174,255,.24); border-radius: 22px; }
 }
-/* ---- Milky Way atmosphere & watermark ------------------------------------------------------------------------ */
+/* ---- QUNDA atmosphere & watermark ------------------------------------------------------------------------ */
 .cosmos-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     url("../galaxy-starfield.svg") 0 0 / 480px 560px repeat,
@@ -226,7 +226,7 @@ html[data-view="walkie"] .topbar { display: none; }
     radial-gradient(55% 35% at 85% 70%, rgba(61,139,255,.18), transparent 70%),
     radial-gradient(120% 30% at 50% 50%, rgba(255,231,163,.05), transparent 70%); }
 /* Signature wordmark resting in the background, above the nav */
-.cosmos-bg::after { content: "Milky Way"; position: absolute; left: 0; right: 0; bottom: calc(var(--nav-h) + 22px); text-align: center;
+.cosmos-bg::after { content: "QUNDA"; position: absolute; left: 0; right: 0; bottom: calc(var(--nav-h) + 22px); text-align: center;
   font: italic 400 clamp(26px, 8vw, 40px)/1 Georgia, "Times New Roman", serif; letter-spacing: .14em; color: rgba(214, 200, 255, .1);
   text-shadow: 0 0 24px rgba(155, 92, 255, .25); }
 .brand-mark { position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 3px); transform: translateX(-50%); pointer-events: none;
@@ -237,12 +237,12 @@ html[data-view="walkie"] .topbar { display: none; }
 /* Faint watermark in empty, loading and sheet spaces */
 .sheet { isolation: isolate; }
 .empty-card::before, .live-empty::before { content: ""; display: block; width: 74px; aspect-ratio: 1; margin: 0 auto 4px;
-  background: url("../brand/milkyway-watermark-galaxy.webp") center / contain no-repeat; opacity: .5; filter: drop-shadow(0 0 14px rgba(155,92,255,.45)); }
+  background: url("../brand/qunda-icon.webp") center / contain no-repeat; opacity: .5; filter: drop-shadow(0 0 14px rgba(155,92,255,.45)); }
 .live-empty { align-content: center; justify-items: center; gap: 10px; display: grid; }
 .sheet::after { content: ""; position: absolute; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 64px; aspect-ratio: 1; z-index: -1; pointer-events: none;
-  background: url("../brand/milkyway-watermark-galaxy.webp") center / contain no-repeat; opacity: .06; }
+  background: url("../brand/qunda-icon.webp") center / contain no-repeat; opacity: .06; }
 
-/* Universal MilkyWay watermark on every post, video, audio and LIVE view (display overlay; originals stay untouched). */
+/* Universal QUNDA watermark on every post, video, audio and LIVE view (display overlay; originals stay untouched). */
 .mw-mark { position: absolute; z-index: 2; width: clamp(46px, 15vw, 64px); aspect-ratio: 1; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none;
   opacity: .55; filter: drop-shadow(0 1px 3px rgba(0, 10, 40, .55)); }
 .mw-mark--post { left: 12px; top: calc(var(--top-h) + 10px); }
@@ -2786,7 +2786,7 @@ html[data-device="desktop"] .bottombar {
   box-shadow: 8px 0 36px rgba(0,0,0,.24);
 }
 html[data-device="desktop"] .bottombar::before {
-  content: "MILKYWAY";
+  content: "QUNDA";
   display: flex;
   align-items: center;
   padding: 0 14px;

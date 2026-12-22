@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 
-const BRAND_MARK_SRC = new URL('../../brand/milkyway-watermark-galaxy.webp', import.meta.url).href;
+const BRAND_MARK_SRC = new URL('../../brand/qunda-icon.webp', import.meta.url).href;
 
 const VIDEO_WATERMARK_MAX_BYTES = 60 * 1024 * 1024;
 const VIDEO_WATERMARK_MAX_SECONDS = 180;
@@ -38,7 +38,7 @@ function mimeTypeForUrl(url, kind) {
 }
 
 function mediaFilename(url, blob, kind, postId) {
-  return `MilkyWay-${String(postId || 'Orbit-post').replace(/[^a-z0-9_-]/gi, '').slice(0, 60) || 'Orbit-post'}.${extensionFor(url, blob, kind)}`;
+  return `QUNDA-${String(postId || 'Orbit-post').replace(/[^a-z0-9_-]/gi, '').slice(0, 60) || 'Orbit-post'}.${extensionFor(url, blob, kind)}`;
 }
 
 function saveBlob(blob, filename) {
@@ -203,7 +203,7 @@ function loadImage(src) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error('Could not load the MilkyWay watermark.'));
+    image.onerror = () => reject(new Error('Could not load the QUNDA watermark.'));
     image.src = src;
   });
 }
@@ -371,7 +371,7 @@ async function watermarkVideo(blob, onProgress, audioContext, audioReady) {
   }
 }
 
-/** Downloads an Orbit image/video with progress and a best-effort embedded MilkyWay watermark. */
+/** Downloads an Orbit image/video with progress and a best-effort embedded QUNDA watermark. */
 export async function downloadPostMedia({ url, postId, kind, onProgress } = {}) {
   if (!url || !['image', 'video'].includes(kind)) throw new Error('This post has no downloadable media.');
   let address;

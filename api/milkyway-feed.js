@@ -165,7 +165,7 @@ async function page({ ctx, query }) {
       id: row.id,
       author: {
         id: String(row.author_id),
-        name: profile?.display_name || row.author_name || 'MilkyWay',
+        name: profile?.display_name || row.author_name || 'QUNDA',
         username: profile?.username || '',
         avatar: profile?.avatar_url || '',
       },
@@ -229,7 +229,7 @@ async function sharedPost({ ctx, query }) {
       title: typeof row.title === 'string' ? row.title : '',
       author: {
         id: authorId,
-        name: profile?.display_name || row.author_name || 'MilkyWay',
+        name: profile?.display_name || row.author_name || 'QUNDA',
         username: profile?.username || '',
         avatar: profile?.avatar_url || '',
       },

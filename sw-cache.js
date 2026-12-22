@@ -231,7 +231,7 @@
       if (request.mode !== 'navigate' && ['no-store', 'reload', 'no-cache'].includes(request.cache)) return;
       const address = new URL(request.url);
       const shellImage = address.origin === self.location.origin
-        && /^\/milkyway\/(?:brand\/|icon-\d+\.png$|favicon\.ico$)/i.test(address.pathname);
+        && /^\/(?:qunda|milkyway)\/(?:brand\/|icon-\d+\.png$|favicon\.ico$)/i.test(address.pathname);
       const publicSupabaseImage = address.hostname.endsWith('.supabase.co')
         && address.pathname.startsWith('/storage/v1/object/public/')
         && (request.destination === 'image' || /\.(?:jpe?g|png|webp|gif|avif)$/i.test(address.pathname));
