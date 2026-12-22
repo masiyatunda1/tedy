@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const APK_PUBLISHED = true;
+    const APK_DOWNLOAD_URL = "PASTE_DIRECT_APK_URL_HERE";
+    const APK_VERSION = "1.0.0";
+    const APK_PACKAGE = "com.masiyatunda.qunda";
+  </script>
   <script src="/site-appearance.js"></script>
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#051329">
@@ -24,6 +30,7 @@
   <style>
     :root { color-scheme: dark; --navy:#051329; --gold:#d4af37; --cyan:#00d2ff; --text:#f4f7fc; --muted:#b7c3d6; }
     * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
     body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:radial-gradient(ellipse at top,#0b3b80 0,var(--navy) 62%); color:var(--text); font:16px/1.6 "Segoe UI",Arial,sans-serif; }
     main { width:min(720px,100%); padding:clamp(24px,6vw,48px); border:1px solid rgba(212,175,55,.55); border-radius:20px; background:rgba(3,10,23,.88); box-shadow:0 20px 60px #0006; }
     .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:800; }
@@ -71,11 +78,12 @@
     <p class="eyebrow">Official Android download</p>
     <h1>Download the QUNDA APK</h1>
     <p class="intro">Get the official QUNDA app for Android.</p>
-    <p class="notice" id="apkStatus" role="status">The QUNDA APK is not currently published for direct download. You can <a href="/qunda/">open QUNDA in your browser</a>.</p>
+    <a class="download" id="apkDownload" href="" download="QUNDA.apk" type="application/vnd.android.package-archive" hidden>Download APK</a>
+    <p class="notice" id="apkStatus" role="status"><span id="apkUnavailableMessage">The QUNDA APK is not currently published for direct download.</span> <a href="/qunda/">Open QUNDA in browser</a>.</p>
     <div class="details" aria-label="Release details">
-      <div class="detail"><strong>Latest version</strong><span>Not published</span></div>
+      <div class="detail"><strong>Latest version</strong><span id="apkVersion">Not published</span></div>
       <div class="detail"><strong>Platform</strong><span>Android</span></div>
-      <div class="detail"><strong>Package</strong><span>com.masiyatunda.qunda</span></div>
+      <div class="detail"><strong>Package</strong><span id="apkPackage">com.masiyatunda.qunda</span></div>
     </div>
     <h2>Install on Android</h2>
     <ol>
@@ -89,5 +97,23 @@
       <a href="/">QUNDA home</a>
     </footer>
   </main>
+  <script>
+    const apkDownloadAvailable = APK_PUBLISHED && APK_DOWNLOAD_URL.trim() !== "";
+    const apkDownloadButton = document.getElementById("apkDownload");
+    const apkUnavailableMessage = document.getElementById("apkUnavailableMessage");
+
+    if (apkDownloadAvailable) {
+      apkDownloadButton.href = APK_DOWNLOAD_URL.trim();
+      apkDownloadButton.hidden = false;
+      document.getElementById("apkVersion").textContent = APK_VERSION;
+      document.getElementById("apkPackage").textContent = APK_PACKAGE;
+      apkUnavailableMessage.hidden = true;
+    }
+
+    const applicationMetadata = document.querySelector('script[type="application/ld+json"]');
+    const applicationData = JSON.parse(applicationMetadata.textContent);
+    applicationData.softwareVersion = apkDownloadAvailable ? APK_VERSION : "Not published";
+    applicationMetadata.textContent = JSON.stringify(applicationData);
+  </script>
 </body>
 </html>
