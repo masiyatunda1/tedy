@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    const APK_PUBLISHED = true;
     const APK_DOWNLOAD_URL = "PASTE_DIRECT_APK_URL_HERE";
     const APK_VERSION = "1.0.0";
+    const APK_SIZE = "PASTE_APK_SIZE_HERE";
     const APK_PACKAGE = "com.masiyatunda.qunda";
   </script>
   <script src="/site-appearance.js"></script>
@@ -20,13 +20,13 @@
   <meta property="og:title" content="QUNDA APK Download for Android">
   <meta property="og:description" content="Download the official QUNDA Android app APK. FREEDOM. TRUTH. ONE VOICE.">
   <meta property="og:url" content="https://www.masiyatunda.com/qunda-apk.html">
-  <meta property="og:image" content="https://www.masiyatunda.com/img/qunda-lockup.webp">
+  <meta property="og:image" content="https://www.masiyatunda.com/qunda/assets/qunda-icon-512.png">
   <meta property="og:image:alt" content="QUNDA — FREEDOM. TRUTH. ONE VOICE.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QUNDA APK Download for Android">
-  <meta name="twitter:image" content="https://www.masiyatunda.com/img/qunda-lockup.webp">
-  <link rel="icon" type="image/webp" href="/img/qunda-icon.webp" sizes="192x192">
-  <link rel="apple-touch-icon" href="/img/qunda-icon.webp" sizes="180x180">
+  <meta name="twitter:image" content="https://www.masiyatunda.com/qunda/assets/qunda-icon-512.png">
+  <link rel="icon" type="image/png" href="/qunda/assets/qunda-icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" type="image/png" href="/qunda/assets/qunda-icon-180.png" sizes="180x180">
   <style>
     :root { color-scheme: dark; --navy:#051329; --gold:#d4af37; --cyan:#00d2ff; --text:#f4f7fc; --muted:#b7c3d6; }
     * { box-sizing:border-box; }
@@ -40,6 +40,9 @@
     .intro { margin:16px 0 24px; color:var(--muted); font-size:1.08rem; }
     .download { display:inline-flex; align-items:center; justify-content:center; min-height:56px; margin:4px 0 8px; padding:12px 22px; border:1px solid rgba(0,210,255,.7); border-radius:9px; background:linear-gradient(120deg,var(--cyan),#f4d77a); color:var(--navy); font-size:1.05rem; font-weight:900; text-align:center; text-decoration:none; box-shadow:0 8px 24px #0005; }
     .download:hover,.download:focus-visible { background:#fff; outline:3px solid var(--cyan); outline-offset:3px; }
+    .download-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:4px 0 8px; }
+    .download-actions .download { margin:0; }
+    .browser-link { color:var(--cyan); font-weight:700; }
     .details { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:24px 0; }
     .detail { padding:14px; border:1px solid #ffffff24; border-radius:10px; }
     .detail strong,.detail span { display:block; }
@@ -51,7 +54,7 @@
     footer { display:flex; flex-wrap:wrap; gap:16px; margin-top:30px; padding-top:18px; border-top:1px solid #ffffff24; }
     footer a { color:var(--cyan); }
     :focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
-    @media (max-width:480px) { body { padding:16px; } .download { width:100%; padding:14px 16px; } }
+    @media (max-width:480px) { body { padding:16px; } .download-actions { align-items:stretch; flex-direction:column; } .download { width:100%; padding:14px 16px; } }
   </style>
   <link rel="stylesheet" href="/site-appearance.css">
   <script type="application/ld+json">
@@ -71,17 +74,21 @@
 <body>
   <main>
     <a class="brand" href="/" aria-label="QUNDA home">
-      <img src="/img/qunda-lockup.webp" width="48" height="48" alt="QUNDA">
+      <img src="/qunda/assets/qunda-icon.png" width="48" height="48" alt="QUNDA">
       <span>QUNDA</span>
     </a>
     <label class="site-appearance-control">Appearance<select data-site-appearance-selector aria-label="Appearance"><option value="galaxy-3d-dynamic">Galaxy 3D Dynamic</option><option value="light-glass">Light glass</option></select></label>
     <p class="eyebrow">Official Android download</p>
     <h1>Download the QUNDA APK</h1>
     <p class="intro">Get the official QUNDA app for Android.</p>
-    <a class="download" id="apkDownload" href="" download="QUNDA.apk" type="application/vnd.android.package-archive" hidden>Download APK</a>
-    <p class="notice" id="apkStatus" role="status"><span id="apkUnavailableMessage">The QUNDA APK is not currently published for direct download.</span> <a href="/qunda/">Open QUNDA in browser</a>.</p>
+    <div class="download-actions">
+      <a class="download" id="apkDownload" href="" download="QUNDA.apk" type="application/vnd.android.package-archive" hidden>Download APK</a>
+      <a class="browser-link" href="/qunda/">Open QUNDA in browser</a>
+    </div>
+    <p class="notice" id="apkStatus" role="status" hidden><span id="apkStatusMessage">APK upload pending.</span> <a href="/qunda/">Open QUNDA in browser</a>.</p>
     <div class="details" aria-label="Release details">
-      <div class="detail"><strong>Latest version</strong><span id="apkVersion">Not published</span></div>
+      <div class="detail"><strong>Latest version</strong><span>Not published</span></div>
+      <div class="detail"><strong>APK size</strong><span id="apkSize">Not published</span></div>
       <div class="detail"><strong>Platform</strong><span>Android</span></div>
       <div class="detail"><strong>Package</strong><span id="apkPackage">com.masiyatunda.qunda</span></div>
     </div>
@@ -98,22 +105,68 @@
     </footer>
   </main>
   <script>
-    const apkDownloadAvailable = APK_PUBLISHED && APK_DOWNLOAD_URL.trim() !== "";
     const apkDownloadButton = document.getElementById("apkDownload");
-    const apkUnavailableMessage = document.getElementById("apkUnavailableMessage");
+    const apkStatus = document.getElementById("apkStatus");
+    const apkStatusMessage = document.getElementById("apkStatusMessage");
+    const configuredApkUrl = APK_DOWNLOAD_URL.trim();
+    const apkVersionElement = document.querySelector('[aria-label="Release details"] .detail:first-child span');
+    const apkSizeElement = document.getElementById("apkSize");
 
-    if (apkDownloadAvailable) {
-      apkDownloadButton.href = APK_DOWNLOAD_URL.trim();
-      apkDownloadButton.hidden = false;
-      document.getElementById("apkVersion").textContent = APK_VERSION;
-      document.getElementById("apkPackage").textContent = APK_PACKAGE;
-      apkUnavailableMessage.hidden = true;
+    function showApkPending(message) {
+      apkDownloadButton.hidden = true;
+      apkStatusMessage.textContent = message;
+      apkStatus.hidden = false;
     }
 
-    const applicationMetadata = document.querySelector('script[type="application/ld+json"]');
-    const applicationData = JSON.parse(applicationMetadata.textContent);
-    applicationData.softwareVersion = apkDownloadAvailable ? APK_VERSION : "Not published";
-    applicationMetadata.textContent = JSON.stringify(applicationData);
+    function formatApkSize(bytes) {
+      return bytes >= 1024 * 1024
+        ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+        : `${Math.ceil(bytes / 1024)} KB`;
+    }
+
+    async function configureApkDownload() {
+      if (!configuredApkUrl || configuredApkUrl === "PASTE_DIRECT_APK_URL_HERE") {
+        showApkPending("APK upload pending.");
+        return;
+      }
+
+      let downloadUrl;
+      try {
+        downloadUrl = new URL(configuredApkUrl, window.location.href);
+        if (downloadUrl.protocol !== "https:") throw new Error("APK URL must use HTTPS.");
+      } catch {
+        showApkPending("APK upload pending. The download URL is invalid.");
+        return;
+      }
+
+      try {
+        const response = await fetch(downloadUrl.href, { method: "HEAD", cache: "no-store" });
+        if (!response.ok) {
+          showApkPending(`APK upload pending. The download URL returned HTTP ${response.status}.`);
+          return;
+        }
+
+        apkDownloadButton.href = downloadUrl.href;
+        apkDownloadButton.hidden = false;
+        apkVersionElement.textContent = APK_VERSION;
+        apkSizeElement.textContent = APK_SIZE && APK_SIZE !== "PASTE_APK_SIZE_HERE"
+          ? APK_SIZE
+          : (Number(response.headers.get("content-length")) > 0
+            ? formatApkSize(Number(response.headers.get("content-length")))
+            : "Size unavailable");
+        document.getElementById("apkPackage").textContent = APK_PACKAGE;
+        apkStatus.hidden = true;
+
+        const applicationMetadata = document.querySelector('script[type="application/ld+json"]');
+        const applicationData = JSON.parse(applicationMetadata.textContent);
+        applicationData.softwareVersion = APK_VERSION;
+        applicationMetadata.textContent = JSON.stringify(applicationData);
+      } catch {
+        showApkPending("APK upload pending. The download URL could not be verified.");
+      }
+    }
+
+    configureApkDownload();
   </script>
 </body>
 </html>
