@@ -76,7 +76,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Release readiness checks failed.' }
 npm.cmd run build:cloudflare
 if ($LASTEXITCODE -ne 0) { throw 'Cloudflare Pages build failed.' }
 
-$pagesApk = Resolve-Path '.\dist\milkyway\download\QUNDA.apk'
+$pagesApk = Resolve-Path '.\dist\qunda\download\QUNDA.apk'
 $pagesHash = (Get-FileHash $pagesApk -Algorithm SHA256).Hash
 "Cloudflare output SHA-256: $pagesHash"
 if ($pagesHash -ne $releaseHash) { throw 'Cloudflare output APK differs from the signed release APK.' }
@@ -84,7 +84,7 @@ if ($pagesHash -ne $releaseHash) { throw 'Cloudflare output APK differs from the
 Remove-Item Env:ANDROID_RELEASE_STORE_PASSWORD, Env:ANDROID_RELEASE_KEY_PASSWORD -ErrorAction SilentlyContinue
 ```
 
-The canonical downloadable artifact is `milkyway\download\QUNDA.apk`; the Cloudflare Pages build output is `dist\milkyway\download\QUNDA.apk`. The build refuses to clear or generate `dist` unless the signed QUNDA source APK and release metadata are present, excludes other APK inputs from the copied app tree, and verifies the output SHA-256 against the source. It also emits the versioned download at `dist\milkyway\download\QUNDA-<versionCode>.apk`. The Android application ID is `com.masiyatunda.qunda`; it is intentionally distinct from the existing MilkyWay installation identity.
+The canonical downloadable artifact is `qunda\download\QUNDA.apk`; the Cloudflare Pages build output is `dist\qunda\download\QUNDA.apk`. The build verifies the APK size and ZIP signature before publishing it, and verifies the output SHA-256 when release metadata is available. It also emits a versioned download when version metadata is supplied. The Android application ID is `com.masiyatunda.qunda`; it is intentionally distinct from the existing MilkyWay installation identity.
 
 To purge the cached website identity and APK after deployment, set `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_API_TOKEN` in the current PowerShell session, then run:
 
@@ -97,14 +97,14 @@ $urls = @(
   'https://www.masiyatunda.com/manifest.webmanifest',
   'https://masiyatunda.com/img/masiyatunda-logo-192.webp',
   'https://www.masiyatunda.com/img/masiyatunda-logo-192.webp',
-  'https://masiyatunda.com/milkyway-apk.html',
-  'https://www.masiyatunda.com/milkyway-apk.html',
+  'https://masiyatunda.com/qunda-apk.html',
+  'https://www.masiyatunda.com/qunda-apk.html',
   'https://masiyatunda.com/.well-known/assetlinks.json',
   'https://www.masiyatunda.com/.well-known/assetlinks.json',
-  'https://masiyatunda.com/milkyway/download/QUNDA.apk',
-  'https://www.masiyatunda.com/milkyway/download/QUNDA.apk',
-  "https://masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
-  "https://www.masiyatunda.com/milkyway/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk"
+  'https://masiyatunda.com/qunda/download/QUNDA.apk',
+  'https://www.masiyatunda.com/qunda/download/QUNDA.apk',
+  "https://masiyatunda.com/qunda/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk",
+  "https://www.masiyatunda.com/qunda/download/QUNDA-$($env:ANDROID_RELEASE_VERSION_CODE).apk"
 )
 $body = @{ files = $urls } | ConvertTo-Json -Depth 3
 Invoke-RestMethod -Method Post `
@@ -148,7 +148,7 @@ select vault.create_secret('<same-random-value-as-FCM_WEBHOOK_SECRET>', 'FCM_WEB
 
 The migration relays published-post and incoming-call events through `pg_net`. Delivery is best-effort: if provider credentials or a user's push permission/device token are missing, the database write and call setup still succeed. Browsers must allow notifications; iOS web push requires an installed home-screen web app on supported iOS versions. Incoming call push alerts open the authorized call screen; native/OS background policies may require the user to tap the alert before microphone or camera access can start.
 
-The Cloudflare Pages build does not require an APK. Without release artifacts or `QUNDA_RELEASE_BASE_URL`, it builds the web site and omits the APK files; the download page reports that no release is published. To include a release, set the Pages build environment variable `QUNDA_RELEASE_BASE_URL` to a public directory containing `QUNDA.apk` and `version.json`. For example, after publishing with the workflow below, use `https://github.com/masiyatunda1/tedy/releases/latest/download`. The build downloads and validates both files before clearing `dist`, then publishes the stable APK URL and the immutable versioned URL. Byte-range requests remain enabled for interrupted downloads, and legacy APK paths are aliases of the current QUNDA release.
+The Cloudflare Pages build does not require an APK. Without a local release artifact or a configured APK source, it builds the website without APK files; the download page clearly reports that the APK is unavailable and links to `/qunda/`. To include a verified APK, set either `APK_DOWNLOAD_URL` to a direct HTTPS APK URL or `QUNDA_RELEASE_BASE_URL` to a public directory containing `QUNDA.apk` and `version.json` (for example, the release-assets directory after the workflow below has successfully published a release). The build copies the verified APK to `/qunda/download/QUNDA.apk`, sets its download MIME type and attachment headers, and emits an immutable versioned URL when version metadata is available. If the configured APK source is unavailable or invalid, the site builds without an APK and retains the browser-app fallback.
 
 ## GitHub Actions release workflow
 

@@ -9,6 +9,7 @@ compatibility_flags = ["nodejs_compat"]
 # are supported fallbacks for web auth redirects and in-app navigation.
 # Configure the Pages build command in Cloudflare Dashboard: npm run build
 # Optionally set QUNDA_RELEASE_BASE_URL to a public release-assets directory containing QUNDA.apk and version.json.
+# Or set APK_DOWNLOAD_URL to a direct HTTPS APK; the build verifies and publishes it at /qunda/download/QUNDA.apk.
 # Without it (and without local release artifacts), the web build succeeds without publishing APK files.
 # Set VITE_SUPABASE_URL (and optionally VITE_SUPABASE_ANON_KEY) in the Pages build environment.
 # Without those overrides, the app uses the public Supabase defaults in qunda/app/config.js.
