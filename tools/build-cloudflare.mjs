@@ -111,6 +111,26 @@ if (existsSync(join(root, '.well-known'))) cpSync(join(root, '.well-known'), joi
 for (const folder of ['img', 'slides', 'qunda']) {
   if (existsSync(join(root, folder))) cpSync(join(root, folder), join(out, folder), { recursive: true, filter });
 }
+const qundaAppAssets = [
+  'qunda/index.html',
+  'qunda/sw.js',
+  'qunda/manifest.json',
+  'qunda/splash.css',
+  'qunda/splash.js',
+  'qunda/app/app.css',
+  'qunda/app/main.js',
+  'qunda/brand/qunda-icon.webp',
+  'qunda/brand/qunda-lockup.webp',
+];
+for (const file of qundaAppAssets) {
+  if (!existsSync(join(out, file)) || !statSync(join(out, file)).isFile()) {
+    throw new Error(`QUNDA app shell asset is missing from the Cloudflare build: ${file}`);
+  }
+}
+const qundaHtml = readFileSync(join(out, 'qunda', 'index.html'), 'utf8');
+for (const asset of ['splash.css', 'splash.js', 'app/app.css', 'app/main.js', 'manifest.json']) {
+  if (!qundaHtml.includes(asset)) throw new Error(`QUNDA app shell does not reference its expected asset: ${asset}`);
+}
 
 const appVersion = { buildId, updatedAt: new Date().toISOString() };
 writeFileSync(join(out, 'qunda', 'app', 'app-version.json'), `${JSON.stringify(appVersion, null, 2)}\n`);
@@ -174,13 +194,17 @@ if (release) {
 }
 
 // Legacy account paths open the primary QUNDA app.
-writeFileSync(join(out, '_redirects'), [
+const redirectRules = [
   '/account.html /qunda/ 301',
   '/account /qunda/ 301',
   '/portal.html / 301',
   '/portal / 301',
   '',
-].join('\n'));
+].join('\n');
+if (/^\/(?:qunda\/?)?\s+/mi.test(redirectRules)) {
+  throw new Error('Cloudflare redirects must not shadow the root or /qunda/ app entry.');
+}
+writeFileSync(join(out, '_redirects'), redirectRules);
 
 // Same response headers server.js sets. LIVE needs the camera and microphone on this origin.
 writeFileSync(join(out, '_headers'), `/*
